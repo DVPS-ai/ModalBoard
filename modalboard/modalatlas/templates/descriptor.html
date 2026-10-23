@@ -1,0 +1,37 @@
+{% extends "atlas_base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}{{ d.name }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ root }}descriptors.html">Descriptors</a> /</p>
+<h1>{{ d.name }}</h1>
+<p class="lead">{{ d.description }}</p>
+
+<dl class="props">
+  <dt>Id</dt><dd><code>{{ d.id }}</code> {{ ui.uri(expand(d.id)) }}</dd>
+  <dt>Type</dt><dd>{{ ui.schema_link("Descriptor") }}</dd>
+  <dt>Datatype</dt><dd>{% if d.datatype %}{{ ui.enum_value("DatatypeEnum", d.datatype) }}{% endif %}</dd>
+  <dt>Multivalued</dt><dd>{{ "yes" if d.multivalued else "no" }}</dd>
+  {% if d.unit %}<dt>Unit</dt><dd>{{ ui.enum_value("UnitEnum", d.unit) }}</dd>{% endif %}
+  {% if d.allowed_values %}
+  <dt>Allowed values</dt>
+  <dd>{% for v in d.allowed_values %}<span class="chip"><code>{{ v }}</code></span>{% endfor %}</dd>
+  {% endif %}
+</dl>
+
+<h2>Modalities</h2>
+{% if declared or inherited %}
+<table>
+  <thead><tr><th>Modality</th><th>How</th></tr></thead>
+  <tbody>
+    {% for mid in declared %}
+    <tr><td>{{ ui.modality(mid) }}</td><td>declared</td></tr>
+    {% endfor %}
+    {% for mid, src in inherited %}
+    <tr><td>{{ ui.modality(mid) }}</td><td class="inherited">inherited from {{ ui.modality(src) }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No modality uses this descriptor.</p>
+{% endif %}
+{% endblock %}

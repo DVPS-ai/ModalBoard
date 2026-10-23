@@ -1,0 +1,23 @@
+---
+globs: modalatlas/**,modalboard/modalatlas/**
+alwaysApply: false
+---
+# ModalAtlas
+
+ModalAtlas is the ModalBoard component that provides a structured knowledge base in the form of a knowledge graph with its schema that formalizes domain-specific modalities in a machine-readable format. To simplify the usage by users and AI agents, ModalAtlas is written using the LinkML data model, which comes with tools to convert the encoded information into OWL ontology and Turtle (TTL) files. Licensed under Apache-2.0 (`LICENSE`).
+
+## Data (`modalatlas/`)
+- `schema.yaml`: schema of the knowledge base, which re-uses elements of other ontologies. Its `version` names the downloadable zip.
+- `descriptors.yaml`: attributes that describe modalities, e.g., `sample_rate` for the `audio` modality.
+- `modalities.yaml`: modalities, defined using the descriptors. Subclassing of modalities can be specified using the `broader` property; a modality inherits the descriptors of its broader modalities.
+- `models.yaml`: models, each defining the input/output modalities they operate on. A model declared on a modality also operates on its narrower modalities.
+- `atlas.py`: Python API (re-exported by `__init__.py`); loads schema and data, fails on dangling references or `broader` cycles, derives inheritance.
+
+## Website (`modalboard/modalatlas/`)
+- `build.py` renders the atlas pages, `search-index.js` and `downloads/` (LinkML files plus a versioned zip including `LICENSE`) into `site/modalatlas/`; `templates/` (`atlas_base.html` extends the shared `modalboard/templates/base.html`) and `static/search.js` (client-side search and filters).
+
+## Commands (`justfile`, run inside `.venv`)
+- `just validate-atlas`: validate each data file against the schema.
+- `just site`: validate, then build the ModalBoard site into `site/`; `just serve [port]` serves it.
+- `just build-atlas-ttl`: generate OWL/TTL files into `modalatlas/ttl/` (not used by the site).
+- `just clean`: remove `modalatlas/ttl/` and `site/` (both gitignored).

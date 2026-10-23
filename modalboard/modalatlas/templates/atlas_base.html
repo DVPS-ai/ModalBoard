@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block page_title %}{% block title %}{% endblock %} · ModalAtlas{% endblock %}
+{% block sidebar %}
+  <aside class="sidebar">
+    <a class="brand" href="{{ root }}index.html">ModalAtlas</a>
+    <span class="version">v{{ schema.version }}</span>
+    <nav>
+      {% for key, label, href in [
+        ("overview", "Overview", "index.html"),
+        ("descriptors", "Descriptors", "descriptors.html"),
+        ("modalities", "Modalities", "modalities.html"),
+        ("models", "Models", "models.html"),
+        ("schema", "Schema", "schema.html"),
+      ] %}
+      <a href="{{ root }}{{ href }}"{% if section == key %} class="active"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <a class="button" href="{{ root }}{{ downloads.archive }}" download>Download</a>
+    <a class="download-help" href="{{ root }}index.html#download">LinkML files · v{{ schema.version }}</a>
+  </aside>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ root }}search-index.js"></script>
+  <script src="{{ root }}static/search.js"></script>
+{% endblock %}

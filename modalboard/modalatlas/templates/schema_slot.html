@@ -1,0 +1,17 @@
+{% extends "atlas_base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}{{ s.name }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ root }}schema.html">Schema</a> / Slots /</p>
+<h1>{{ s.name }}</h1>
+<p class="lead">{{ s.description }}</p>
+
+<dl class="props">
+  <dt>URI</dt><dd>{{ ui.uri(s.uri) }}</dd>
+  <dt>Range</dt><dd>{{ ui.range(s.range) }} <span class="muted">({{ s.range.kind }})</span></dd>
+  <dt>Multivalued</dt><dd>{{ "yes" if s.multivalued else "no" }}</dd>
+  {% if s.identifier %}<dt>Identifier</dt><dd>yes</dd>{% endif %}
+  {% if s.inlined is not none %}<dt>Inlined</dt><dd>{{ "yes" if s.inlined else "no (referenced by id)" }}</dd>{% endif %}
+  <dt>Used by</dt><dd>{% for c in s.used_by %}<span class="chip">{{ ui.schema_link(c) }}</span>{% else %}<span class="muted">no class</span>{% endfor %}</dd>
+</dl>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "atlas_base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<h1>{{ schema.title }}</h1>
+<p class="lead">{{ schema.description }}</p>
+
+<div class="cards">
+  <a class="card" href="descriptors.html"><strong>{{ atlas.descriptors | length }}</strong> Descriptors</a>
+  <a class="card" href="modalities.html"><strong>{{ atlas.modalities | length }}</strong> Modalities</a>
+  <a class="card" href="models.html"><strong>{{ atlas.models | length }}</strong> Models</a>
+  <a class="card" href="schema.html"><strong>{{ schema.classes | length + schema.slots | length + schema.enums | length }}</strong> Schema elements</a>
+</div>
+
+<section>
+  <h2>Search</h2>
+  <form class="filters" data-global-search>
+    <input type="search" name="q" placeholder="Search descriptors, modalities and models…" autofocus>
+    <select name="type">
+      <option value="">All types</option>
+      <option value="descriptor">Descriptors</option>
+      <option value="modality">Modalities</option>
+      <option value="model">Models</option>
+    </select>
+  </form>
+  <ul class="results" data-results></ul>
+</section>
+
+<section id="download">
+  <h2>Download</h2>
+  <p>The atlas is defined by four LinkML files: the schema, the descriptors, the modalities and the models.</p>
+  <p><a class="button" href="{{ downloads.archive }}" download>Download all LinkML files (.zip, {{ (downloads.archive_size / 1024) | round(1) }} KB)</a></p>
+  <p>The archive also includes the licence. Individual files:</p>
+  <ul>
+    {% for f in downloads.files %}
+    <li><a href="{{ f }}" download><code>{{ f.rsplit("/", 1)[-1] }}</code></a></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section>
+  <h2>About</h2>
+  <dl class="props">
+    <dt>Schema id</dt><dd><a class="uri" href="{{ schema.id }}">{{ schema.id }}</a></dd>
+    <dt>Version</dt><dd>{{ schema.version }}</dd>
+    {% if schema.license %}<dt>License</dt><dd><a class="uri" href="{{ schema.license }}">{{ schema.license }}</a></dd>{% endif %}
+  </dl>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+modalities:
+  # ================================ Text ================================ #
+  - id: dvps:text
+    name: Text
+    description: Natural language text.
+    has_descriptor: [dvps:language]
+  # ================================ Bounding Box ======================== #
+  - id: dvps:bounding_box
+    name: Bounding Box
+    description: A rectangular region within a grid-like modality.
+    has_descriptor: [dvps:bounding_box_format]
+  # ================================ Image =============================== #
+  - id: dvps:image
+    name: Image
+    description: A two-dimensional grid of pixels.
+    has_descriptor: [dvps:height, dvps:width]
+  - id: dvps:grayscale_image
+    name: Grayscale Image
+    description: An image with a single intensity channel.
+    broader: dvps:image
+  - id: dvps:xray_image
+    name: X-ray Image
+    description: A grayscale image acquired via X-ray imaging.
+    broader: dvps:grayscale_image
+  - id: dvps:rgb_image
+    name: RGB Image
+    description: An image with red, green, and blue channels.
+    broader: dvps:image
+  - id: dvps:multi_channel_image
+    name: Multi-channel Image
+    description: An image with an arbitrary number of named channels.
+    broader: dvps:image
+    has_descriptor: [dvps:channels]
+  # ================================ Audio =============================== #
+  - id: dvps:audio
+    name: Audio
+    description: A sampled audio signal.
+    has_descriptor: [dvps:sample_rate]
+  - id: dvps:speech_audio
+    name: Speech Audio
+    description: Audio containing human speech.
+    broader: dvps:audio
+  - id: dvps:music_audio
+    name: Music Audio
+    description: Audio containing music.
+    broader: dvps:audio
+  # ================================ Video =============================== #
+  - id: dvps:video
+    name: Video
+    description: A sequence of image frames over time.
+    has_descriptor: [dvps:height, dvps:width, dvps:fps]

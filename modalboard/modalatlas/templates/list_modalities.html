@@ -1,0 +1,56 @@
+{% extends "atlas_base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}Modalities{% endblock %}
+{% block content %}
+<h1>Modalities</h1>
+<p class="lead">Ways of representing real-world information, organised by their broader modality. A modality inherits the descriptors of its broader modalities. Instances of {{ ui.schema_link("Modality") }}.</p>
+
+<form class="filters" data-list-filter>
+  <input type="search" name="q" placeholder="Search modalities…">
+  <select name="descriptor">
+    <option value="">Any descriptor</option>
+    {% for did, d in atlas.descriptors.items() %}
+    <option value="{{ did }}">{{ d.name }}</option>
+    {% endfor %}
+  </select>
+  <select name="broader">
+    <option value="">Any modality family</option>
+    {% for mid, depth in tree if depth == 0 %}
+    <option value="{{ mid }}">{{ atlas.modalities[mid].name }}</option>
+    {% endfor %}
+  </select>
+  <button type="button" class="link-button" data-expand-all>Expand all</button>
+  <button type="button" class="link-button" data-collapse-all>Collapse all</button>
+  <span class="count" data-count></span>
+</form>
+
+<table>
+  <thead><tr><th>Name</th><th>Id</th><th>Descriptors</th><th>Description</th></tr></thead>
+  <tbody data-list>
+    {% for mid, depth in tree %}
+    {% set m = atlas.modalities[mid] %}
+    <tr data-id="{{ mid }}">
+      <td>
+        <span class="tree" style="--depth: {{ depth }}">
+          {% if atlas.children[mid] %}
+          <button type="button" class="toggle" data-toggle aria-expanded="false" aria-label="Show narrower modalities of {{ m.name }}"></button>
+          {% else %}
+          <span class="toggle-spacer"></span>
+          {% endif %}
+          {{ ui.modality(mid) }}
+        </span>
+      </td>
+      <td><code>{{ mid }}</code></td>
+      <td>
+        {% for did, src in effective_descriptors(mid) %}
+        <span class="chip{% if src %} inherited{% endif %}"{% if src %} title="inherited from {{ atlas.modalities[src].name }}"{% endif %}>{{ ui.descriptor(did) }}</span>
+        {% endfor %}
+      </td>
+      <td>{{ m.description }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="empty" data-empty hidden>No modalities match the current filters.</p>
+<p class="hint">Click the arrow next to a modality to show its narrower modalities. Searching or filtering shows all matches regardless. Faded descriptors are inherited from a broader modality.</p>
+{% endblock %}

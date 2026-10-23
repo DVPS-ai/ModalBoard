@@ -1,0 +1,6 @@
+---
+alwaysApply: true
+---
+Look for `.venv` (or `venv`) directory in the repository for the Python virtual environment.
+The dependencies of the project and any additional information are defined in `pyproject.toml`.
+Use the `justfile` to define commands automating operations, such as the generation of documentation or building assets.

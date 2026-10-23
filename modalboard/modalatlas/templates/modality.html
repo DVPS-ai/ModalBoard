@@ -1,0 +1,63 @@
+{% extends "atlas_base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}{{ m.name }}{% endblock %}
+{% block content %}
+<p class="crumbs">
+  <a href="{{ root }}modalities.html">Modalities</a> /
+  {% for anc in ancestors | reverse %}{{ ui.modality(anc) }} / {% endfor %}
+</p>
+<h1>{{ m.name }}</h1>
+<p class="lead">{{ m.description }}</p>
+
+<dl class="props">
+  <dt>Id</dt><dd><code>{{ m.id }}</code> {{ ui.uri(expand(m.id)) }}</dd>
+  <dt>Type</dt><dd>{{ ui.schema_link("Modality") }}</dd>
+  <dt>Broader</dt><dd>{% if ancestors %}{{ ui.modality(ancestors[0]) }}{% else %}<span class="muted">none (top-level modality)</span>{% endif %}</dd>
+  <dt>Narrower</dt><dd>{% if children %}{{ ui.modality_list(children) }}{% else %}<span class="muted">none</span>{% endif %}</dd>
+</dl>
+
+<h2>Descriptors</h2>
+{% if descriptors %}
+<table>
+  <thead><tr><th>Descriptor</th><th>Datatype</th><th>Unit</th><th>Source</th></tr></thead>
+  <tbody>
+    {% for did, src in descriptors %}
+    {% set d = atlas.descriptors[did] %}
+    <tr>
+      <td>{{ ui.descriptor(did) }}</td>
+      <td><code>{{ d.datatype }}</code>{% if d.multivalued %} <span class="badge">multivalued</span>{% endif %}</td>
+      <td>{% if d.unit %}{{ ui.enum_value("UnitEnum", d.unit) }}{% endif %}</td>
+      <td{% if src %} class="inherited"{% endif %}>{% if src %}inherited from {{ ui.modality(src) }}{% else %}declared{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">This modality has no descriptors.</p>
+{% endif %}
+
+<h2>Models</h2>
+{% macro relation(r) -%}
+{%- if r is none -%}<span class="muted">–</span>
+{%- elif r.via -%}<span class="inherited">yes, via {{ ui.modality(r.via) }}</span>
+{%- else -%}yes
+{%- endif -%}
+{%- endmacro %}
+{% if models %}
+<table>
+  <thead><tr><th>Model</th><th>Input</th><th>Output</th></tr></thead>
+  <tbody>
+    {% for row in models %}
+    <tr>
+      <td>{{ ui.model(row.model) }}</td>
+      <td>{{ relation(row.input) }}</td>
+      <td>{{ relation(row.output) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No model operates on this modality.</p>
+{% endif %}
+<p><a href="{{ root }}models.html?modality={{ m.id | urlencode }}">Browse and filter models operating on {{ m.name }} →</a></p>
+{% endblock %}

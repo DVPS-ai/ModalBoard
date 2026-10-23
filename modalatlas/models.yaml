@@ -1,0 +1,10 @@
+multimodal_models:
+  - id: dvps:qwen3_omni_30b_a3b_instruct
+    name: Qwen3 Omni 30B A3B Instruct
+    description: Qwen3 Omni 30B A3B Instruct is a 30B parameter multimodal model.
+    checkpoint: Qwen/Qwen3-Omni-30B-A3B-Instruct
+    precision: BF16
+    licence: Apache-2.0
+    parameter_count: 35.0
+    input_modalities: [dvps:text, dvps:image, dvps:audio, dvps:video]
+    output_modalities: [dvps:text, dvps:speech_audio]

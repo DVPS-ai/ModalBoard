@@ -1,0 +1,33 @@
+descriptors:
+  - id: dvps:language
+    name: Language
+    description: The language of the text.
+    datatype: string
+  - id: dvps:height
+    name: Height
+    description: The height of the grid-like modality.
+    datatype: integer
+  - id: dvps:width
+    name: Width
+    description: The width of the grid-like modality.
+    datatype: integer
+  - id: dvps:channels
+    name: Channels
+    description: The ordered channel names of the image.
+    datatype: string
+    multivalued: true
+  - id: dvps:sample_rate
+    name: Sample Rate
+    description: The sample rate of the audio.
+    datatype: integer
+    unit: Hz
+  - id: dvps:fps
+    name: Frames Per Second
+    description: The frames per second of the video.
+    datatype: integer
+    unit: fps
+  - id: dvps:bounding_box_format
+    name: Bounding Box Format
+    description: The coordinate format of the bounding box.
+    datatype: string
+    allowed_values: [XYXY, XYWH, CXCYWH, YXYX, YXHW]

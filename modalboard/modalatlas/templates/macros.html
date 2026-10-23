@@ -1,0 +1,44 @@
+{% macro entity_link(eid, collection) -%}
+{%- set e = collection.get(eid) -%}
+<a href="{{ root }}{{ urls[eid] }}" title="{{ eid }}">{{ e.name if e else eid }}</a>
+{%- endmacro %}
+
+{% macro modality(mid) -%}{{ entity_link(mid, atlas.modalities) }}{%- endmacro %}
+
+{% macro descriptor(did) -%}{{ entity_link(did, atlas.descriptors) }}{%- endmacro %}
+
+{% macro model(model_id) -%}{{ entity_link(model_id, atlas.models) }}{%- endmacro %}
+
+{% macro schema_link(name) -%}
+{%- if name in schema.urls -%}
+<a href="{{ root }}{{ schema.urls[name] }}"><code>{{ name }}</code></a>
+{%- else -%}
+<code>{{ name }}</code>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro range(r) -%}
+{%- if r.url -%}
+<a href="{{ root }}{{ r.url }}"><code>{{ r.name }}</code></a>
+{%- else -%}
+<code>{{ r.name }}</code>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro enum_value(enum_name, value) -%}
+{%- set e = schema.enums.get(enum_name) -%}
+{%- set pv = e.permissible_values | selectattr("text", "equalto", value) | first if e else none -%}
+{%- if pv and pv.meaning_uri -%}
+<a href="{{ pv.meaning_uri }}" title="{{ pv.meaning }}">{{ value }}</a>
+{%- else -%}
+{{ value }}
+{%- endif -%}
+{%- endmacro %}
+
+{% macro modality_list(ids) -%}
+{%- for mid in ids %}<span class="chip">{{ modality(mid) }}</span>{% endfor -%}
+{%- endmacro %}
+
+{% macro uri(value) -%}
+{%- if value -%}<a class="uri" href="{{ value }}">{{ value }}</a>{%- endif -%}
+{%- endmacro %}

@@ -1,0 +1,27 @@
+{% extends "atlas_base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}{{ e.name }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ root }}schema.html">Schema</a> / Enums /</p>
+<h1>{{ e.name }}</h1>
+<p class="lead">{{ e.description }}</p>
+
+<dl class="props">
+  <dt>URI</dt><dd>{{ ui.uri(e.uri) }}</dd>
+  <dt>Used by</dt><dd>{% for s in e.used_by %}<span class="chip">{{ ui.schema_link(s) }}</span>{% else %}<span class="muted">no slot</span>{% endfor %}</dd>
+</dl>
+
+<h2>Permissible values</h2>
+<table>
+  <thead><tr><th>Value</th><th>Meaning</th><th>Description</th></tr></thead>
+  <tbody>
+    {% for v in e.permissible_values %}
+    <tr>
+      <td><code>{{ v.text }}</code></td>
+      <td>{% if v.meaning %}<a href="{{ v.meaning_uri }}"><code>{{ v.meaning }}</code></a>{% endif %}</td>
+      <td>{{ v.description }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,191 @@
+id: https://dvps-ai.github.io/modalboard/atlas/
+name: dvps-ai-modalatlas
+title: An Atlas of Modalities
+description: A comprehensive catalog of modalities, their properties, and their relationships to one another.
+license: https://www.apache.org/licenses/LICENSE-2.0
+version: 0.0.1
+
+prefixes:
+  dvps: https://dvps-ai.github.io/modalboard/atlas/
+  schema: http://schema.org/
+  owl: http://www.w3.org/2002/07/owl#
+  skos: http://www.w3.org/2004/02/skos/core#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  linkml: https://w3id.org/linkml/
+  xsd: http://www.w3.org/2001/XMLSchema#
+  spdx: http://spdx.org/licenses/
+  qudt: http://qudt.org/vocab/unit/
+
+default_prefix: dvps
+
+imports:
+  - linkml:types
+default_range: string
+
+classes:
+  Container:
+    tree_root: true
+    description: A container for collections of entities.
+  ModalitiesContainer:
+    is_a: Container
+    description: A collection of modalities.
+    attributes:
+      modalities:
+        range: Modality
+        multivalued: true
+        inlined_as_list: true
+  DescriptorsContainer:
+    is_a: Container
+    description: A collection of modality descriptors.
+    attributes:
+      descriptors:
+        range: Descriptor
+        multivalued: true
+        inlined_as_list: true
+  ModelsContainer:
+    is_a: Container
+    description: A collection of multimodal models.
+    attributes:
+      multimodal_models:
+        range: MultimodalModel
+        multivalued: true
+        inlined_as_list: true
+# ================================ Base Classes ==================================== #
+  NamedThing:
+    abstract: true
+    description: An identified entity with a human-readable name and description.
+    slots:
+      - id
+      - name
+      - description
+# ================================ Modalities ====================================== #
+  Modality:
+    is_a: NamedThing
+    description: >-
+      A modality is a way of representing real-world information. A modality inherits
+      the descriptors of the modalities it is narrower than (via broader).
+    slots:
+      - broader
+      - has_descriptor
+  Descriptor:
+    is_a: NamedThing
+    description: A descriptor that instances of a modality can have, e.g., the height of an image.
+    slots:
+      - datatype
+      - multivalued
+      - allowed_values
+      - unit
+# =================================== Models ======================================= #
+  MultimodalModel:
+    is_a: NamedThing
+    description: A machine learning model consuming and producing one or more modalities.
+    slots:
+      - checkpoint
+      - parameter_count
+      - precision
+      - licence
+      - input_modalities
+      - output_modalities
+
+slots:
+  id:
+    identifier: true
+    slot_uri: schema:identifier
+    range: uriorcurie
+    description: The identifier of the entity (CURIE format).
+  name:
+    slot_uri: schema:name
+    range: string
+    description: The name of the entity.
+  description:
+    slot_uri: schema:description
+    range: string
+    description: The description of the entity.
+  broader:
+    slot_uri: skos:broader
+    range: Modality
+    inlined: false
+    description: The more general modality this modality is a specialization of.
+  has_descriptor:
+    range: Descriptor
+    multivalued: true
+    inlined: false
+    description: The descriptors declared by the modality, in addition to those inherited from broader modalities.
+  datatype:
+    range: DatatypeEnum
+    description: The datatype of the descriptor values.
+  multivalued:
+    range: boolean
+    description: Whether the descriptor admits multiple (ordered) values.
+  allowed_values:
+    range: string
+    multivalued: true
+    description: The values the descriptor is restricted to, if any.
+  unit:
+    range: UnitEnum
+    description: The unit of measurement of the descriptor values, if any.
+  checkpoint:
+    range: string
+    description: The path or HuggingFace id to the model checkpoint.
+  parameter_count:
+    range: float
+    description: The number of parameters in the model, in billions (e.g., 7.5 for 7.5B parameters).
+  precision:
+    range: FloatingPointPrecisionEnum
+    description: The floating point precision of the model.
+  licence:
+    slot_uri: schema:license
+    range: LicenceEnum
+    description: The licence of the model.
+  input_modalities:
+    range: Modality
+    multivalued: true
+    inlined: false
+    description: The modalities the model accepts as input.
+  output_modalities:
+    range: Modality
+    multivalued: true
+    inlined: false
+    description: The modalities the model produces as output.
+
+enums:
+  DatatypeEnum:
+    description: XML Schema datatypes of descriptor values.
+    permissible_values:
+      string:
+        meaning: xsd:string
+      integer:
+        meaning: xsd:integer
+      float:
+        meaning: xsd:float
+      boolean:
+        meaning: xsd:boolean
+  UnitEnum:
+    description: QUDT units of measurement.
+    permissible_values:
+      Hz:
+        meaning: qudt:HZ
+      fps:
+        meaning: qudt:FRAME-PER-SEC
+  FloatingPointPrecisionEnum:
+    permissible_values:
+      - FP32
+      - FP16
+      - BF16
+      - FP8
+      - FP4
+  LicenceEnum:
+    description: SPDX licence identifiers.
+    permissible_values:
+      Apache-2.0:
+        meaning: spdx:Apache-2.0
+      MIT:
+        meaning: spdx:MIT
+      BSD-3-Clause:
+        meaning: spdx:BSD-3-Clause
+      BSD-2-Clause:
+        meaning: spdx:BSD-2-Clause
+      ISC:
+        meaning: spdx:ISC
+      MPL-2.0:
+        meaning: spdx:MPL-2.0

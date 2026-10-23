@@ -1,0 +1,39 @@
+@prefix dvps: <https://dvps-ai.github.io/modalboard/atlas/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix qudt: <http://qudt.org/vocab/unit/> .
+@prefix schema1: <http://schema.org/> .
+dvps:bounding_box_format schema1:description "The coordinate format of the bounding box." ;
+	schema1:name "Bounding Box Format" ;
+	a dvps:Descriptor ;
+	dvps:allowed_values "CXCYWH" , "XYWH" , "XYXY" , "YXHW" , "YXYX" ;
+	dvps:datatype xsd:string .
+dvps:channels schema1:description "The ordered channel names of the image." ;
+	schema1:name "Channels" ;
+	a dvps:Descriptor ;
+	dvps:datatype xsd:string ;
+	dvps:multivalued true .
+dvps:fps schema1:description "The frames per second of the video." ;
+	schema1:name "Frames Per Second" ;
+	a dvps:Descriptor ;
+	dvps:datatype xsd:integer ;
+	dvps:unit qudt:FRAME-PER-SEC .
+dvps:height schema1:description "The height of the grid-like modality." ;
+	schema1:name "Height" ;
+	a dvps:Descriptor ;
+	dvps:datatype xsd:integer .
+dvps:language schema1:description "The language of the text." ;
+	schema1:name "Language" ;
+	a dvps:Descriptor ;
+	dvps:datatype xsd:string .
+dvps:sample_rate schema1:description "The sample rate of the audio." ;
+	schema1:name "Sample Rate" ;
+	a dvps:Descriptor ;
+	dvps:datatype xsd:integer ;
+	dvps:unit qudt:HZ .
+dvps:width schema1:description "The width of the grid-like modality." ;
+	schema1:name "Width" ;
+	a dvps:Descriptor ;
+	dvps:datatype xsd:integer .
+_:c14n0 a dvps:DescriptorsContainer ;
+	dvps:descriptors dvps:bounding_box_format , dvps:channels , dvps:fps , dvps:height , dvps:language , dvps:sample_rate , dvps:width .

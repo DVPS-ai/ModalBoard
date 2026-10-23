@@ -1,0 +1,11 @@
+.DS_Store
+.venv
+.idea
+.vscode
+
+*.lock
+*.egg-info
+
+__pycache__
+
+/site/

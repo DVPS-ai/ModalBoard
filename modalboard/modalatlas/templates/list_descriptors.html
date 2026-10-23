@@ -1,0 +1,47 @@
+{% extends "atlas_base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}Descriptors{% endblock %}
+{% block content %}
+<h1>Descriptors</h1>
+<p class="lead">Attributes describing instances of a modality. Instances of {{ ui.schema_link("Descriptor") }}.</p>
+
+{% set descriptors = atlas.descriptors.values() | list %}
+<form class="filters" data-list-filter>
+  <input type="search" name="q" placeholder="Search descriptors…">
+  <select name="datatype">
+    <option value="">Any datatype</option>
+    {% for v in descriptors | map(attribute="datatype") | reject("none") | unique | sort %}
+    <option value="{{ v }}">{{ v }}</option>
+    {% endfor %}
+  </select>
+  <select name="unit">
+    <option value="">Any unit</option>
+    <option value="none">No unit</option>
+    {% for v in descriptors | selectattr("unit") | map(attribute="unit") | unique | sort %}
+    <option value="{{ v }}">{{ v }}</option>
+    {% endfor %}
+  </select>
+  <select name="multivalued">
+    <option value="">Single or multivalued</option>
+    <option value="no">Single-valued</option>
+    <option value="yes">Multivalued</option>
+  </select>
+  <span class="count" data-count></span>
+</form>
+
+<table>
+  <thead><tr><th>Name</th><th>Id</th><th>Datatype</th><th>Unit</th><th>Description</th></tr></thead>
+  <tbody data-list>
+    {% for did, d in atlas.descriptors.items() %}
+    <tr data-id="{{ did }}">
+      <td>{{ ui.descriptor(did) }}</td>
+      <td><code>{{ did }}</code></td>
+      <td><code>{{ d.datatype }}</code>{% if d.multivalued %} <span class="badge">multivalued</span>{% endif %}</td>
+      <td>{% if d.unit %}{{ ui.enum_value("UnitEnum", d.unit) }}{% endif %}</td>
+      <td>{{ d.description }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="empty" data-empty hidden>No descriptors match the current filters.</p>
+{% endblock %}

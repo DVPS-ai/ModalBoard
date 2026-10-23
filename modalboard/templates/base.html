@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block page_title %}ModalBoard{% endblock %}</title>
+  <link rel="stylesheet" href="{{ site_root }}static/style.css">
+</head>
+<body data-root="{{ root }}">
+  <header class="topbar">
+    <a class="topbar-brand" href="{{ site_root }}index.html">ModalBoard</a>
+    <nav>
+      <a href="{{ site_root }}index.html"{% if component == "home" %} class="active"{% endif %}>Home</a>
+      <a href="{{ site_root }}modalatlas/index.html"{% if component == "modalatlas" %} class="active"{% endif %}>ModalAtlas</a>
+      <span class="planned" title="Planned">Leaderboards</span>
+    </nav>
+  </header>
+  <div class="layout">
+    {% block sidebar %}{% endblock %}
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

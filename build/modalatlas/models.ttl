@@ -1,0 +1,16 @@
+@prefix dvps: <https://dvps-ai.github.io/modalboard/atlas/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix spdx: <http://spdx.org/licenses/> .
+@prefix schema1: <http://schema.org/> .
+dvps:qwen3_omni_30b_a3b_instruct schema1:description "Qwen3 Omni 30B A3B Instruct is a 30B parameter multimodal model." ;
+	schema1:license spdx:Apache-2.0 ;
+	schema1:name "Qwen3 Omni 30B A3B Instruct" ;
+	a dvps:MultimodalModel ;
+	dvps:checkpoint "Qwen/Qwen3-Omni-30B-A3B-Instruct" ;
+	dvps:input_modalities dvps:audio , dvps:image , dvps:text , dvps:video ;
+	dvps:output_modalities dvps:speech_audio , dvps:text ;
+	dvps:parameter_count "35.0"^^xsd:float ;
+	dvps:precision "BF16" .
+_:c14n0 a dvps:ModelsContainer ;
+	dvps:multimodal_models dvps:qwen3_omni_30b_a3b_instruct .

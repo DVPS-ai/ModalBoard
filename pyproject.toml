@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools >= 64.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modalboard"
+description = "Leaderboards of performance and trustworthiness of multimodal models, built on the ModalAtlas knowledge graph."
+authors = [
+  { name = "Lorenzo Loconte", email = "lorenzoloconte@outlook.it" },
+]
+dynamic = ["version"]
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "linkml",
+  "rdflib",
+  "jinja2",
+  "pyyaml",
+  "properdocs>=1.6.5",
+  "mkdocs-material>=9.5",
+  "mkdocstrings[python]>=0.27",
+  "mkdocs-gen-files>=0.5",
+  "mkdocs-literate-nav>=0.6.3",
+  "mkdocs-section-index>=0.3",
+  "ruff",
+]
+
+[tool.setuptools.packages.find]
+include = ["modalatlas*", "modalboard*"]

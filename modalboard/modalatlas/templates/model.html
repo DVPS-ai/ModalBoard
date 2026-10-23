@@ -1,0 +1,29 @@
+{% extends "atlas_base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}{{ model.name }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ root }}models.html">Models</a> /</p>
+<h1>{{ model.name }}</h1>
+<p class="lead">{{ model.description }}</p>
+
+{% set url = checkpoint_url(model.checkpoint) %}
+<dl class="props">
+  <dt>Id</dt><dd><code>{{ model.id }}</code> {{ ui.uri(expand(model.id)) }}</dd>
+  <dt>Type</dt><dd>{{ ui.schema_link("MultimodalModel") }}</dd>
+  {% if model.checkpoint %}<dt>Checkpoint</dt><dd>{% if url %}<a href="{{ url }}"><code>{{ model.checkpoint }}</code></a>{% else %}<code>{{ model.checkpoint }}</code>{% endif %}</dd>{% endif %}
+  {% if model.parameter_count %}<dt>Parameters</dt><dd>{{ model.parameter_count | billions }}</dd>{% endif %}
+  {% if model.precision %}<dt>Precision</dt><dd>{{ model.precision }}</dd>{% endif %}
+  {% if model.licence %}<dt>Licence</dt><dd>{{ ui.enum_value("LicenceEnum", model.licence) }}</dd>{% endif %}
+  <dt>Input modalities</dt><dd>{{ ui.modality_list(model.input_modalities or []) }}</dd>
+  <dt>Output modalities</dt><dd>{{ ui.modality_list(model.output_modalities or []) }}</dd>
+</dl>
+
+{% if narrower.input or narrower.output %}
+<h2>Narrower modalities</h2>
+<p class="hint">Modalities that specialize the declared ones, which this model therefore also operates on.</p>
+<dl class="props">
+  {% if narrower.input %}<dt>As input</dt><dd>{{ ui.modality_list(narrower.input) }}</dd>{% endif %}
+  {% if narrower.output %}<dt>As output</dt><dd>{{ ui.modality_list(narrower.output) }}</dd>{% endif %}
+</dl>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,52 @@
+@prefix dvps: <https://dvps-ai.github.io/modalboard/atlas/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema1: <http://schema.org/> .
+dvps:audio schema1:description "A sampled audio signal." ;
+	schema1:name "Audio" ;
+	a dvps:Modality ;
+	dvps:has_descriptor dvps:sample_rate .
+dvps:bounding_box schema1:description "A rectangular region within a grid-like modality." ;
+	schema1:name "Bounding Box" ;
+	a dvps:Modality ;
+	dvps:has_descriptor dvps:bounding_box_format .
+dvps:grayscale_image schema1:description "An image with a single intensity channel." ;
+	schema1:name "Grayscale Image" ;
+	a dvps:Modality ;
+	skos:broader dvps:image .
+dvps:image schema1:description "A two-dimensional grid of pixels." ;
+	schema1:name "Image" ;
+	a dvps:Modality ;
+	dvps:has_descriptor dvps:height , dvps:width .
+dvps:multi_channel_image schema1:description "An image with an arbitrary number of named channels." ;
+	schema1:name "Multi-channel Image" ;
+	a dvps:Modality ;
+	skos:broader dvps:image ;
+	dvps:has_descriptor dvps:channels .
+dvps:music_audio schema1:description "Audio containing music." ;
+	schema1:name "Music Audio" ;
+	a dvps:Modality ;
+	skos:broader dvps:audio .
+dvps:rgb_image schema1:description "An image with red, green, and blue channels." ;
+	schema1:name "RGB Image" ;
+	a dvps:Modality ;
+	skos:broader dvps:image .
+dvps:speech_audio schema1:description "Audio containing human speech." ;
+	schema1:name "Speech Audio" ;
+	a dvps:Modality ;
+	skos:broader dvps:audio .
+dvps:text schema1:description "Natural language text." ;
+	schema1:name "Text" ;
+	a dvps:Modality ;
+	dvps:has_descriptor dvps:language .
+dvps:video schema1:description "A sequence of image frames over time." ;
+	schema1:name "Video" ;
+	a dvps:Modality ;
+	dvps:has_descriptor dvps:fps , dvps:height , dvps:width .
+dvps:xray_image schema1:description "A grayscale image acquired via X-ray imaging." ;
+	schema1:name "X-ray Image" ;
+	a dvps:Modality ;
+	skos:broader dvps:grayscale_image .
+_:c14n0 a dvps:ModalitiesContainer ;
+	dvps:modalities dvps:audio , dvps:bounding_box , dvps:grayscale_image , dvps:image , dvps:multi_channel_image , dvps:music_audio , dvps:rgb_image , dvps:speech_audio , dvps:text , dvps:video , dvps:xray_image .
