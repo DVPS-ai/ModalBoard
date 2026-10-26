@@ -12,22 +12,24 @@
 <dl class="props">
   <dt>Id</dt><dd><code>{{ m.id }}</code> {{ ui.uri(expand(m.id)) }}</dd>
   <dt>Type</dt><dd>{{ ui.schema_link("Modality") }}</dd>
-  <dt>Broader</dt><dd>{% if ancestors %}{{ ui.modality(ancestors[0]) }}{% else %}<span class="muted">none (top-level modality)</span>{% endif %}</dd>
+  <dt>Broader</dt><dd>{% if ancestors %}{{ ui.modality_list([ancestors[0]]) }}{% else %}<span class="muted">none (top-level modality)</span>{% endif %}</dd>
   <dt>Narrower</dt><dd>{% if children %}{{ ui.modality_list(children) }}{% else %}<span class="muted">none</span>{% endif %}</dd>
+  <dt>Alternate forms</dt><dd>{% if alternate_forms %}{% for form, source in alternate_forms %}{{ ui.modality(form) }}{% if source %} <span class="inherited">inherited from {{ ui.modality(source) }}</span>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}<span class="muted">none</span>{% endif %}</dd>
 </dl>
 
 <h2>Descriptors</h2>
 {% if descriptors %}
 <table>
-  <thead><tr><th>Descriptor</th><th>Datatype</th><th>Unit</th><th>Source</th></tr></thead>
+  <thead><tr><th>Descriptor</th><th>Datatype</th><th>Unit</th><th>Value</th><th>Source</th></tr></thead>
   <tbody>
-    {% for did, src in descriptors %}
-    {% set d = atlas.descriptors[did] %}
+    {% for a in descriptors %}
+    {% set d = atlas.descriptors[a.id] %}
     <tr>
-      <td>{{ ui.descriptor(did) }}</td>
+      <td>{{ ui.descriptor(a.id) }}</td>
       <td><code>{{ d.datatype }}</code>{% if d.multivalued %} <span class="badge">multivalued</span>{% endif %}</td>
       <td>{% if d.unit %}{{ ui.enum_value("UnitEnum", d.unit) }}{% endif %}</td>
-      <td{% if src %} class="inherited"{% endif %}>{% if src %}inherited from {{ ui.modality(src) }}{% else %}declared{% endif %}</td>
+      <td>{% if a.value is not none %}<code>{{ a.value | descriptor_value }}</code>{% if a.fixed_by %} <span class="inherited">fixed by {{ ui.modality(a.fixed_by) }}</span>{% endif %}{% else %}<span class="muted">–</span>{% endif %}</td>
+      <td{% if a.source %} class="inherited"{% endif %}>{% if a.source %}inherited from {{ ui.modality(a.source) }}{% else %}declared{% endif %}</td>
     </tr>
     {% endfor %}
   </tbody>
@@ -59,5 +61,7 @@
 {% else %}
 <p class="empty">No model operates on this modality.</p>
 {% endif %}
-<p><a href="{{ root }}models.html?modality={{ m.id | urlencode }}">Browse and filter models operating on {{ m.name }} →</a></p>
+<p>Browse and filter models with {{ m.name }} as
+  <a href="{{ root }}models.html?input={{ m.id | urlencode }}">input</a> or
+  <a href="{{ root }}models.html?output={{ m.id | urlencode }}">output</a> →</p>
 {% endblock %}

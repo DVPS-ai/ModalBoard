@@ -1,0 +1,6 @@
+# Plugins for linkml-validate --config: schema checks plus the ModalAtlas semantic checks.
+plugins:
+  JsonschemaValidationPlugin:
+    closed: true
+  modalatlas.validate.AtlasSemanticsPlugin:
+    atlas_dir: modalatlas

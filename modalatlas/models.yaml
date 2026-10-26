@@ -6,5 +6,121 @@ multimodal_models:
     precision: BF16
     licence: Apache-2.0
     parameter_count: 35.0
-    input_modalities: [dvps:text, dvps:image, dvps:audio, dvps:video]
+    input_modalities: [dvps:text, dvps:rgb_image, dvps:audio, dvps:video]
     output_modalities: [dvps:text, dvps:speech_audio]
+  - id: dvps:qwen3_vl_8b_instruct
+    name: Qwen3 VL 8B Instruct
+    description: Qwen3 VL 8B Instruct is an 8B parameter vision-language model for image and video understanding, including visual grounding with bounding boxes.
+    checkpoint: Qwen/Qwen3-VL-8B-Instruct
+    precision: BF16
+    licence: Apache-2.0
+    parameter_count: 8.77
+    input_modalities: [dvps:text, dvps:rgb_image, dvps:video]
+    output_modalities: [dvps:text, dvps:bounding_box]
+  - id: dvps:florence_2_large
+    name: Florence-2 Large
+    description: Florence-2 Large is a 0.77B parameter vision foundation model performing captioning, OCR, object detection and grounding from task prompts.
+    checkpoint: microsoft/Florence-2-large
+    precision: FP16
+    licence: MIT
+    parameter_count: 0.78
+    input_modalities: [dvps:text, dvps:rgb_image]
+    output_modalities: [dvps:text, dvps:bounding_box]
+  - id: dvps:chexagent_2_3b
+    name: CheXagent 2 3B
+    description: CheXagent 2 3B is a 3B parameter vision-language model for chest X-ray interpretation.
+    checkpoint: StanfordAIMI/CheXagent-2-3b
+    precision: FP32
+    licence: MIT
+    parameter_count: 3.14
+    input_modalities: [dvps:text, dvps:chest_xray_image]
+    output_modalities: [dvps:text]
+  - id: dvps:pulse_7b
+    name: PULSE 7B
+    description: PULSE 7B is a 7B parameter vision-language model for interpreting ECG images.
+    checkpoint: PULSE-ECG/PULSE-7B
+    precision: BF16
+    licence: Apache-2.0
+    parameter_count: 7.06
+    input_modalities: [dvps:text, dvps:rgb_image]
+    output_modalities: [dvps:text]
+  - id: dvps:phi_4_multimodal_instruct
+    name: Phi-4 Multimodal Instruct
+    description: Phi-4 Multimodal Instruct is a 5.6B parameter model processing text, image and audio inputs.
+    checkpoint: microsoft/Phi-4-multimodal-instruct
+    precision: BF16
+    licence: MIT
+    parameter_count: 5.57
+    input_modalities: [dvps:text, dvps:rgb_image, dvps:audio]
+    output_modalities: [dvps:text]
+  - id: dvps:qwen2_audio_7b_instruct
+    name: Qwen2 Audio 7B Instruct
+    description: Qwen2 Audio 7B Instruct is an 8B parameter audio-language model for speech, sound and music understanding.
+    checkpoint: Qwen/Qwen2-Audio-7B-Instruct
+    precision: BF16
+    licence: Apache-2.0
+    parameter_count: 8.40
+    input_modalities: [dvps:text, dvps:audio]
+    output_modalities: [dvps:text]
+  - id: dvps:kimi_audio_7b_instruct
+    name: Kimi-Audio 7B Instruct
+    description: Kimi-Audio 7B Instruct is a 10B parameter audio foundation model for audio understanding, generation and speech conversation.
+    checkpoint: moonshotai/Kimi-Audio-7B-Instruct
+    precision: BF16
+    licence: MIT
+    parameter_count: 9.77
+    input_modalities: [dvps:text, dvps:audio]
+    output_modalities: [dvps:text, dvps:speech_audio]
+  - id: dvps:ace_step_v1_3_5b
+    name: ACE-Step v1 3.5B
+    description: ACE-Step v1 3.5B is a 3.5B parameter music generation model producing songs from tags and lyrics.
+    checkpoint: ACE-Step/ACE-Step-v1-3.5B
+    precision: BF16
+    licence: Apache-2.0
+    parameter_count: 3.5
+    input_modalities: [dvps:text]
+    output_modalities: [dvps:music_audio]
+  - id: dvps:chatts_14b
+    name: ChatTS 14B
+    description: ChatTS 14B is a 14B parameter model for understanding and reasoning over multivariate time series.
+    checkpoint: bytedance-research/ChatTS-14B
+    precision: FP16
+    licence: Apache-2.0
+    parameter_count: 14.88
+    input_modalities: [dvps:text, dvps:time_series]
+    output_modalities: [dvps:text]
+  - id: dvps:terramind_1_0_base
+    name: TerraMind 1.0 Base
+    description: TerraMind 1.0 Base is a 0.38B parameter any-to-any generative foundation model for Earth observation.
+    checkpoint: ibm-esa-geospatial/TerraMind-1.0-base
+    precision: FP32
+    licence: Apache-2.0
+    parameter_count: 0.38
+    input_modalities: [dvps:sentinel_2_image, dvps:sentinel_1_image, dvps:digital_elevation_model, dvps:land_cover_map, dvps:ndvi_map, dvps:geo_coordinates]
+    output_modalities: [dvps:sentinel_2_image, dvps:sentinel_1_image, dvps:digital_elevation_model, dvps:land_cover_map, dvps:ndvi_map, dvps:geo_coordinates]
+  - id: dvps:terramind_1_0_large
+    name: TerraMind 1.0 Large
+    description: TerraMind 1.0 Large is a 0.95B parameter any-to-any generative foundation model for Earth observation.
+    checkpoint: ibm-esa-geospatial/TerraMind-1.0-large
+    precision: FP32
+    licence: Apache-2.0
+    parameter_count: 0.95
+    input_modalities: [dvps:sentinel_2_image, dvps:sentinel_1_image, dvps:digital_elevation_model, dvps:land_cover_map, dvps:ndvi_map, dvps:geo_coordinates]
+    output_modalities: [dvps:sentinel_2_image, dvps:sentinel_1_image, dvps:digital_elevation_model, dvps:land_cover_map, dvps:ndvi_map, dvps:geo_coordinates]
+  - id: dvps:galileo_base
+    name: Galileo Base
+    description: Galileo Base is a 0.09B parameter remote sensing encoder producing embeddings from multimodal Earth observation inputs.
+    checkpoint: nasaharvest/galileo
+    precision: FP32
+    licence: MIT
+    parameter_count: 0.09
+    input_modalities: [dvps:sentinel_2_image, dvps:sentinel_1_image, dvps:ndvi_map, dvps:digital_elevation_model, dvps:land_cover_map, dvps:era5_time_series, dvps:terraclimate_time_series, dvps:viirs_night_lights_time_series, dvps:geo_coordinates]
+  - id: dvps:flair_inc_rgb_15cl_resnet34_unet
+    name: FLAIR-INC RGB 15cl ResNet34 U-Net
+    description: FLAIR-INC RGB 15cl ResNet34 U-Net is a 0.024B parameter model that segments aerial RGB images into 15 land cover classes.
+    checkpoint: IGNF/FLAIR-INC_rgb_15cl_resnet34-unet
+    precision: FP32
+    licence: Etalab-2.0
+    parameter_count: 0.024
+    input_modalities: [dvps:rgb_image]
+    output_modalities: [dvps:land_cover_map]

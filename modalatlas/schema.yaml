@@ -37,11 +37,13 @@ classes:
   DescriptorsContainer:
     is_a: Container
     description: A collection of modality descriptors.
-    attributes:
+    slots:
+      - descriptors
+    slot_usage:
       descriptors:
-        range: Descriptor
-        multivalued: true
+        inlined: true
         inlined_as_list: true
+        description: The descriptors defined in the atlas.
   ModelsContainer:
     is_a: Container
     description: A collection of multimodal models.
@@ -63,10 +65,40 @@ classes:
     is_a: NamedThing
     description: >-
       A modality is a way of representing real-world information. A modality inherits
-      the descriptors of the modalities it is narrower than (via broader).
+      the descriptors of the modalities it is narrower than (via broader), along with
+      their fixed values.
     slots:
       - broader
-      - has_descriptor
+      - alternate_forms
+      - descriptors
+      - descriptor_values
+  DescriptorValue:
+    description: A descriptor fixed to a constant value by a modality.
+    exactly_one_of:
+      - slot_conditions: {value: {required: true}}
+      - slot_conditions: {multivalues: {required: true}}
+    attributes:
+      descriptor:
+        range: Descriptor
+        inlined: false
+        required: true
+        description: The descriptor being fixed.
+      value:
+        any_of:
+          - range: string
+          - range: integer
+          - range: float
+          - range: boolean
+        description: The fixed value of a single-valued descriptor.
+      multivalues:
+        any_of:
+          - range: string
+          - range: integer
+          - range: float
+          - range: boolean
+        multivalued: true
+        minimum_cardinality: 1
+        description: The fixed ordered values of a multivalued descriptor.
   Descriptor:
     is_a: NamedThing
     description: A descriptor that instances of a modality can have, e.g., the height of an image.
@@ -106,11 +138,21 @@ slots:
     range: Modality
     inlined: false
     description: The more general modality this modality is a specialization of.
-  has_descriptor:
+  alternate_forms:
+    range: Modality
+    multivalued: true
+    inlined: false
+    description: Other modalities in which instances of this modality can also be represented; also applies to its narrower modalities.
+  descriptors:
     range: Descriptor
     multivalued: true
     inlined: false
     description: The descriptors declared by the modality, in addition to those inherited from broader modalities.
+  descriptor_values:
+    range: DescriptorValue
+    multivalued: true
+    inlined_as_list: true
+    description: Descriptors this modality fixes to a constant value; the value also applies to its narrower modalities.
   datatype:
     range: DatatypeEnum
     description: The datatype of the descriptor values.
@@ -189,3 +231,33 @@ enums:
         meaning: spdx:ISC
       MPL-2.0:
         meaning: spdx:MPL-2.0
+      AFL-3.0:
+        meaning: spdx:AFL-3.0
+      BSL-1.0:
+        meaning: spdx:BSL-1.0
+      Zlib:
+        meaning: spdx:Zlib
+      Unlicense:
+        meaning: spdx:Unlicense
+      CC0-1.0:
+        meaning: spdx:CC0-1.0
+      CC-BY-4.0:
+        meaning: spdx:CC-BY-4.0
+      CC-BY-SA-4.0:
+        meaning: spdx:CC-BY-SA-4.0
+      CC-BY-NC-4.0:
+        meaning: spdx:CC-BY-NC-4.0
+      CC-BY-NC-SA-4.0:
+        meaning: spdx:CC-BY-NC-SA-4.0
+      CC-BY-ND-4.0:
+        meaning: spdx:CC-BY-ND-4.0
+      CC-BY-NC-ND-4.0:
+        meaning: spdx:CC-BY-NC-ND-4.0
+      GPL-3.0-only:
+        meaning: spdx:GPL-3.0-only
+      LGPL-3.0-only:
+        meaning: spdx:LGPL-3.0-only
+      AGPL-3.0-only:
+        meaning: spdx:AGPL-3.0-only
+      Etalab-2.0:
+        meaning: spdx:etalab-2.0

@@ -10,6 +10,7 @@ atlas_schema := atlas_dir / "schema.yaml"
 atlas_descriptors := atlas_dir / "descriptors.yaml"
 atlas_modalities := atlas_dir / "modalities.yaml"
 atlas_models := atlas_dir / "models.yaml"
+atlas_validate_config := atlas_dir / "linkml-validate.yaml"
 
 atlas_schema_owl := atlas_ttl_dir / "schema.owl.ttl"
 atlas_descriptors_ttl := atlas_ttl_dir / "descriptors.ttl"
@@ -20,9 +21,9 @@ default:
     @just --list
 
 validate-atlas:
-    linkml-validate -s {{atlas_schema}} -C DescriptorsContainer {{atlas_descriptors}}
-    linkml-validate -s {{atlas_schema}} -C ModalitiesContainer {{atlas_modalities}}
-    linkml-validate -s {{atlas_schema}} -C ModelsContainer {{atlas_models}}
+    linkml-validate --config {{atlas_validate_config}} -s {{atlas_schema}} -C DescriptorsContainer {{atlas_descriptors}}
+    linkml-validate --config {{atlas_validate_config}} -s {{atlas_schema}} -C ModalitiesContainer {{atlas_modalities}}
+    linkml-validate --config {{atlas_validate_config}} -s {{atlas_schema}} -C ModelsContainer {{atlas_models}}
 
 build-atlas-ttl: validate-atlas
     mkdir -p {{atlas_ttl_dir}}

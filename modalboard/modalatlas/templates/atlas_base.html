@@ -20,6 +20,6 @@
   </aside>
 {% endblock %}
 {% block scripts %}
-  <script src="{{ root }}search-index.js"></script>
-  <script src="{{ root }}static/search.js"></script>
+  <script src="{{ root }}search-index.js?v={{ asset_version('modalatlas/search-index.js') }}"></script>
+  <script src="{{ root }}static/search.js?v={{ asset_version('modalatlas/static/search.js') }}"></script>
 {% endblock %}

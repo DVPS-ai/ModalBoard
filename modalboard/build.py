@@ -6,13 +6,14 @@ Usage: python -m modalboard.build --out site
 from __future__ import annotations
 
 import argparse
+import hashlib
 import shutil
 import sys
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from modalatlas import ATLAS_DIR, AtlasError, load_atlas
+from modalatlas.validate import ATLAS_DIR, AtlasError, load_atlas
 from modalboard.modalatlas import build as atlas_site
 
 PACKAGE_DIR = Path(__file__).resolve().parent
@@ -30,7 +31,13 @@ def make_env() -> Environment:
         lstrip_blocks=True,
     )
     env.filters["billions"] = atlas_site.format_billions
+    env.filters["descriptor_value"] = atlas_site.format_descriptor_value
     return env
+
+
+def asset_version(out: Path, path: str) -> str:
+    """Short content hash of a built asset, appended to its URL so browsers refetch it on change."""
+    return hashlib.sha256((out / path).read_bytes()).hexdigest()[:10]
 
 
 def build_site(atlas_dir: Path, out: Path, license_file: Path = LICENSE_FILE) -> None:
@@ -41,6 +48,7 @@ def build_site(atlas_dir: Path, out: Path, license_file: Path = LICENSE_FILE) ->
         shutil.rmtree(out)
     out.mkdir(parents=True)
     shutil.copytree(STATIC_DIR, out / "static")
+    env.globals["asset_version"] = lambda path: asset_version(out, path)
 
     html = env.get_template("home.html").render(
         root="", site_root="", component="home", atlas=atlas, schema=atlas.sv.schema

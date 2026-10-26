@@ -29,7 +29,9 @@
   <h2>Download</h2>
   <p>The atlas is defined by four LinkML files: the schema, the descriptors, the modalities and the models.</p>
   <p><a class="button" href="{{ downloads.archive }}" download>Download all LinkML files (.zip, {{ (downloads.archive_size / 1024) | round(1) }} KB)</a></p>
-  <p>The archive also includes the licence. Individual files:</p>
+  <p>The archive also includes the licence and <code>validate.py</code>, a <code>linkml-validate</code> plugin that checks what the schema alone cannot (dangling references, cycles in <code>broader</code>, fixed descriptor values), configured in <code>linkml-validate.yaml</code>. With <code>linkml</code> installed, validate each data file from the extracted folder, e.g.:</p>
+  <pre><code>PYTHONPATH=. linkml-validate --config linkml-validate.yaml -s schema.yaml -C ModalitiesContainer modalities.yaml</code></pre>
+  <p>Use <code>DescriptorsContainer</code> with <code>descriptors.yaml</code> and <code>ModelsContainer</code> with <code>models.yaml</code>. To run only the semantic checks on all files at once: <code>python validate.py</code>. Individual LinkML files:</p>
   <ul>
     {% for f in downloads.files %}
     <li><a href="{{ f }}" download><code>{{ f.rsplit("/", 1)[-1] }}</code></a></li>

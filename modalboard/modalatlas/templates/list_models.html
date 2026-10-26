@@ -6,19 +6,20 @@
 <p class="lead">Multimodal models and the modalities they consume and produce. Instances of {{ ui.schema_link("MultimodalModel") }}.</p>
 
 {% set models = atlas.models.values() | list %}
-<form class="filters" data-list-filter>
+<form class="filters" data-list-filter data-require-filter>
   <input type="search" name="q" placeholder="Search models…">
-  <select name="modality">
-    <option value="">Any modality</option>
-    {% for mid, depth in tree %}
-    <option value="{{ mid }}">{{ "\u2003" * depth }}{{ atlas.modalities[mid].name }}</option>
-    {% endfor %}
-  </select>
-  <select name="direction">
-    <option value="any">as input or output</option>
-    <option value="input">as input</option>
-    <option value="output">as output</option>
-  </select>
+  {% for direction, label in [("input", "Input"), ("output", "Output")] %}
+  <div class="modality-picker" data-modality-picker data-picked="{{ direction }}-picked">
+    <div class="picker-box">
+      <span class="picker-label">{{ label }}</span>
+      <input type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false"
+             aria-controls="{{ direction }}-suggestions" aria-label="Search {{ label | lower }} modalities"
+             placeholder="Search modalities…">
+    </div>
+    <ul class="suggestions" id="{{ direction }}-suggestions" role="listbox" data-suggestions hidden></ul>
+    <input type="hidden" name="{{ direction }}" data-multi>
+  </div>
+  {% endfor %}
   <select name="licence">
     <option value="">Any licence</option>
     {% for v in models | selectattr("licence") | map(attribute="licence") | unique | sort %}
@@ -32,10 +33,26 @@
     {% endfor %}
   </select>
   <span class="count" data-count></span>
+  <div class="filter-options">
+    <label class="checkbox" data-tooltip="Also match models declared on a broader modality of the selected modalities">
+      <input type="checkbox" name="broader" value="yes" data-option checked> Include broader modalities
+    </label>
+    <label class="checkbox" data-tooltip="Also match models supporting an alternate form of the selected modalities">
+      <input type="checkbox" name="alternates" value="yes" data-option> Include alternate forms
+    </label>
+  </div>
+  <div class="picked-row" data-picked-row hidden>
+    {% for direction, label in [("input", "Input"), ("output", "Output")] %}
+    <div class="picked-group" id="{{ direction }}-picked" hidden>
+      <span class="picker-label">{{ label }}:</span>
+      <span data-chips></span>
+    </div>
+    {% endfor %}
+  </div>
 </form>
-<p class="hint">Filtering by a modality also lists models declared on one of its broader modalities, e.g. a model accepting Image also operates on RGB Image. Matching modalities are highlighted.</p>
+<p class="hint">Search, or select input or output modalities, a licence, or a precision, to list models. Selected modalities must all match. Matching modalities are highlighted.</p>
 
-<table>
+<table hidden>
   <thead><tr><th>Name</th><th>Checkpoint</th><th>Parameters</th><th>Precision</th><th>Licence</th><th>Input</th><th>Output</th></tr></thead>
   <tbody data-list>
     {% for model_id, model in atlas.models.items() %}

@@ -42,8 +42,11 @@
       </td>
       <td><code>{{ mid }}</code></td>
       <td>
-        {% for did, src in effective_descriptors(mid) %}
-        <span class="chip{% if src %} inherited{% endif %}"{% if src %} title="inherited from {{ atlas.modalities[src].name }}"{% endif %}>{{ ui.descriptor(did) }}</span>
+        {% for a in effective_descriptors(mid) %}
+        {% set notes = [] %}
+        {% if a.source %}{% set _ = notes.append("inherited from " ~ atlas.modalities[a.source].name) %}{% endif %}
+        {% if a.value is not none %}{% set _ = notes.append("fixed to " ~ (a.value | descriptor_value)) %}{% endif %}
+        <span class="chip{% if a.source %} inherited{% endif %}"{% if notes %} title="{{ notes | join('; ') }}"{% endif %}>{{ ui.descriptor(a.id) }}</span>
         {% endfor %}
       </td>
       <td>{{ m.description }}</td>

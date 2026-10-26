@@ -13,7 +13,7 @@ ModalBoard collects leaderboards of the **performance** and **trustworthiness** 
 | Trustworthiness leaderboard | [`leaderboards/trustworthiness/`](leaderboards/trustworthiness/) | Planned |
 | Website | [`modalboard/`](modalboard/) | Implemented (home page + ModalAtlas) |
 
-- **ModalAtlas** is a knowledge graph, written in [LinkML](https://linkml.io), with its schema. It describes domain-specific modalities, the descriptors that characterize them, and the models that consume or produce them. It also ships a small Python API (`modalatlas/atlas.py`) to load and validate the data, and OWL/TTL exports.
+- **ModalAtlas** is a knowledge graph, written in [LinkML](https://linkml.io), with its schema. It describes domain-specific modalities, the descriptors that characterize them, and the models that consume or produce them. It also ships a small Python API (`modalatlas/validate.py`) to load and validate the data, and OWL/TTL exports.
 - **Leaderboards** will rank models on benchmarks, either by score (performance) or by robustness, fairness, calibration and safety (trustworthiness). See [`leaderboards/README.md`](leaderboards/README.md).
 - **Website** (`modalboard/`) generates the static ModalBoard website: a home page linking to one sub-site per component. ModalAtlas pages are rendered by `modalboard/modalatlas/`.
 

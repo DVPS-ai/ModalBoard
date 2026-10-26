@@ -17,13 +17,4 @@
   <dt>Input modalities</dt><dd>{{ ui.modality_list(model.input_modalities or []) }}</dd>
   <dt>Output modalities</dt><dd>{{ ui.modality_list(model.output_modalities or []) }}</dd>
 </dl>
-
-{% if narrower.input or narrower.output %}
-<h2>Narrower modalities</h2>
-<p class="hint">Modalities that specialize the declared ones, which this model therefore also operates on.</p>
-<dl class="props">
-  {% if narrower.input %}<dt>As input</dt><dd>{{ ui.modality_list(narrower.input) }}</dd>{% endif %}
-  {% if narrower.output %}<dt>As output</dt><dd>{{ ui.modality_list(narrower.output) }}</dd>{% endif %}
-</dl>
-{% endif %}
 {% endblock %}

@@ -9,15 +9,15 @@ ModalAtlas is the ModalBoard component that provides a structured knowledge base
 ## Data (`modalatlas/`)
 - `schema.yaml`: schema of the knowledge base, which re-uses elements of other ontologies. Its `version` names the downloadable zip.
 - `descriptors.yaml`: attributes that describe modalities, e.g., `sample_rate` for the `audio` modality.
-- `modalities.yaml`: modalities, defined using the descriptors. Subclassing of modalities can be specified using the `broader` property; a modality inherits the descriptors of its broader modalities.
+- `modalities.yaml`: modalities, defined using the descriptors. Subclassing of modalities can be specified using the `broader` property; a modality inherits the descriptors of its broader modalities. `descriptor_values` fixes an available descriptor to a constant (`value` for single-valued descriptors, `multivalues` for multivalued ones), e.g. `rgb_image` fixes `channels`; fixed values are inherited and cannot be fixed again. `alternate_forms` lists other modalities a modality can also be represented as (e.g. `ecg` as `rgb_image`, `bounding_box` as `text`); they are inherited by narrower modalities.
 - `models.yaml`: models, each defining the input/output modalities they operate on. A model declared on a modality also operates on its narrower modalities.
-- `atlas.py`: Python API (re-exported by `__init__.py`); loads schema and data, fails on dangling references or `broader` cycles, derives inheritance.
+- `validate.py`: Python API to load the data (`load_atlas`, raising `AtlasError`), and the semantic checks the schema cannot express: duplicate ids, dangling references, `broader` cycles, `descriptor_values` consistency, `alternate_forms` consistency. Each check returns `list[Problem]` and is listed in `CHECKS`; add new rules there. `AtlasSemanticsPlugin` runs them inside `linkml-validate` (enabled by `linkml-validate.yaml`), reporting each problem for the file of its entity. `python -m modalatlas.validate` runs them standalone. Import from `modalatlas.validate`; `__init__.py` re-exports nothing.
 
 ## Website (`modalboard/modalatlas/`)
-- `build.py` renders the atlas pages, `search-index.js` and `downloads/` (LinkML files plus a versioned zip including `LICENSE`) into `site/modalatlas/`; `templates/` (`atlas_base.html` extends the shared `modalboard/templates/base.html`) and `static/search.js` (client-side search and filters).
+- `build.py` holds the queries over the atlas (`effective_descriptors` returning `DescriptorAssignment`, `effective_alternate_forms`, `models_for_modality`, `modality_closure`, `modality_tree`) and renders the atlas pages, `search-index.js` and `downloads/` (LinkML files plus a versioned zip including `validate.py`, a `linkml-validate.yaml` rewritten to run from the archive root, and `LICENSE`) into `site/modalatlas/`; `templates/` (`atlas_base.html` extends the shared `modalboard/templates/base.html`) and `static/search.js` (client-side search and filters).
 
 ## Commands (`justfile`, run inside `.venv`)
-- `just validate-atlas`: validate each data file against the schema.
+- `just validate-atlas`: run `linkml-validate --config modalatlas/linkml-validate.yaml` on each data file (schema and semantic checks).
 - `just site`: validate, then build the ModalBoard site into `site/`; `just serve [port]` serves it.
 - `just build-atlas-ttl`: generate OWL/TTL files into `modalatlas/ttl/` (not used by the site).
 - `just clean`: remove `modalatlas/ttl/` and `site/` (both gitignored).

@@ -18,7 +18,7 @@ descriptors:
     multivalued: true
   - id: dvps:sample_rate
     name: Sample Rate
-    description: The sample rate of the audio.
+    description: The sample rate of the sampled signal.
     datatype: integer
     unit: Hz
   - id: dvps:fps
@@ -31,3 +31,12 @@ descriptors:
     description: The coordinate format of the bounding box.
     datatype: string
     allowed_values: [XYXY, XYWH, CXCYWH, YXYX, YXHW]
+  - id: dvps:crs
+    name: Coordinate Reference System
+    description: The coordinate reference system, as an EPSG code.
+    datatype: string
+  - id: dvps:axis_order
+    name: Axis Order
+    description: The order of the latitude and longitude axes.
+    datatype: string
+    allowed_values: [LatLon, LonLat]

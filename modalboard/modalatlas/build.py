@@ -6,20 +6,16 @@ import json
 import re
 import shutil
 import zipfile
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
+import yaml
 from jinja2 import Environment
 from linkml_runtime.utils.schemaview import SchemaView
 
-from modalatlas import (
-    LINKML_FILES,
-    Atlas,
-    AtlasError,
-    effective_descriptors,
-    modality_closure,
-    modality_tree,
-    models_for_modality,
-)
+from modalatlas import validate
+from modalatlas.validate import LINKML_FILES, Atlas, AtlasError
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 TEMPLATES_DIR = PACKAGE_DIR / "templates"
@@ -28,8 +24,87 @@ STATIC_DIR = PACKAGE_DIR / "static"
 HF_CHECKPOINT_RE = re.compile(r"^[\w.-]+/[\w.-]+$")
 
 DOWNLOADS_DIR = "downloads"
+VALIDATE_CONFIG = "linkml-validate.yaml"
 # Fixed timestamp so that rebuilding unchanged sources yields a byte-identical archive.
 ARCHIVE_DATE = (1980, 1, 1, 0, 0, 0)
+
+
+# ================================ Queries ====================================== #
+
+
+@dataclass
+class DescriptorAssignment:
+    id: str
+    source: str | None  # modality declaring it, None if declared here
+    value: Any = None  # fixed value (scalar or list), None if not fixed
+    fixed_by: str | None = None  # modality fixing it, None if fixed here
+
+
+def effective_descriptors(atlas: Atlas, mid: str) -> list[DescriptorAssignment]:
+    """Descriptors of a modality, declared or inherited, with their fixed values."""
+    lineage = [mid, *atlas.ancestors[mid]]
+    result: dict[str, DescriptorAssignment] = {}
+    for lid in lineage:
+        for did in atlas.modalities[lid].get("descriptors", []):
+            result.setdefault(
+                did, DescriptorAssignment(did, None if lid == mid else lid)
+            )
+    for lid in lineage:
+        for dv in atlas.modalities[lid].get("descriptor_values", []):
+            assignment = result[dv["descriptor"]]
+            assignment.value = dv["multivalues"] if "multivalues" in dv else dv["value"]
+            assignment.fixed_by = None if lid == mid else lid
+    return list(result.values())
+
+
+def effective_alternate_forms(atlas: Atlas, mid: str) -> list[tuple[str, str | None]]:
+    """Alternate forms of a modality, with the broader modality listing them (None if here)."""
+    result: dict[str, str | None] = {}
+    for lid in [mid, *atlas.ancestors[mid]]:
+        for form in atlas.modalities[lid].get("alternate_forms", []):
+            result.setdefault(form, None if lid == mid else lid)
+    return list(result.items())
+
+
+def models_for_modality(atlas: Atlas, mid: str) -> list[dict]:
+    """Models operating on a modality, directly or via one of its broader modalities."""
+    lineage = [mid, *atlas.ancestors[mid]]
+    rows = []
+    for model_id, model in atlas.models.items():
+        row = {"model": model_id}
+        for direction in ("input", "output"):
+            listed = model.get(f"{direction}_modalities", [])
+            match = next((m for m in lineage if m in listed), None)
+            row[direction] = (
+                None if match is None else {"via": None if match == mid else match}
+            )
+        if row["input"] or row["output"]:
+            rows.append(row)
+    return rows
+
+
+def modality_closure(atlas: Atlas, listed: list[str]) -> list[str]:
+    """The listed modalities plus all their narrower modalities."""
+    closure: list[str] = []
+    for mid in listed:
+        for m in [mid, *sorted(atlas.descendants[mid])]:
+            if m not in closure:
+                closure.append(m)
+    return closure
+
+
+def modality_tree(atlas: Atlas) -> list[tuple[str, int]]:
+    order: list[tuple[str, int]] = []
+
+    def visit(mid: str, depth: int) -> None:
+        order.append((mid, depth))
+        for child in atlas.children[mid]:
+            visit(child, depth + 1)
+
+    for mid, m in atlas.modalities.items():
+        if not m.get("broader"):
+            visit(mid, 0)
+    return order
 
 
 # ================================ Page helpers ================================= #
@@ -55,6 +130,11 @@ def format_billions(n: float | None) -> str:
     if n is None:
         return ""
     return f"{n:.2f}".rstrip("0").rstrip(".") + "B"
+
+
+def format_descriptor_value(value: Any) -> str:
+    values = value if isinstance(value, list) else [value]
+    return ", ".join(json.dumps(v) if isinstance(v, bool) else str(v) for v in values)
 
 
 def checkpoint_url(checkpoint: str | None) -> str | None:
@@ -186,7 +266,8 @@ def build_search_index(atlas: Atlas, urls: dict[str, str]) -> list[dict]:
             }
         )
     for mid, m in atlas.modalities.items():
-        descs = [did for did, _ in effective_descriptors(atlas, mid)]
+        assignments = effective_descriptors(atlas, mid)
+        descs = [a.id for a in assignments]
         index.append(
             {
                 "type": "modality",
@@ -195,10 +276,22 @@ def build_search_index(atlas: Atlas, urls: dict[str, str]) -> list[dict]:
                 "description": m.get("description", ""),
                 "url": urls[mid],
                 "keywords": [atlas.descriptors[did].get("name", did) for did in descs]
-                + [atlas.modalities[a].get("name", a) for a in atlas.ancestors[mid]],
+                + [atlas.modalities[a].get("name", a) for a in atlas.ancestors[mid]]
+                + [
+                    atlas.modalities[form].get("name", form)
+                    for form, _ in effective_alternate_forms(atlas, mid)
+                ]
+                + [
+                    format_descriptor_value(a.value)
+                    for a in assignments
+                    if a.value is not None
+                ],
                 "facets": {
                     "descriptor": descs,
                     "broader": [mid, *atlas.ancestors[mid]],
+                    "alternate_forms": [
+                        form for form, _ in effective_alternate_forms(atlas, mid)
+                    ],
                 },
             }
         )
@@ -221,15 +314,31 @@ def build_search_index(atlas: Atlas, urls: dict[str, str]) -> list[dict]:
                     )
                 ],
                 "facets": {
-                    "modality_input": inputs,
-                    "modality_output": outputs,
-                    "modality_any": list(dict.fromkeys(inputs + outputs)),
+                    "input": inputs,
+                    "output": outputs,
+                    "input_declared": model.get("input_modalities", []),
+                    "output_declared": model.get("output_modalities", []),
                     "precision": [model.get("precision") or ""],
                     "licence": [model.get("licence") or ""],
                 },
             }
         )
     return index
+
+
+def archive_validate_config(atlas_dir: Path) -> bytes:
+    """The linkml-validate config, adapted to run from the root of the extracted archive."""
+    config = yaml.safe_load((atlas_dir / VALIDATE_CONFIG).read_text())
+    plugin = validate.AtlasSemanticsPlugin.__name__
+    plugins = {}
+    for name, args in config["plugins"].items():
+        if name == f"{validate.__name__}.{plugin}":
+            name, args = f"validate.{plugin}", {**(args or {}), "atlas_dir": "."}
+        plugins[name] = args
+    header = "# Run from this folder: PYTHONPATH=. linkml-validate --config linkml-validate.yaml ...\n"
+    return (
+        header + yaml.safe_dump({**config, "plugins": plugins}, sort_keys=False)
+    ).encode()
 
 
 def write_downloads(atlas: Atlas, out: Path, license_file: Path) -> dict:
@@ -239,11 +348,12 @@ def write_downloads(atlas: Atlas, out: Path, license_file: Path) -> dict:
     target.mkdir(parents=True)
     stem = f"modalatlas-{atlas.sv.schema.version}"
     archive = target / f"{stem}.zip"
-    members = [(atlas.atlas_dir / name, name) for name in LINKML_FILES]
-    members.append((license_file, "LICENSE"))
+    members = [((atlas.atlas_dir / name).read_bytes(), name) for name in LINKML_FILES]
+    members.append((Path(validate.__file__).read_bytes(), "validate.py"))
+    members.append((archive_validate_config(atlas.atlas_dir), VALIDATE_CONFIG))
+    members.append((license_file.read_bytes(), "LICENSE"))
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
-        for source, name in members:
-            data = source.read_bytes()
+        for data, name in members:
             if name in LINKML_FILES:
                 (target / name).write_bytes(data)
             info = zipfile.ZipInfo(f"{stem}/{name}", date_time=ARCHIVE_DATE)
@@ -304,22 +414,20 @@ def build_atlas_pages(
         section="modalities",
         tree=modality_tree(atlas),
     )
-    render(
-        "list_models.html", "models.html", section="models", tree=modality_tree(atlas)
-    )
+    render("list_models.html", "models.html", section="models")
     render("list_schema.html", "schema.html", section="schema")
 
     for did, d in atlas.descriptors.items():
         declared = [
             mid
             for mid, m in atlas.modalities.items()
-            if did in m.get("has_descriptor", [])
+            if did in m.get("descriptors", [])
         ]
         inherited = [
-            (mid, src)
+            (mid, a.source)
             for mid in atlas.modalities
-            for desc, src in effective_descriptors(atlas, mid)
-            if desc == did and src is not None
+            for a in effective_descriptors(atlas, mid)
+            if a.id == did and a.source is not None
         ]
         render(
             "descriptor.html",
@@ -338,23 +446,17 @@ def build_atlas_pages(
             m=m,
             ancestors=atlas.ancestors[mid],
             children=atlas.children[mid],
+            alternate_forms=effective_alternate_forms(atlas, mid),
             descriptors=effective_descriptors(atlas, mid),
             models=models_for_modality(atlas, mid),
         )
 
     for model_id, model in atlas.models.items():
-        narrower = {}
-        for direction in ("input", "output"):
-            listed = model.get(f"{direction}_modalities", [])
-            narrower[direction] = [
-                mid for mid in modality_closure(atlas, listed) if mid not in listed
-            ]
         render(
             "model.html",
             urls[model_id],
             section="models",
             model=model,
-            narrower=narrower,
         )
 
     for name, view in schema["classes"].items():
