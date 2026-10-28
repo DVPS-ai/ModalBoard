@@ -2,7 +2,7 @@
 
 > Status: planned. This directory only contains design notes; nothing is implemented yet.
 
-Leaderboards is one tab of the ModalBoard website. The landing page (`site/index.html`) is empty. Performance and trustworthiness are two families of rankings within that tab, not separate website components:
+Leaderboards is one tab of the ModalBoard website. The landing page (`site/index.html`) is empty. Performance and trustworthiness are two families of rankings within that tab:
 
 - [Performance](performance/README.md): how well models solve tasks.
 - [Trustworthiness](trustworthiness/README.md): how reliably and safely models behave.
