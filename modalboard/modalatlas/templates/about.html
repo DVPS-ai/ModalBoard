@@ -1,0 +1,11 @@
+{% extends "atlas_base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h1>About</h1>
+<dl class="props">
+  <dt>Schema id</dt><dd><a class="uri" href="{{ schema.id }}">{{ schema.id }}</a></dd>
+  <dt>Version</dt><dd>{{ schema.version }}</dd>
+  {% if schema.license %}<dt>License</dt><dd><a class="uri" href="{{ schema.license }}">{{ schema.license }}</a></dd>{% endif %}
+</dl>
+<p>This work was funded under the Horizon Europe grant 101213369 DVPS.</p>
+{% endblock %}

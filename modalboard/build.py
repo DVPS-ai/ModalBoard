@@ -50,8 +50,8 @@ def build_site(atlas_dir: Path, out: Path, license_file: Path = LICENSE_FILE) ->
     shutil.copytree(STATIC_DIR, out / "static")
     env.globals["asset_version"] = lambda path: asset_version(out, path)
 
-    html = env.get_template("home.html").render(
-        root="", site_root="", component="home", atlas=atlas, schema=atlas.sv.schema
+    html = env.get_template("leaderboards.html").render(
+        root="", site_root="", component="leaderboards"
     )
     (out / "index.html").write_text(html)
 

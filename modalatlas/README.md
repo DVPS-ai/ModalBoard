@@ -123,6 +123,16 @@ From the repository root, inside `.venv`:
 - `just site` validates, then rebuilds the website. It also fails on ids that map to the same web page.
 - `just serve` builds and serves the website; the atlas is at `http://localhost:8000/modalatlas/`.
 
+### From the downloaded archive
+
+The zip from the website contains the files in the table above and `LICENSE`. With `linkml` installed, validate each data file from the extracted folder:
+
+```sh
+PYTHONPATH=. linkml-validate --config linkml-validate.yaml -s schema.yaml -C ModalitiesContainer modalities.yaml
+```
+
+Use `DescriptorsContainer` with `descriptors.yaml` and `ModelsContainer` with `models.yaml`. `python validate.py` runs only the semantic checks, on all files at once.
+
 ## Adding a semantic check
 
 In [`validate.py`](validate.py), write a function that takes the `Atlas` and returns a list of `Problem(kind, entity, message)`, where `kind` is `"descriptor"`, `"modality"` or `"model"`, and `entity` is the id of the entry at fault. Then append it to `CHECKS`. The checks run after `compute_hierarchy`, so `atlas.ancestors`, `atlas.children` and `atlas.descendants` are available. The data may still contain other errors, so do not assume that references resolve. The plugin, `python -m modalatlas.validate` and the website build all pick up the new check.

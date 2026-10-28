@@ -6,6 +6,6 @@ alwaysApply: true
 ModalBoard: leaderboards of performance and trustworthiness of multimodal models. Currently a sketch.
 
 - `modalatlas/`: ModalAtlas, knowledge graph of modalities and models (implemented, see `modalatlas.mdc`).
-- `leaderboards/performance/`, `leaderboards/trustworthiness/`: planned, design notes only. Do not implement.
-- `modalboard/`: builds the ModalBoard website into `site/` (`just site`, `just serve`); one sub-package per component, e.g. `modalboard/modalatlas/` renders `site/modalatlas/`.
-- Conventions: leaderboards reference ModalAtlas ids; component outputs go to `site/<component>/` and `build/<component>/`.
+- `leaderboards/performance/`, `leaderboards/trustworthiness/`: planned, design notes only. Do not implement ranking data.
+- `modalboard/`: builds one website into `site/` (`just site`, `just serve`). Two tabs: Leaderboards, an empty page at `site/index.html`, and ModalAtlas, rendered by `modalboard/modalatlas/` into `site/modalatlas/`.
+- Conventions: leaderboards reference ModalAtlas ids. Performance and trustworthiness belong to the Leaderboards tab; they are not separate site components.

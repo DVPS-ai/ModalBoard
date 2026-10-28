@@ -342,8 +342,10 @@ def archive_validate_config(atlas_dir: Path) -> bytes:
 
 
 def write_downloads(atlas: Atlas, out: Path, license_file: Path) -> dict:
-    if not license_file.is_file():
-        raise AtlasError(f"licence file not found: {license_file}")
+    readme_file = atlas.atlas_dir / "README.md"
+    for path, label in ((license_file, "licence"), (readme_file, "readme")):
+        if not path.is_file():
+            raise AtlasError(f"{label} file not found: {path}")
     target = out / DOWNLOADS_DIR
     target.mkdir(parents=True)
     stem = f"modalatlas-{atlas.sv.schema.version}"
@@ -351,6 +353,7 @@ def write_downloads(atlas: Atlas, out: Path, license_file: Path) -> dict:
     members = [((atlas.atlas_dir / name).read_bytes(), name) for name in LINKML_FILES]
     members.append((Path(validate.__file__).read_bytes(), "validate.py"))
     members.append((archive_validate_config(atlas.atlas_dir), VALIDATE_CONFIG))
+    members.append((readme_file.read_bytes(), "README.md"))
     members.append((license_file.read_bytes(), "LICENSE"))
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
         for data, name in members:
@@ -416,6 +419,7 @@ def build_atlas_pages(
     )
     render("list_models.html", "models.html", section="models")
     render("list_schema.html", "schema.html", section="schema")
+    render("about.html", "about.html", section="about")
 
     for did, d in atlas.descriptors.items():
         declared = [

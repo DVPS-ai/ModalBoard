@@ -51,9 +51,8 @@ code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; }
 }
 .topbar-brand { font-weight: 700; font-size: 1.1rem; color: var(--fg); }
 .topbar nav { display: flex; gap: 0.25rem; }
-.topbar nav a, .topbar nav .planned { padding: 0.3rem 0.6rem; border-radius: 6px; color: var(--fg); }
+.topbar nav a { padding: 0.3rem 0.6rem; border-radius: 6px; color: var(--fg); }
 .topbar nav a.active, .topbar nav a:hover { background: var(--accent-bg); color: var(--accent); text-decoration: none; }
-.topbar nav .planned { color: var(--muted); cursor: default; }
 
 .layout { display: flex; min-height: calc(100vh - var(--topbar-height)); }
 
@@ -254,13 +253,6 @@ tr[hidden] { display: none; }
 .card { padding: 1rem; border: 1px solid var(--border); border-radius: 8px; color: var(--fg); }
 .card strong { display: block; font-size: 1.8rem; color: var(--accent); }
 .card:hover { border-color: var(--accent); text-decoration: none; }
-
-.components { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
-.component { padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 8px; color: var(--fg); }
-.component h2 { margin: 0 0 0.5rem; padding: 0; border: 0; font-size: 1.15rem; }
-.component p { margin: 0.4rem 0 0; }
-a.component:hover { border-color: var(--accent); text-decoration: none; }
-.component.planned { border-style: dashed; color: var(--muted); }
 
 .results { list-style: none; padding: 0; }
 .results li { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
