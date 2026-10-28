@@ -132,6 +132,9 @@ tr[hidden] { display: none; }
 .tree { display: inline-flex; align-items: center; gap: 0.3rem; padding-left: calc(var(--depth) * 1.3rem); }
 .toggle, .toggle-spacer { display: inline-block; width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
 .toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0;
   border: 0;
   border-radius: 4px;
@@ -141,8 +144,16 @@ tr[hidden] { display: none; }
   font-size: 0.7rem;
   line-height: 1.1rem;
 }
-.toggle::before { content: "▶"; display: inline-block; transition: transform 0.15s; }
-.toggle[aria-expanded="true"]::before { transform: rotate(90deg); }
+.toggle::before { content: "▶"; }
+.toggle[aria-expanded="true"]::before {
+  content: "";
+  width: 0.82rem;
+  height: 0.82rem;
+  background: currentColor;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='black' d='M14.4 6H7.5V3.2L1.5 8l6 4.8V10h6.9z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--arrow) center / contain no-repeat;
+  mask: var(--arrow) center / contain no-repeat;
+}
 .toggle:hover { background: var(--accent-bg); color: var(--accent); }
 .filtering .toggle { visibility: hidden; }
 .link-button {

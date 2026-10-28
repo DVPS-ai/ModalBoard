@@ -327,10 +327,17 @@
     const requireFilter = form.dataset.requireFilter !== undefined;
     const collapsible = rows.some((row) => row.querySelector("[data-toggle]"));
     const expanded = new Set();
+    // "Expand all" shows the whole hierarchy. Otherwise opening a modality focuses
+    // that branch and hides the other modalities at the same level.
+    let showAll = false;
 
     // Ancestors of a modality row, nearest first (facets.broader starts with the row itself).
     function ancestorsOf(record) {
       return (record.facets.broader || []).slice(1);
+    }
+
+    function parentOf(record) {
+      return ancestorsOf(record)[0] || "";
     }
 
     function apply() {
@@ -339,6 +346,15 @@
       const constraints = facetConstraints(form, values);
       const filtering = tokens.length > 0 || constraints.length > 0;
       const listing = !requireFilter || filtering;
+      // Parents of expanded modalities. A modality at one of those levels stays
+      // visible only when it is the expanded one, so its siblings drop out.
+      const focusedLevel = new Set();
+      if (collapsible && !filtering && !showAll) {
+        for (const id of expanded) {
+          const record = byId.get(id);
+          if (record) focusedLevel.add(parentOf(record));
+        }
+      }
       let matched = 0;
       let shown = 0;
       for (const row of rows) {
@@ -349,8 +365,13 @@
           constraints.every(([key, accepted]) =>
             accepted.some((value) => (record.facets[key] || []).includes(value)),
           );
-        const reachable =
-          !collapsible || filtering || ancestorsOf(record).every((a) => expanded.has(a));
+        const onPath = !!record && ancestorsOf(record).every((a) => expanded.has(a));
+        const focused =
+          !record ||
+          showAll ||
+          expanded.has(row.dataset.id) ||
+          !focusedLevel.has(parentOf(record));
+        const reachable = !collapsible || filtering || (onPath && focused);
         row.hidden = !(listing && matches && reachable);
         if (matches) matched += 1;
         if (!row.hidden) shown += 1;
@@ -369,6 +390,16 @@
       const toggle = row.querySelector("[data-toggle]");
       if (!toggle) return;
       toggle.setAttribute("aria-expanded", String(open));
+      const name = (toggle.getAttribute("aria-label") || "").replace(
+        /^(?:Show narrower modalities of |Go back from )/,
+        "",
+      );
+      if (name) {
+        toggle.setAttribute(
+          "aria-label",
+          open ? `Go back from ${name}` : `Show narrower modalities of ${name}`,
+        );
+      }
       if (open) expanded.add(row.dataset.id);
       else expanded.delete(row.dataset.id);
     }
@@ -379,6 +410,14 @@
         if (!toggle) return;
         const row = toggle.closest("tr");
         const open = !expanded.has(row.dataset.id);
+        if (open && !showAll) {
+          // Keep a single path, so a previously opened branch does not stay expanded.
+          const record = byId.get(row.dataset.id);
+          const keep = new Set(record ? [row.dataset.id, ...ancestorsOf(record)] : []);
+          for (const other of rows) {
+            if (!keep.has(other.dataset.id)) setExpanded(other, false);
+          }
+        }
         setExpanded(row, open);
         if (!open) {
           // Collapsing a modality also collapses everything below it.
@@ -388,12 +427,15 @@
           }
         }
         apply();
+        if (open) row.scrollIntoView({ block: "nearest" });
       });
       form.querySelector("[data-expand-all]")?.addEventListener("click", () => {
+        showAll = true;
         rows.forEach((row) => setExpanded(row, true));
         apply();
       });
       form.querySelector("[data-collapse-all]")?.addEventListener("click", () => {
+        showAll = false;
         rows.forEach((row) => setExpanded(row, false));
         apply();
       });
