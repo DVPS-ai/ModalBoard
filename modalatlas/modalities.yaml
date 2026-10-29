@@ -23,6 +23,7 @@ modalities:
     name: X-ray Image
     description: A grayscale image acquired via X-ray imaging.
     broader: dvps:grayscale_image
+    alternate_forms: [dvps:biomedical_image]
   - id: dvps:chest_xray_image
     name: Chest X-ray Image
     description: An X-ray image of the chest.
@@ -39,6 +40,14 @@ modalities:
     descriptor_values:
       - descriptor: dvps:channels
         multivalues: [Red, Green, Blue]
+  - id: dvps:biomedical_image
+    name: Biomedical Image
+    description: An RGB biomedical figure, such as microscopy, histology, or radiography.
+    broader: dvps:rgb_image
+  - id: dvps:remote_sensing_rgb_image
+    name: Remote Sensing RGB Image
+    description: An RGB image acquired by aerial or satellite remote sensing.
+    broader: dvps:rgb_image
   - id: dvps:rgbi_image
     name: RGBI Image
     description: An image with red, green, blue, and infrared channels.

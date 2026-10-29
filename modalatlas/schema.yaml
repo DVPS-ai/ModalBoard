@@ -46,10 +46,10 @@ classes:
         description: The descriptors defined in the atlas.
   ModelsContainer:
     is_a: Container
-    description: A collection of multimodal models.
+    description: A collection of models.
     attributes:
-      multimodal_models:
-        range: MultimodalModel
+      models:
+        range: Model
         multivalued: true
         inlined_as_list: true
 # ================================ Base Classes ==================================== #
@@ -108,10 +108,11 @@ classes:
       - allowed_values
       - unit
 # =================================== Models ======================================= #
-  MultimodalModel:
+  Model:
     is_a: NamedThing
-    description: A machine learning model consuming and producing one or more modalities.
+    description: A machine learning model, such as a multimodal model, a tokenizer, or an encoder.
     slots:
+      - model_type
       - checkpoint
       - parameter_count
       - precision
@@ -166,6 +167,10 @@ slots:
   unit:
     range: UnitEnum
     description: The unit of measurement of the descriptor values, if any.
+  model_type:
+    range: ModelTypeEnum
+    required: true
+    description: The kind of model.
   checkpoint:
     range: string
     description: The path or HuggingFace id to the model checkpoint.
@@ -216,6 +221,15 @@ enums:
       - BF16
       - FP8
       - FP4
+  ModelTypeEnum:
+    description: The kind of model.
+    permissible_values:
+      multimodal_model:
+        description: A model that consumes and produces modalities.
+      tokenizer:
+        description: A model that converts a modality into discrete tokens.
+      encoder:
+        description: A model that maps inputs to embeddings or other representations.
   LicenceEnum:
     description: SPDX licence identifiers.
     permissible_values:

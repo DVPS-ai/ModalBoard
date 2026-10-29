@@ -1,13 +1,13 @@
 # ModalAtlas
 
-ModalAtlas is the ModalBoard knowledge graph of modalities and of the multimodal models that use them. It is written in [LinkML](https://linkml.io): a YAML schema defines the classes and their properties, and YAML data files hold the instances.
+ModalAtlas is the ModalBoard knowledge graph of modalities and of the models that use them. It is written in [LinkML](https://linkml.io): a YAML schema defines the classes and their properties, and YAML data files hold the instances.
 
 | File | Content |
 | --- | --- |
 | [`schema.yaml`](schema.yaml) | The data model: classes, slots (properties) and enumerations |
 | [`descriptors.yaml`](descriptors.yaml) | Descriptors, the attributes that characterize modalities |
 | [`modalities.yaml`](modalities.yaml) | Modalities, organized in a hierarchy |
-| [`models.yaml`](models.yaml) | Multimodal models and the modalities they consume and produce |
+| [`models.yaml`](models.yaml) | Models and the modalities they consume and produce |
 | [`validate.py`](validate.py) | Python API to load the data, and the semantic checks the schema cannot express, also as a `linkml-validate` plugin |
 | [`linkml-validate.yaml`](linkml-validate.yaml) | `linkml-validate` configuration enabling the schema checks and the semantic-checks plugin |
 
@@ -36,7 +36,8 @@ There are three kinds of entities:
     - `multivalues`: the ordered values of a multivalued descriptor, e.g. `multivalues: [Red, Green, Blue]`.
 
     Set exactly one of `value` and `multivalues`. Values are plain YAML strings, integers, floats or booleans, and must match the descriptor's `datatype` and `allowed_values`.
-- **`MultimodalModel`**: a machine learning model.
+- **`Model`**: a machine learning model.
+  - `model_type`: one of `multimodal_model`, `tokenizer`, `encoder`.
   - `input_modalities`, `output_modalities`: the modalities it consumes and produces.
   - `checkpoint`: a path or HuggingFace id. Ids of the form `org/name` are linked to HuggingFace on the website.
   - `parameter_count`: a float, in billions of parameters, e.g. `35.0` for 35B or `0.5` for 500M.
@@ -92,12 +93,13 @@ Set `broader` to the most specific existing modality it specializes, and list in
 
 ### A model
 
-In [`models.yaml`](models.yaml), under `multimodal_models:`:
+In [`models.yaml`](models.yaml), under `models:`:
 
 ```yaml
   - id: dvps:my_model_7b_instruct
     name: My Model 7B Instruct
     description: My Model 7B Instruct is a 7B parameter vision-language model.
+    model_type: multimodal_model
     checkpoint: my-org/My-Model-7B-Instruct
     precision: BF16
     licence: MIT
@@ -106,7 +108,7 @@ In [`models.yaml`](models.yaml), under `multimodal_models:`:
     output_modalities: [dvps:text]
 ```
 
-If a licence or precision is missing from its enumeration, add it to [`schema.yaml`](schema.yaml) first (licences with their SPDX `meaning`).
+If a model type, licence, or precision is missing from its enumeration, add it to [`schema.yaml`](schema.yaml) first (licences with their SPDX `meaning`).
 
 ## Checking your changes
 

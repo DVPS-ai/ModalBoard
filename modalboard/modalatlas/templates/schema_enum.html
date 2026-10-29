@@ -16,7 +16,7 @@
   <thead><tr><th>Value</th><th>Meaning</th><th>Description</th></tr></thead>
   <tbody>
     {% for v in e.permissible_values %}
-    <tr>
+    <tr id="{{ v.text }}">
       <td><code>{{ v.text }}</code></td>
       <td>{% if v.meaning %}<a href="{{ v.meaning_uri }}"><code>{{ v.meaning }}</code></a>{% endif %}</td>
       <td>{{ v.description }}</td>

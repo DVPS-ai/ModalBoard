@@ -9,7 +9,8 @@
 {% set url = checkpoint_url(model.checkpoint) %}
 <dl class="props">
   <dt>Id</dt><dd><code>{{ model.id }}</code> {{ ui.uri(expand(model.id)) }}</dd>
-  <dt>Type</dt><dd>{{ ui.schema_link("MultimodalModel") }}</dd>
+  <dt>Type</dt><dd>{{ ui.schema_link("Model") }}</dd>
+  <dt>Model type</dt><dd>{{ ui.model_type(model.model_type) }}</dd>
   {% if model.checkpoint %}<dt>Checkpoint</dt><dd>{% if url %}<a href="{{ url }}"><code>{{ model.checkpoint }}</code></a>{% else %}<code>{{ model.checkpoint }}</code>{% endif %}</dd>{% endif %}
   {% if model.parameter_count %}<dt>Parameters</dt><dd>{{ model.parameter_count | billions }}</dd>{% endif %}
   {% if model.precision %}<dt>Precision</dt><dd>{{ model.precision }}</dd>{% endif %}

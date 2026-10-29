@@ -14,7 +14,7 @@
   <dt>Type</dt><dd>{{ ui.schema_link("Modality") }}</dd>
   <dt>Broader</dt><dd>{% if ancestors %}{{ ui.modality_list([ancestors[0]]) }}{% else %}<span class="muted">none (top-level modality)</span>{% endif %}</dd>
   <dt>Narrower</dt><dd>{% if children %}{{ ui.modality_list(children) }}{% else %}<span class="muted">none</span>{% endif %}</dd>
-  <dt>Alternate forms</dt><dd>{% if alternate_forms %}{% for form, source in alternate_forms %}{{ ui.modality(form) }}{% if source %} <span class="inherited">inherited from {{ ui.modality(source) }}</span>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}<span class="muted">none</span>{% endif %}</dd>
+  <dt>Alternate forms</dt><dd>{% if alternate_forms %}{% for form, source in alternate_forms %}<span class="chip">{{ ui.modality(form) }}</span>{% if source %} <span class="inherited">inherited from {{ ui.modality(source) }}</span>{% endif %}{% endfor %}{% else %}<span class="muted">none</span>{% endif %}</dd>
 </dl>
 
 <h2>Descriptors</h2>
@@ -47,11 +47,12 @@
 {%- endmacro %}
 {% if models %}
 <table>
-  <thead><tr><th>Model</th><th>Input</th><th>Output</th></tr></thead>
+  <thead><tr><th>Model</th><th>Type</th><th>Input</th><th>Output</th></tr></thead>
   <tbody>
     {% for row in models %}
     <tr>
       <td>{{ ui.model(row.model) }}</td>
+      <td>{{ ui.model_type(atlas.models[row.model].model_type) }}</td>
       <td>{{ relation(row.input) }}</td>
       <td>{{ relation(row.output) }}</td>
     </tr>

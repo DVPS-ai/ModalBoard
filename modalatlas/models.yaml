@@ -1,7 +1,8 @@
-multimodal_models:
+models:
   - id: dvps:qwen3_omni_30b_a3b_instruct
     name: Qwen3 Omni 30B A3B Instruct
     description: Qwen3 Omni 30B A3B Instruct is a 30B parameter multimodal model.
+    model_type: multimodal_model
     checkpoint: Qwen/Qwen3-Omni-30B-A3B-Instruct
     precision: BF16
     licence: Apache-2.0
@@ -11,6 +12,7 @@ multimodal_models:
   - id: dvps:qwen3_vl_8b_instruct
     name: Qwen3 VL 8B Instruct
     description: Qwen3 VL 8B Instruct is an 8B parameter vision-language model for image and video understanding, including visual grounding with bounding boxes.
+    model_type: multimodal_model
     checkpoint: Qwen/Qwen3-VL-8B-Instruct
     precision: BF16
     licence: Apache-2.0
@@ -20,6 +22,7 @@ multimodal_models:
   - id: dvps:florence_2_large
     name: Florence-2 Large
     description: Florence-2 Large is a 0.77B parameter vision foundation model performing captioning, OCR, object detection and grounding from task prompts.
+    model_type: multimodal_model
     checkpoint: microsoft/Florence-2-large
     precision: FP16
     licence: MIT
@@ -29,6 +32,7 @@ multimodal_models:
   - id: dvps:chexagent_2_3b
     name: CheXagent 2 3B
     description: CheXagent 2 3B is a 3B parameter vision-language model for chest X-ray interpretation.
+    model_type: multimodal_model
     checkpoint: StanfordAIMI/CheXagent-2-3b
     precision: FP32
     licence: MIT
@@ -38,6 +42,7 @@ multimodal_models:
   - id: dvps:pulse_7b
     name: PULSE 7B
     description: PULSE 7B is a 7B parameter vision-language model for interpreting ECG images.
+    model_type: multimodal_model
     checkpoint: PULSE-ECG/PULSE-7B
     precision: BF16
     licence: Apache-2.0
@@ -47,6 +52,7 @@ multimodal_models:
   - id: dvps:phi_4_multimodal_instruct
     name: Phi-4 Multimodal Instruct
     description: Phi-4 Multimodal Instruct is a 5.6B parameter model processing text, image and audio inputs.
+    model_type: multimodal_model
     checkpoint: microsoft/Phi-4-multimodal-instruct
     precision: BF16
     licence: MIT
@@ -56,6 +62,7 @@ multimodal_models:
   - id: dvps:qwen2_audio_7b_instruct
     name: Qwen2 Audio 7B Instruct
     description: Qwen2 Audio 7B Instruct is an 8B parameter audio-language model for speech, sound and music understanding.
+    model_type: multimodal_model
     checkpoint: Qwen/Qwen2-Audio-7B-Instruct
     precision: BF16
     licence: Apache-2.0
@@ -65,6 +72,7 @@ multimodal_models:
   - id: dvps:kimi_audio_7b_instruct
     name: Kimi-Audio 7B Instruct
     description: Kimi-Audio 7B Instruct is a 10B parameter audio foundation model for audio understanding, generation and speech conversation.
+    model_type: multimodal_model
     checkpoint: moonshotai/Kimi-Audio-7B-Instruct
     precision: BF16
     licence: MIT
@@ -74,6 +82,7 @@ multimodal_models:
   - id: dvps:ace_step_v1_3_5b
     name: ACE-Step v1 3.5B
     description: ACE-Step v1 3.5B is a 3.5B parameter music generation model producing songs from tags and lyrics.
+    model_type: multimodal_model
     checkpoint: ACE-Step/ACE-Step-v1-3.5B
     precision: BF16
     licence: Apache-2.0
@@ -83,6 +92,7 @@ multimodal_models:
   - id: dvps:chatts_14b
     name: ChatTS 14B
     description: ChatTS 14B is a 14B parameter model for understanding and reasoning over multivariate time series.
+    model_type: multimodal_model
     checkpoint: bytedance-research/ChatTS-14B
     precision: FP16
     licence: Apache-2.0
@@ -92,6 +102,7 @@ multimodal_models:
   - id: dvps:terramind_1_0_base
     name: TerraMind 1.0 Base
     description: TerraMind 1.0 Base is a 0.38B parameter any-to-any generative foundation model for Earth observation.
+    model_type: multimodal_model
     checkpoint: ibm-esa-geospatial/TerraMind-1.0-base
     precision: FP32
     licence: Apache-2.0
@@ -101,6 +112,7 @@ multimodal_models:
   - id: dvps:terramind_1_0_large
     name: TerraMind 1.0 Large
     description: TerraMind 1.0 Large is a 0.95B parameter any-to-any generative foundation model for Earth observation.
+    model_type: multimodal_model
     checkpoint: ibm-esa-geospatial/TerraMind-1.0-large
     precision: FP32
     licence: Apache-2.0
@@ -110,6 +122,7 @@ multimodal_models:
   - id: dvps:galileo_base
     name: Galileo Base
     description: Galileo Base is a 0.09B parameter remote sensing encoder producing embeddings from multimodal Earth observation inputs.
+    model_type: encoder
     checkpoint: nasaharvest/galileo
     precision: FP32
     licence: MIT
@@ -118,9 +131,47 @@ multimodal_models:
   - id: dvps:flair_inc_rgb_15cl_resnet34_unet
     name: FLAIR-INC RGB 15cl ResNet34 U-Net
     description: FLAIR-INC RGB 15cl ResNet34 U-Net is a 0.024B parameter model that segments aerial RGB images into 15 land cover classes.
+    model_type: multimodal_model
     checkpoint: IGNF/FLAIR-INC_rgb_15cl_resnet34-unet
     precision: FP32
     licence: Etalab-2.0
     parameter_count: 0.024
     input_modalities: [dvps:rgb_image]
     output_modalities: [dvps:land_cover_map]
+  - id: dvps:biomedclip
+    name: BiomedCLIP
+    description: BiomedCLIP is a 0.196B parameter encoder continued-pretrained on biomedical figure-caption pairs.
+    model_type: encoder
+    checkpoint: microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224
+    precision: FP32
+    licence: MIT
+    parameter_count: 0.196
+    input_modalities: [dvps:biomedical_image, dvps:text]
+  - id: dvps:remoteclip_vit_b_32
+    name: RemoteCLIP ViT-B-32
+    description: RemoteCLIP ViT-B-32 is a 0.151B parameter encoder fine-tuned on remote-sensing RGB imagery.
+    model_type: encoder
+    checkpoint: chendelong/RemoteCLIP
+    precision: FP32
+    licence: Apache-2.0
+    parameter_count: 0.151
+    input_modalities: [dvps:remote_sensing_rgb_image, dvps:text]
+  - id: dvps:satclip_vit16_l40
+    name: SatCLIP ViT16-L40
+    description: SatCLIP ViT16-L40 is a 0.023B parameter encoder aligning 13-band Sentinel-2 images with geographic coordinates.
+    model_type: encoder
+    checkpoint: microsoft/SatCLIP-ViT16-L40
+    precision: FP32
+    licence: MIT
+    parameter_count: 0.023
+    input_modalities: [dvps:sentinel_2_l1c_image, dvps:geo_coordinates]
+  - id: dvps:encodec_24khz
+    name: EnCodec 24 kHz
+    description: EnCodec 24 kHz is a 0.023B parameter neural tokenizer mapping audio to discrete codes and back.
+    model_type: tokenizer
+    checkpoint: facebook/encodec_24khz
+    precision: FP32
+    licence: MIT
+    parameter_count: 0.023
+    input_modalities: [dvps:audio]
+    output_modalities: [dvps:audio]

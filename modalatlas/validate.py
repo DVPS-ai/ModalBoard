@@ -102,7 +102,7 @@ def analyze_atlas(atlas_dir: Path = ATLAS_DIR) -> tuple[Atlas, list[Problem]]:
     )
     problems += more
     models, more = load_entities(
-        atlas_dir / "models.yaml", "multimodal_models", "model"
+        atlas_dir / "models.yaml", "models", "model"
     )
     problems += more
     atlas = Atlas(

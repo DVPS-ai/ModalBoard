@@ -345,7 +345,15 @@
       const tokens = tokenize(values.q || "");
       const constraints = facetConstraints(form, values);
       const filtering = tokens.length > 0 || constraints.length > 0;
-      const listing = !requireFilter || filtering;
+      // A name search or an input/output modality lists models. Fields marked
+      // `data-narrow`, such as model type, only narrow that list.
+      const listing =
+        !requireFilter ||
+        tokens.length > 0 ||
+        constraints.some(([key]) => {
+          const name = key.replace(/_declared$/, "");
+          return form.elements[name]?.dataset.narrow === undefined;
+        });
       // Parents of expanded modalities. A modality at one of those levels stays
       // visible only when it is the expanded one, so its siblings drop out.
       const focusedLevel = new Set();

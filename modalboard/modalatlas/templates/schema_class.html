@@ -31,7 +31,7 @@
 <p class="empty">This class has no slots.</p>
 {% endif %}
 
-{% set collections = {"Descriptor": ("descriptors.html", atlas.descriptors), "Modality": ("modalities.html", atlas.modalities), "MultimodalModel": ("models.html", atlas.models)} %}
+{% set collections = {"Descriptor": ("descriptors.html", atlas.descriptors), "Modality": ("modalities.html", atlas.modalities), "Model": ("models.html", atlas.models)} %}
 {% if c.name in collections %}
 {% set href, items = collections[c.name] %}
 <h2>Instances</h2>

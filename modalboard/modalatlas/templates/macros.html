@@ -25,6 +25,10 @@
 {%- endif -%}
 {%- endmacro %}
 
+{% macro model_type(value) -%}
+<a href="{{ root }}{{ schema.urls.ModelTypeEnum }}#{{ value }}">{{ value | replace("_", " ") | capitalize }}</a>
+{%- endmacro %}
+
 {% macro enum_value(enum_name, value) -%}
 {%- set e = schema.enums.get(enum_name) -%}
 {%- set pv = e.permissible_values | selectattr("text", "equalto", value) | first if e else none -%}

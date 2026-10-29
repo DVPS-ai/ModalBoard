@@ -305,7 +305,11 @@ def build_search_index(atlas: Atlas, urls: dict[str, str]) -> list[dict]:
                 "name": model.get("name", model_id),
                 "description": model.get("description", ""),
                 "url": urls[model_id],
-                "keywords": [model.get("checkpoint") or "", model.get("licence") or ""]
+                "keywords": [
+                    model.get("checkpoint") or "",
+                    model.get("licence") or "",
+                    model.get("model_type") or "",
+                ]
                 + [
                     atlas.modalities[mid].get("name", mid)
                     for mid in dict.fromkeys(
@@ -320,6 +324,7 @@ def build_search_index(atlas: Atlas, urls: dict[str, str]) -> list[dict]:
                     "output_declared": model.get("output_modalities", []),
                     "precision": [model.get("precision") or ""],
                     "licence": [model.get("licence") or ""],
+                    "model_type": [model.get("model_type") or ""],
                 },
             }
         )
