@@ -1,0 +1,47 @@
+{% extends "atlas_base.html" %}
+{% block title %}Graph{% endblock %}
+{% block content %}
+<div class="graph-page">
+  <div class="graph-toolbar">
+    <h1>Graph</h1>
+    <div class="graph-legend">
+      <span><i class="swatch broader"></i>Broader</span>
+      <span><i class="swatch alternate"></i>Alternate form</span>
+    </div>
+    <div class="graph-find">
+      <input type="search" data-graph-find placeholder="Find a modality…" aria-label="Find a modality"
+             role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false"
+             aria-controls="graph-suggestions">
+      <ul class="suggestions" id="graph-suggestions" role="listbox" data-graph-suggestions hidden></ul>
+    </div>
+    <button type="button" class="link-button" data-graph-fit>Fit</button>
+  </div>
+  <p class="hint">Solid lines connect a modality to the broader one on its left. Dashed arrows point to an alternate form. Click a modality to see its descriptors.</p>
+  <div class="graph-body">
+    <div class="graph-viewport" data-graph-viewport>
+      <div class="graph-stage" data-graph-stage>
+        <svg class="graph-edges" data-graph-edges aria-hidden="true"></svg>
+        <div class="graph-nodes" data-graph-nodes></div>
+      </div>
+    </div>
+    <aside class="graph-panel" data-graph-panel hidden aria-label="Selected modality">
+      <div class="graph-panel-head">
+        <h2 data-panel-title aria-live="polite"></h2>
+        <button type="button" class="link-button" data-panel-close>Close</button>
+      </div>
+      <p class="lead" data-panel-description></p>
+      <p class="muted"><code data-panel-id></code></p>
+      <h3>Descriptors</h3>
+      <ul class="graph-descriptors" data-panel-descriptors></ul>
+      <p class="empty" data-panel-empty hidden>This modality has no descriptors.</p>
+      <p class="graph-panel-actions">
+        <a class="button" data-modality-page>Go to the modality</a>
+      </p>
+    </aside>
+  </div>
+</div>
+<script id="modality-graph" type="application/json">{{ graph | tojson }}</script>
+{% endblock %}
+{% block extra_scripts %}
+<script src="{{ root }}static/graph.js?v={{ asset_version('modalatlas/static/graph.js') }}"></script>
+{% endblock %}

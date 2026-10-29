@@ -107,6 +107,61 @@ def modality_tree(atlas: Atlas) -> list[tuple[str, int]]:
     return order
 
 
+def modality_graph(atlas: Atlas, urls: dict[str, str]) -> dict:
+    """Nodes and declared broader / alternate_forms edges for the graph page."""
+    nodes = []
+    for mid, m in atlas.modalities.items():
+        descriptors = []
+        for assignment in effective_descriptors(atlas, mid):
+            descriptor = atlas.descriptors[assignment.id]
+            source = assignment.source
+            fixed_by = assignment.fixed_by
+            descriptors.append(
+                {
+                    "id": assignment.id,
+                    "name": descriptor.get("name", assignment.id),
+                    "url": urls[assignment.id],
+                    "datatype": descriptor.get("datatype") or "",
+                    "multivalued": bool(descriptor.get("multivalued")),
+                    "unit": descriptor.get("unit") or "",
+                    "value": (
+                        None
+                        if assignment.value is None
+                        else format_descriptor_value(assignment.value)
+                    ),
+                    "source": (
+                        None
+                        if source is None
+                        else atlas.modalities[source].get("name", source)
+                    ),
+                    "fixed_by": (
+                        None
+                        if fixed_by is None
+                        else atlas.modalities[fixed_by].get("name", fixed_by)
+                    ),
+                }
+            )
+        nodes.append(
+            {
+                "id": mid,
+                "name": m.get("name", mid),
+                "description": m.get("description", ""),
+                "url": urls[mid],
+                "descriptors": descriptors,
+            }
+        )
+    edges = []
+    for mid, m in atlas.modalities.items():
+        broader = m.get("broader")
+        if broader:
+            edges.append({"source": mid, "target": broader, "kind": "broader"})
+        for form in m.get("alternate_forms") or []:
+            edges.append(
+                {"source": mid, "target": form, "kind": "alternate_forms"}
+            )
+    return {"nodes": nodes, "edges": edges}
+
+
 # ================================ Page helpers ================================= #
 
 
@@ -421,6 +476,12 @@ def build_atlas_pages(
         "modalities.html",
         section="modalities",
         tree=modality_tree(atlas),
+    )
+    render(
+        "graph.html",
+        "graph.html",
+        section="graph",
+        graph=modality_graph(atlas, urls),
     )
     render("list_models.html", "models.html", section="models")
     render("list_schema.html", "schema.html", section="schema")

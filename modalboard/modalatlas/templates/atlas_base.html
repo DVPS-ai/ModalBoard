@@ -9,6 +9,7 @@
         ("overview", "Overview", "index.html"),
         ("descriptors", "Descriptors", "descriptors.html"),
         ("modalities", "Modalities", "modalities.html"),
+        ("graph", "Graph", "graph.html"),
         ("models", "Models", "models.html"),
         ("schema", "Schema", "schema.html"),
         ("about", "About", "about.html"),
@@ -23,4 +24,5 @@
 {% block scripts %}
   <script src="{{ root }}search-index.js?v={{ asset_version('modalatlas/search-index.js') }}"></script>
   <script src="{{ root }}static/search.js?v={{ asset_version('modalatlas/static/search.js') }}"></script>
+  {% block extra_scripts %}{% endblock %}
 {% endblock %}

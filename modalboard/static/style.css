@@ -260,10 +260,116 @@ tr[hidden] { display: none; }
 .results p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; }
 mark { background: var(--highlight); color: inherit; }
 
+main:has(.graph-page) {
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--topbar-height));
+  overflow: hidden;
+  padding-bottom: 1rem;
+}
+.graph-page { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.graph-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+.graph-toolbar h1 { margin: 0; font-size: 1.35rem; }
+.graph-page > .hint { margin: 0.35rem 0 0.75rem; }
+.graph-legend { display: flex; gap: 1rem; color: var(--muted); font-size: 0.85rem; }
+.graph-legend .swatch {
+  display: inline-block;
+  width: 1.6rem;
+  margin-right: 0.4rem;
+  border-top: 2px solid var(--muted);
+  vertical-align: middle;
+}
+.graph-legend .swatch.alternate { border-top-style: dashed; border-top-color: var(--accent); }
+.graph-find { position: relative; flex: 1; min-width: 200px; max-width: 280px; }
+.graph-find input {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+.graph-body { flex: 1; min-height: 0; display: flex; gap: 0.75rem; }
+.graph-viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: grab;
+  touch-action: none;
+}
+.graph-viewport.dragging { cursor: grabbing; }
+.graph-stage { position: absolute; top: 0; left: 0; transform-origin: 0 0; pointer-events: none; }
+.graph-edges { position: absolute; top: 0; left: 0; overflow: visible; }
+.graph-edges .edge-broader { fill: none; stroke: var(--muted); stroke-width: var(--edge-width, 1.75); }
+.graph-edges .edge-alternate {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: var(--edge-width, 1.75);
+  stroke-dasharray: var(--edge-dash, 6 4);
+}
+.graph-edges .edge-broader.incident { stroke: var(--fg); stroke-width: var(--edge-width-strong, 2.5); }
+.graph-edges .edge-alternate.incident { stroke-width: var(--edge-width-strong, 2.5); }
+.graph-edges marker path { fill: var(--accent); }
+.graph-node {
+  position: absolute;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.graph-node:hover, .graph-node.selected {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+.graph-node:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.graph-panel {
+  width: 320px;
+  flex-shrink: 0;
+  overflow: auto;
+  padding: 0.9rem 1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--sidebar-bg);
+}
+.graph-panel[hidden] { display: none; }
+.graph-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+.graph-panel h2 { margin: 0; border: 0; padding: 0; font-size: 1.15rem; }
+.graph-panel h3 { margin: 1rem 0 0.25rem; font-size: 0.95rem; }
+.graph-panel .lead { font-size: 0.95rem; }
+.graph-panel-head .link-button { flex-shrink: 0; }
+.graph-descriptors { list-style: none; margin: 0 0 1rem; padding: 0; }
+.graph-descriptors li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.graph-panel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+
 @media (max-width: 760px) {
   .layout { flex-direction: column; }
   .topbar { gap: 1rem; padding: 0 1rem; }
   .sidebar { position: static; width: auto; min-height: 0; }
   .sidebar nav { flex-direction: row; flex-wrap: wrap; }
   main { padding: 1rem; }
+  main:has(.graph-page) { height: auto; overflow: visible; }
+  .graph-body { flex-direction: column; min-height: 70vh; }
+  .graph-viewport { min-height: 24rem; }
+  .graph-panel { width: auto; max-height: 24rem; }
 }
