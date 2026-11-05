@@ -8,8 +8,9 @@
 
 <dl class="props">
   <dt>URI</dt><dd>{{ ui.uri(c.uri) }}</dd>
-  {% if c.ancestors %}<dt>Ancestors</dt><dd>{% for a in c.ancestors %}{{ ui.schema_link(a) }}{% if not loop.last %} → {% endif %}{% endfor %}</dd>{% endif %}
-  {% if c.children %}<dt>Subclasses</dt><dd>{% for ch in c.children %}<span class="chip">{{ ui.schema_link(ch) }}</span>{% endfor %}</dd>{% endif %}
+  {% if c.ancestors %}<dt>Ancestors</dt><dd>{% for a in c.ancestors %}{{ ui.class_link(a) }}{% if not loop.last %} → {% endif %}{% endfor %}</dd>{% endif %}
+  {% set subclasses = c.children | reject("in", modality_by_class) | list %}
+  {% if subclasses %}<dt>Subclasses</dt><dd>{% for ch in subclasses %}<span class="chip">{{ ui.class_link(ch) }}</span>{% endfor %}</dd>{% endif %}
 </dl>
 
 <h2>Slots</h2>
@@ -19,7 +20,7 @@
   <tbody>
     {% for s in c.slots %}
     <tr>
-      <td>{{ ui.schema_link(s.name) }}{% if s.identifier %} <span class="badge">identifier</span>{% endif %}{% if s.inherited %} <span class="badge muted">inherited</span>{% endif %}</td>
+      <td>{{ ui.slot_link(s.name) }}{% if s.identifier %} <span class="badge">identifier</span>{% endif %}{% if s.inherited %} <span class="badge muted">inherited</span>{% endif %}</td>
       <td>{{ ui.range(s.range) }}</td>
       <td>{{ "1" if s.required or s.identifier else "0" }}..{{ "*" if s.multivalued else "1" }}</td>
       <td>{{ s.description }}</td>
@@ -31,10 +32,11 @@
 <p class="empty">This class has no slots.</p>
 {% endif %}
 
-{% set collections = {"Descriptor": ("descriptors.html", atlas.descriptors), "Modality": ("modalities.html", atlas.modalities), "Model": ("models.html", atlas.models)} %}
-{% if c.name in collections %}
-{% set href, items = collections[c.name] %}
-<h2>Instances</h2>
-<p><a href="{{ root }}{{ href }}">Browse all {{ items | length }} instances →</a></p>
+{% if c.name == "Modality" %}
+<h2>Modalities</h2>
+<p><a href="{{ root }}modalities.html">Browse all {{ atlas.modalities | length }} modalities →</a></p>
+{% elif c.name == "Model" %}
+<h2>Models</h2>
+<p><a href="{{ root }}models.html">Browse all {{ atlas.models | length }} models →</a></p>
 {% endif %}
 {% endblock %}

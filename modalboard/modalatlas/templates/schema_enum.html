@@ -8,7 +8,7 @@
 
 <dl class="props">
   <dt>URI</dt><dd>{{ ui.uri(e.uri) }}</dd>
-  <dt>Used by</dt><dd>{% for s in e.used_by %}<span class="chip">{{ ui.schema_link(s) }}</span>{% else %}<span class="muted">no slot</span>{% endfor %}</dd>
+  <dt>Used by</dt><dd>{% for s in e.used_by %}<span class="chip">{{ ui.slot_link(s) }}</span>{% else %}<span class="muted">no slot</span>{% endfor %}</dd>
 </dl>
 
 <h2>Permissible values</h2>

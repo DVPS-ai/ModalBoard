@@ -8,7 +8,7 @@
   <a class="card" href="descriptors.html"><strong>{{ atlas.descriptors | length }}</strong> Descriptors</a>
   <a class="card" href="modalities.html"><strong>{{ atlas.modalities | length }}</strong> Modalities</a>
   <a class="card" href="models.html"><strong>{{ atlas.models | length }}</strong> Models</a>
-  <a class="card" href="schema.html"><strong>{{ schema.classes | length + schema.slots | length + schema.enums | length }}</strong> Schema elements</a>
+  <a class="card" href="schema.html"><strong>{{ schema.catalog_classes | length + schema.catalog_slots | length + schema.enums | length }}</strong> Schema elements</a>
 </div>
 
 <section>
@@ -28,7 +28,7 @@
 <section id="download">
   <h2>Download</h2>
   <p><a class="button" href="{{ downloads.archive }}" download>Download all LinkML files (.zip, {{ (downloads.archive_size / 1024) | round(1) }} KB)</a></p>
-  <p>The archive includes the four LinkML files, <code>validate.py</code>, <code>linkml-validate.yaml</code>, the licence and <code>README.md</code>, which explains how to validate them. Individual LinkML files:</p>
+  <p>The archive includes <code>schema.yaml</code>, <code>models.yaml</code>, <code>validate.py</code>, <code>linkml-validate.yaml</code>, the licence and <code>README.md</code>, which explains how to validate them. Individual LinkML files:</p>
   <ul>
     {% for f in downloads.files %}
     <li><a href="{{ f }}" download><code>{{ f.rsplit("/", 1)[-1] }}</code></a></li>

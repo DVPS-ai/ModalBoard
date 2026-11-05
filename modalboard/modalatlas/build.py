@@ -42,17 +42,19 @@ class DescriptorAssignment:
 
 def effective_descriptors(atlas: Atlas, mid: str) -> list[DescriptorAssignment]:
     """Descriptors of a modality, declared or inherited, with their fixed values."""
-    lineage = [mid, *atlas.ancestors[mid]]
     result: dict[str, DescriptorAssignment] = {}
-    for lid in lineage:
-        for did in atlas.modalities[lid].get("descriptors", []):
+    for lid in validate.lineage(atlas, mid):
+        for slot_name in atlas.modalities[lid]["slots"]:
+            did = validate.slot_id(atlas.sv, slot_name)
             result.setdefault(
                 did, DescriptorAssignment(did, None if lid == mid else lid)
             )
-    for lid in lineage:
-        for dv in atlas.modalities[lid].get("descriptor_values", []):
-            assignment = result[dv["descriptor"]]
-            assignment.value = dv["multivalues"] if "multivalues" in dv else dv["value"]
+    for lid in validate.lineage(atlas, mid):
+        for slot_name, mechanisms in validate.local_fixes(atlas, lid).items():
+            assignment = result.get(validate.slot_id(atlas.sv, slot_name))
+            if assignment is None or assignment.value is not None or not mechanisms:
+                continue
+            assignment.value = next(iter(mechanisms.values()))
             assignment.fixed_by = None if lid == mid else lid
     return list(result.values())
 
@@ -60,21 +62,51 @@ def effective_descriptors(atlas: Atlas, mid: str) -> list[DescriptorAssignment]:
 def effective_alternate_forms(atlas: Atlas, mid: str) -> list[tuple[str, str | None]]:
     """Alternate forms of a modality, with the broader modality listing them (None if here)."""
     result: dict[str, str | None] = {}
-    for lid in [mid, *atlas.ancestors[mid]]:
-        for form in atlas.modalities[lid].get("alternate_forms", []):
-            result.setdefault(form, None if lid == mid else lid)
+    for lid in validate.lineage(atlas, mid):
+        for form in atlas.modalities[lid].get("alternate_forms") or []:
+            resolved = validate.resolve_modality(atlas, form)
+            if resolved is None:
+                continue
+            result.setdefault(resolved, None if lid == mid else lid)
     return list(result.items())
+
+
+def model_realizations(atlas: Atlas, model: dict, direction: str) -> list[dict]:
+    """Realizations of a model input or output: modality id plus any open slot values."""
+    rows = []
+    for realization in model.get(f"{direction}Modalities") or []:
+        if not isinstance(realization, dict):
+            continue
+        token = realization.get("type")
+        mid = (
+            validate.resolve_modality(atlas, token) if isinstance(token, str) else None
+        )
+        if mid is None:
+            continue
+        rows.append(
+            {
+                "modality": mid,
+                "values": {
+                    key: value for key, value in realization.items() if key != "type"
+                },
+            }
+        )
+    return rows
+
+
+def declared_modalities(atlas: Atlas, model: dict, direction: str) -> list[str]:
+    return [row["modality"] for row in model_realizations(atlas, model, direction)]
 
 
 def models_for_modality(atlas: Atlas, mid: str) -> list[dict]:
     """Models operating on a modality, directly or via one of its broader modalities."""
-    lineage = [mid, *atlas.ancestors[mid]]
+    lineage_ids = validate.lineage(atlas, mid)
     rows = []
     for model_id, model in atlas.models.items():
         row = {"model": model_id}
         for direction in ("input", "output"):
-            listed = model.get(f"{direction}_modalities", [])
-            match = next((m for m in lineage if m in listed), None)
+            listed = declared_modalities(atlas, model, direction)
+            match = next((m for m in lineage_ids if m in listed), None)
             row[direction] = (
                 None if match is None else {"via": None if match == mid else match}
             )
@@ -102,7 +134,7 @@ def modality_tree(atlas: Atlas) -> list[tuple[str, int]]:
             visit(child, depth + 1)
 
     for mid, m in atlas.modalities.items():
-        if not m.get("broader"):
+        if not m.get("parent"):
             visit(mid, 0)
     return order
 
@@ -121,7 +153,7 @@ def modality_graph(atlas: Atlas, urls: dict[str, str]) -> dict:
                     "id": assignment.id,
                     "name": descriptor.get("name", assignment.id),
                     "url": urls[assignment.id],
-                    "datatype": descriptor.get("datatype") or "",
+                    "range": descriptor.get("range") or "",
                     "multivalued": bool(descriptor.get("multivalued")),
                     "unit": descriptor.get("unit") or "",
                     "value": (
@@ -152,13 +184,14 @@ def modality_graph(atlas: Atlas, urls: dict[str, str]) -> dict:
         )
     edges = []
     for mid, m in atlas.modalities.items():
-        broader = m.get("broader")
-        if broader:
-            edges.append({"source": mid, "target": broader, "kind": "broader"})
+        parent = m.get("parent")
+        if parent:
+            edges.append({"source": mid, "target": parent, "kind": "broader"})
         for form in m.get("alternate_forms") or []:
-            edges.append(
-                {"source": mid, "target": form, "kind": "alternate_forms"}
-            )
+            resolved = validate.resolve_modality(atlas, form)
+            if resolved is None:
+                continue
+            edges.append({"source": mid, "target": resolved, "kind": "alternate_forms"})
     return {"nodes": nodes, "edges": edges}
 
 
@@ -252,7 +285,11 @@ def schema_views(sv: SchemaView) -> dict:
     slot_views = {}
     for sname in slots:
         slot = sv.get_slot(sname)
-        used_by = [c for c in classes if sname in sv.class_slots(c)]
+        used_by = [
+            c
+            for c in classes
+            if sname in sv.class_slots(c) and not validate.is_modality_class(sv, c)
+        ]
         slot_views[sname] = {
             "name": sname,
             "description": slot.description or "",
@@ -314,7 +351,7 @@ def build_search_index(atlas: Atlas, urls: dict[str, str]) -> list[dict]:
                 "description": d.get("description", ""),
                 "url": urls[did],
                 "facets": {
-                    "datatype": [d.get("datatype") or ""],
+                    "range": [d.get("range") or ""],
                     "unit": [d.get("unit") or "none"],
                     "multivalued": ["yes" if d.get("multivalued") else "no"],
                 },
@@ -351,8 +388,13 @@ def build_search_index(atlas: Atlas, urls: dict[str, str]) -> list[dict]:
             }
         )
     for model_id, model in atlas.models.items():
-        inputs = modality_closure(atlas, model.get("input_modalities", []))
-        outputs = modality_closure(atlas, model.get("output_modalities", []))
+        realizations = [
+            row
+            for direction in ("input", "output")
+            for row in model_realizations(atlas, model, direction)
+        ]
+        inputs = declared_modalities(atlas, model, "input")
+        outputs = declared_modalities(atlas, model, "output")
         index.append(
             {
                 "type": "model",
@@ -363,23 +405,25 @@ def build_search_index(atlas: Atlas, urls: dict[str, str]) -> list[dict]:
                 "keywords": [
                     model.get("checkpoint") or "",
                     model.get("licence") or "",
-                    model.get("model_type") or "",
+                    model.get("modelType") or "",
                 ]
                 + [
                     atlas.modalities[mid].get("name", mid)
-                    for mid in dict.fromkeys(
-                        model.get("input_modalities", [])
-                        + model.get("output_modalities", [])
-                    )
+                    for mid in dict.fromkeys(inputs + outputs)
+                ]
+                + [
+                    format_descriptor_value(value)
+                    for row in realizations
+                    for value in row["values"].values()
                 ],
                 "facets": {
-                    "input": inputs,
-                    "output": outputs,
-                    "input_declared": model.get("input_modalities", []),
-                    "output_declared": model.get("output_modalities", []),
+                    "input": modality_closure(atlas, inputs),
+                    "output": modality_closure(atlas, outputs),
+                    "input_declared": inputs,
+                    "output_declared": outputs,
                     "precision": [model.get("precision") or ""],
                     "licence": [model.get("licence") or ""],
-                    "model_type": [model.get("model_type") or ""],
+                    "model_type": [model.get("modelType") or ""],
                 },
             }
         )
@@ -434,6 +478,20 @@ def build_atlas_pages(
 ) -> None:
     """Render the atlas into `out`, which must be a direct subdirectory of the site root."""
     schema = schema_views(atlas.sv)
+    modality_classes = {m["class_name"] for m in atlas.modalities.values()}
+    descriptor_slots = {d["slot"] for d in atlas.descriptors.values()}
+    schema["catalog_classes"] = {
+        name: view
+        for name, view in schema["classes"].items()
+        if name not in modality_classes
+    }
+    schema["catalog_slots"] = {
+        name: view
+        for name, view in schema["slots"].items()
+        if name not in descriptor_slots
+    }
+    for name in modality_classes | descriptor_slots:
+        schema["urls"].pop(name, None)
     urls = {
         **page_paths(atlas.descriptors, "descriptors"),
         **page_paths(atlas.modalities, "modalities"),
@@ -450,6 +508,13 @@ def build_atlas_pages(
         "expand": schema["expand"],
         "checkpoint_url": checkpoint_url,
         "effective_descriptors": lambda mid: effective_descriptors(atlas, mid),
+        "model_realizations": lambda model, direction: model_realizations(
+            atlas, model, direction
+        ),
+        "modality_by_class": {
+            m["class_name"]: mid for mid, m in atlas.modalities.items()
+        },
+        "descriptor_by_slot": {d["slot"]: did for did, d in atlas.descriptors.items()},
         "downloads": write_downloads(atlas, out, license_file),
     }
 
@@ -488,11 +553,8 @@ def build_atlas_pages(
     render("about.html", "about.html", section="about")
 
     for did, d in atlas.descriptors.items():
-        declared = [
-            mid
-            for mid, m in atlas.modalities.items()
-            if did in m.get("descriptors", [])
-        ]
+        slot = d["slot"]
+        declared = [mid for mid, m in atlas.modalities.items() if slot in m["slots"]]
         inherited = [
             (mid, a.source)
             for mid in atlas.modalities
@@ -529,9 +591,9 @@ def build_atlas_pages(
             model=model,
         )
 
-    for name, view in schema["classes"].items():
+    for name, view in schema["catalog_classes"].items():
         render("schema_class.html", schema["urls"][name], section="schema", c=view)
-    for name, view in schema["slots"].items():
+    for name, view in schema["catalog_slots"].items():
         render("schema_slot.html", schema["urls"][name], section="schema", s=view)
     for name, view in schema["enums"].items():
         render("schema_enum.html", schema["urls"][name], section="schema", e=view)

@@ -8,8 +8,8 @@
 
 <dl class="props">
   <dt>Id</dt><dd><code>{{ d.id }}</code> {{ ui.uri(expand(d.id)) }}</dd>
-  <dt>Type</dt><dd>{{ ui.schema_link("Descriptor") }}</dd>
-  <dt>Datatype</dt><dd>{% if d.datatype %}{{ ui.enum_value("DatatypeEnum", d.datatype) }}{% endif %}</dd>
+  <dt>Slot</dt><dd>{{ ui.schema_link(d.slot) }}</dd>
+  <dt>Range</dt><dd>{{ ui.range(schema.slots[d.slot].range) }}</dd>
   <dt>Multivalued</dt><dd>{{ "yes" if d.multivalued else "no" }}</dd>
   {% if d.unit %}<dt>Unit</dt><dd>{{ ui.enum_value("UnitEnum", d.unit) }}</dd>{% endif %}
   {% if d.allowed_values %}

@@ -1,140 +1,151 @@
 # ModalAtlas
 
-ModalAtlas is the ModalBoard knowledge graph of modalities and of the models that use them. It is written in [LinkML](https://linkml.io): a YAML schema defines the classes and their properties, and YAML data files hold the instances.
+ModalAtlas is the ModalBoard knowledge graph of modalities and of the models that use them. It is written in [LinkML](https://linkml.io): [`schema.yaml`](schema.yaml) defines the modality classes, the slots that describe them, and the model class, and [`models.yaml`](models.yaml) holds the model instances.
 
 | File | Content |
 | --- | --- |
-| [`schema.yaml`](schema.yaml) | The data model: classes, slots (properties) and enumerations |
-| [`descriptors.yaml`](descriptors.yaml) | Descriptors, the attributes that characterize modalities |
-| [`modalities.yaml`](modalities.yaml) | Modalities, organized in a hierarchy |
-| [`models.yaml`](models.yaml) | Models and the modalities they consume and produce |
-| [`validate.py`](validate.py) | Python API to load the data, and the semantic checks the schema cannot express, also as a `linkml-validate` plugin |
+| [`schema.yaml`](schema.yaml) | The schema: modality classes, descriptor slots, and the model class |
+| [`models.yaml`](models.yaml) | Models and the modality realizations they consume and produce |
+| [`validate.py`](validate.py) | Python API to load the atlas, and the semantic checks the schema cannot express, also as a `linkml-validate` plugin |
 | [`linkml-validate.yaml`](linkml-validate.yaml) | `linkml-validate` configuration enabling the schema checks and the semantic-checks plugin |
 
 ## Data model
 
-Every entity is a `NamedThing` with three slots:
+A **model** is a `NamedThing` with three slots:
 
-- `id`: a CURIE in the `dvps:` namespace, e.g. `dvps:rgb_image`, which expands to `https://dvps-ai.github.io/modalboard/atlas/rgb_image`. Use lowercase `snake_case` after the prefix.
+- `id`: a CURIE in the `dvps:` namespace. A model id is lowerCamelCase, e.g. `dvps:qwen3Vl8bInstruct`, which expands to `https://dvps-ai.github.io/modalboard/atlas/qwen3Vl8bInstruct`.
 - `name`: a human-readable name.
 - `description`: a one-sentence description.
 
-There are three kinds of entities:
+A **modality** is a class under the abstract `Modality` class, not an instance. Class names are CamelCase, such as `RgbImage`. LinkML assigns the id from that name, so the class is `dvps:RgbImage` and no `class_uri` is set. `is_a` is the specialization hierarchy. The abstract root is not itself a modality, so `Image` is a top-level modality even though its parent class is `Modality`.
 
-- **`Descriptor`**: an attribute that instances of a modality can have, e.g. the height of an image or the sample rate of audio.
-  - `datatype` (always set it): one of `string`, `integer`, `float`, `boolean`.
-  - `multivalued`: `true` if the descriptor holds an ordered list of values, e.g. channel names.
-  - `allowed_values`: the values the descriptor is restricted to, if any.
-  - `unit`: a unit of measurement from `UnitEnum` (`Hz`, `fps`), if any.
-- **`Modality`**: a way of representing real-world information, e.g. text, image or audio.
-  - `broader`: the more general modality this one specializes (`skos:broader`). For example, `dvps:xray_image` is narrower than `dvps:grayscale_image`, which is narrower than `dvps:image`.
-  - `alternate_forms`: other modalities in which instances of the modality can also be represented. For example, `dvps:ecg` is a time series that can also be rendered as a `dvps:rgb_image`, and a `dvps:bounding_box` can also be written as `dvps:text`. An alternate form cannot be the modality itself or one of its broader or narrower modalities.
-  - `descriptors`: the descriptors the modality declares.
-  - `descriptor_values`: descriptors the modality fixes to a constant value, each a `DescriptorValue` with:
-    - `descriptor`: a descriptor declared by the modality or by one of its broader modalities;
-    - `value`: the value of a single-valued descriptor, e.g. `value: 16000`; or
-    - `multivalues`: the ordered values of a multivalued descriptor, e.g. `multivalues: [Red, Green, Blue]`.
+- `title`: the human-readable name, e.g. `RGB Image`. The id of the class is `dvps:` plus its CamelCase name, e.g. `dvps:RgbImage`. Realizations refer to this id.
+- `description`: a one-sentence description.
+- `slots`: the descriptor slots this class declares. A class inherits the slots of its parent classes, so list only the slots that are new here.
+- `alternate_forms`: a class annotation listing other modalities in which instances of this one can also be represented, e.g. `Ecg` as `dvps:RgbImage` and `BoundingBox` as `dvps:Text`. An alternate form cannot be the modality itself or one of its parent or child modalities. Narrower classes inherit alternate forms, so list only the forms that are new here.
 
-    Set exactly one of `value` and `multivalues`. Values are plain YAML strings, integers, floats or booleans, and must match the descriptor's `datatype` and `allowed_values`.
-- **`Model`**: a machine learning model.
-  - `model_type`: one of `multimodal_model`, `tokenizer`, `encoder`.
-  - `input_modalities`, `output_modalities`: the modalities it consumes and produces.
-  - `checkpoint`: a path or HuggingFace id. Ids of the form `org/name` are linked to HuggingFace on the website.
-  - `parameter_count`: a float, in billions of parameters, e.g. `35.0` for 35B or `0.5` for 500M.
-  - `precision`: one of `FP32`, `FP16`, `BF16`, `FP8`, `FP4`.
-  - `licence`: an SPDX identifier from `LicenceEnum`, e.g. `Apache-2.0`.
+`Modality` has one slot, `type`, with `designates_type: true`, range `uriorcurie`, and required. A realization is an instance of a concrete modality class, selected by `type`.
 
-The hierarchy of modalities carries four inheritance rules:
+A **descriptor** is a slot. Slot names are lowerCamelCase (`sampleRate`); `slot_uri` is the same name in the `dvps:` namespace (`dvps:sampleRate`). The same slot can be used by more than one modality: `height` belongs to `Image` and to `Video`, and `sampleRate` belongs to `Audio` and to `TimeSeries`.
 
-- A modality **inherits the descriptors** of all its broader modalities, so `descriptors` should list only the descriptors that are new at that level. For example, `dvps:multi_channel_image` declares `channels` and inherits `height` and `width` from `dvps:image`.
-- A modality **inherits the fixed values** of its broader modalities, and cannot fix again a descriptor that a broader modality already fixed. For example, `dvps:rgb_image` is narrower than `dvps:multi_channel_image` and fixes `channels`:
+- `range`: `string`, `integer`, `float`, `boolean`, or an enumeration. `channels` ranges over `ChannelEnum`, `boundingBoxFormat` over `BoundingBoxFormatEnum`, and `axisOrder` over `AxisOrderEnum`.
+- `multivalued`: `true` when the slot holds an ordered list, as `channels` does.
+- `equals_string_in`: the values a string slot is restricted to, if any.
+- `annotations.unit`: a unit from `UnitEnum` (`Hz`, `fps`), if any.
 
-  ```yaml
-    - id: dvps:rgb_image
-      broader: dvps:multi_channel_image
-      descriptor_values:
-        - descriptor: dvps:channels
-          multivalues: [Red, Green, Blue]
-  ```
-- A modality **inherits the alternate forms** of its broader modalities, so `alternate_forms` should list only the forms that are new at that level. For example, a narrower modality of `dvps:ecg` can also be represented as `dvps:rgb_image` without listing it again.
-- A model declared on a modality **also operates on its narrower modalities**. A model with `dvps:image` as input also accepts `dvps:rgb_image` and `dvps:xray_image`. Declare the most general modality the model supports.
+A subclass may fix a slot to a constant. The constant is inherited, and a narrower class cannot fix that slot again. A realization omits a fixed slot.
 
-References between files (`broader`, `alternate_forms`, `descriptors`, `descriptor`, `input_modalities`, `output_modalities`) are ids of entities defined in the other files.
+- A single string or number uses `slot_usage` with `equals_string` or `equals_number`. An instance that sets a different value fails schema validation. An instance that omits the slot stays valid.
+- An ordered list uses a `fixed_values` annotation on `slot_usage`. LinkML's `equals_string` constrains each list element, so it cannot state an exact sequence such as `[Red, Green, Blue]`. `validate.py` checks that sequence.
+
+```yaml
+RgbImage:
+  is_a: MultichannelImage
+  title: RGB Image
+  description: An image with red, green, and blue channels.
+  slot_usage:
+    channels:
+      annotations:
+        fixed_values: [Red, Green, Blue]
+```
+
+A **model** realization names the modality and may set the slots that class left open:
+
+- `modelType`: one of `MultimodalModel`, `Tokenizer`, `Encoder`.
+- `inputModalities`, `outputModalities`: inline realizations. Each has `type` set to the modality id, such as `dvps:RgbImage`, and may set open slots, for example `height` and `width`.
+- `checkpoint`: a path or HuggingFace id.
+- `parameterCount`: a float, in billions of parameters, e.g. `35.0` for 35B or `0.5` for 500M.
+- `precision`: one of `FP32`, `FP16`, `BF16`, `FP8`, `FP4`.
+- `licence`: an SPDX identifier from `LicenceEnum`, e.g. `Apache-2.0`.
+
+A model declared on a modality also operates on its narrower modalities. A realization of `dvps:Image` also covers `dvps:RgbImage`. Declare the most general modality the model supports.
+
+```yaml
+inputModalities:
+  - type: dvps:Text
+  - type: dvps:BiomedicalImage
+    height: 224
+    width: 224
+```
 
 ## Adding entries
 
-Append the entry to the list in the matching file and keep entries grouped as they are, since the website shows them in file order.
+### A descriptor slot
 
-### A descriptor
-
-In [`descriptors.yaml`](descriptors.yaml), under `descriptors:`:
+Add the slot to [`schema.yaml`](schema.yaml), then list it under `slots` on the modality class that declares it:
 
 ```yaml
-  - id: dvps:bit_depth
-    name: Bit Depth
-    description: The number of bits per sample of the audio.
-    datatype: integer
+bitDepth:
+  slot_uri: dvps:bitDepth
+  title: Bit Depth
+  range: integer
+  description: The number of bits per sample of the audio.
 ```
 
-Add a `unit` only if it exists in `UnitEnum`. Otherwise add it to the enum in [`schema.yaml`](schema.yaml) first, with its [QUDT](https://qudt.org/vocab/unit/) `meaning`.
+Add a `unit` annotation only if the unit exists in `UnitEnum`. Otherwise add the unit to that enum first, with its [QUDT](https://qudt.org/vocab/unit/) `meaning`.
 
 ### A modality
 
-In [`modalities.yaml`](modalities.yaml), under `modalities:`, place it in the section of its broader modality:
+Add a class to [`schema.yaml`](schema.yaml), next to its parent class:
 
 ```yaml
-  - id: dvps:depth_image
-    name: Depth Image
-    description: An image whose pixels encode the distance to the camera.
-    broader: dvps:grayscale_image
+DepthImage:
+  is_a: GrayscaleImage
+  title: Depth Image
+  description: An image whose pixels encode the distance to the camera.
 ```
 
-Set `broader` to the most specific existing modality it specializes, and list in `descriptors` only descriptors that are not already inherited. Add any new descriptor to `descriptors.yaml` first. If the modality is a broader modality with some descriptors set to constants, fix them in `descriptor_values` instead of declaring new descriptors.
+Set `is_a` to the most specific existing modality it specializes, and list in `slots` only slots that are not already inherited. Add any new descriptor slot first. If the modality fixes a parent slot, use `equals_string` or `equals_number` for a single value, and `fixed_values` for an ordered list.
 
 ### A model
 
 In [`models.yaml`](models.yaml), under `models:`:
 
 ```yaml
-  - id: dvps:my_model_7b_instruct
+  - id: dvps:myModel7bInstruct
     name: My Model 7B Instruct
     description: My Model 7B Instruct is a 7B parameter vision-language model.
-    model_type: multimodal_model
+    modelType: MultimodalModel
     checkpoint: my-org/My-Model-7B-Instruct
     precision: BF16
     licence: MIT
-    parameter_count: 7.0
-    input_modalities: [dvps:text, dvps:image]
-    output_modalities: [dvps:text]
+    parameterCount: 7.0
+    inputModalities:
+      - type: dvps:Text
+      - type: dvps:Image
+        height: 224
+        width: 224
+    outputModalities:
+      - type: dvps:Text
 ```
 
 If a model type, licence, or precision is missing from its enumeration, add it to [`schema.yaml`](schema.yaml) first (licences with their SPDX `meaning`).
 
-## Checking your changes
+## Checking and exporting
 
 From the repository root, inside `.venv`:
 
-- `just validate-atlas` runs `linkml-validate --config linkml-validate.yaml` on each data file. In one pass, it checks the file against the schema (slot names, datatypes and enumeration values), and runs the `AtlasSemanticsPlugin` from `validate.py`, which fails on:
+- `just validate-atlas` runs `linkml-validate --config linkml-validate.yaml -s schema.yaml -C ModelsContainer models.yaml`. It checks the file against the schema (slot names, ranges, the `type` designator, and `equals_string_in`) and runs `AtlasSemanticsPlugin` from `validate.py`, which fails on:
   - duplicate ids;
-  - references to undefined entities;
-  - cycles in `broader`;
-  - `descriptor_values` that fix a descriptor the modality does not have, use the wrong one of `value` and `multivalues`, do not match the descriptor's `datatype` or `allowed_values`, or fix again a descriptor already fixed by a broader modality;
-  - `alternate_forms` that list the modality itself or one of its broader or narrower modalities, list a form more than once, or list again a form already listed by a broader modality.
+  - a realization whose `type` is not a modality class;
+  - a realization that sets a slot the modality does not have, or a slot a class in its lineage already fixed;
+  - a class that fixes a slot it does not declare, fixes a slot again, uses the wrong one of `equals_string`, `equals_number`, and `fixed_values`, or fixes a value outside the slot's range or `equals_string_in`;
+  - `alternate_forms` that are not a list of modality ids, list the modality itself or one of its parent or child modalities, list a form more than once, or list again a form already listed by a parent class;
+  - a slot `unit` that is not in `UnitEnum`.
 
-  Both kinds of errors are reported in the same format, e.g. `[ERROR] [modalatlas/modalities.yaml/0] modality 'dvps:rgb_image': ...`. Each problem is reported for the file of the entity it concerns. `python -m modalatlas.validate` runs only the semantic checks, on all files at once.
-- `just site` validates, then rebuilds the website. It also fails on ids that map to the same web page.
-- `just serve` builds and serves the website; the atlas is at `http://localhost:8000/modalatlas/`.
+  `python -m modalatlas.validate` runs the semantic checks on the schema and `models.yaml` together.
+- `just build-atlas-ttl` validates, then writes OWL and Turtle into `modalatlas/ttl/`. `gen-owl` writes the schema, including modality classes, `is_a`, and descriptor slots, to `schema.owl.ttl`. `linkml-convert` writes `models.yaml` to `models.ttl`.
 
 ### From the downloaded archive
 
-The zip from the website contains the files in the table above and `LICENSE`. With `linkml` installed, validate each data file from the extracted folder:
+The zip from the website contains `schema.yaml`, `models.yaml`, `validate.py`, `linkml-validate.yaml`, `README.md`, and `LICENSE`. With `linkml` installed, validate the models from the extracted folder:
 
 ```sh
-PYTHONPATH=. linkml-validate --config linkml-validate.yaml -s schema.yaml -C ModalitiesContainer modalities.yaml
+PYTHONPATH=. linkml-validate --config linkml-validate.yaml -s schema.yaml -C ModelsContainer models.yaml
 ```
 
-Use `DescriptorsContainer` with `descriptors.yaml` and `ModelsContainer` with `models.yaml`. `python validate.py` runs only the semantic checks, on all files at once.
+`python validate.py` runs the semantic checks. Export the schema and the models with `gen-owl schema.yaml` and `linkml-convert -s schema.yaml -C ModelsContainer models.yaml`.
 
 ## Adding a semantic check
 
-In [`validate.py`](validate.py), write a function that takes the `Atlas` and returns a list of `Problem(kind, entity, message)`, where `kind` is `"descriptor"`, `"modality"` or `"model"`, and `entity` is the id of the entry at fault. Then append it to `CHECKS`. The checks run after `compute_hierarchy`, so `atlas.ancestors`, `atlas.children` and `atlas.descendants` are available. The data may still contain other errors, so do not assume that references resolve. The plugin, `python -m modalatlas.validate` and the website build all pick up the new check.
+In [`validate.py`](validate.py), write a function that takes the `Atlas` and returns a list of `Problem(kind, entity, message)`, where `kind` is `"descriptor"`, `"modality"`, or `"model"`, and `entity` is the id of the entry at fault. Then append it to `CHECKS`. The checks run after `compute_hierarchy`, so `atlas.ancestors`, `atlas.children`, and `atlas.descendants` are available. The data may still contain other errors, so do not assume that references resolve. The plugin and `python -m modalatlas.validate` pick up the new check. Because `models.yaml` is the only data file, the plugin reports descriptor and modality problems while validating that file.

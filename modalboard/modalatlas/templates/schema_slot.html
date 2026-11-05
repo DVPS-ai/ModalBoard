@@ -12,6 +12,6 @@
   <dt>Multivalued</dt><dd>{{ "yes" if s.multivalued else "no" }}</dd>
   {% if s.identifier %}<dt>Identifier</dt><dd>yes</dd>{% endif %}
   {% if s.inlined is not none %}<dt>Inlined</dt><dd>{{ "yes" if s.inlined else "no (referenced by id)" }}</dd>{% endif %}
-  <dt>Used by</dt><dd>{% for c in s.used_by %}<span class="chip">{{ ui.schema_link(c) }}</span>{% else %}<span class="muted">no class</span>{% endfor %}</dd>
+  <dt>Used by</dt><dd>{% for c in s.used_by %}<span class="chip">{{ ui.class_link(c) }}</span>{% else %}<span class="muted">no class</span>{% endfor %}</dd>
 </dl>
 {% endblock %}

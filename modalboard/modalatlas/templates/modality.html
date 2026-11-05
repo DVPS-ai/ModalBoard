@@ -11,7 +11,7 @@
 
 <dl class="props">
   <dt>Id</dt><dd><code>{{ m.id }}</code> {{ ui.uri(expand(m.id)) }}</dd>
-  <dt>Type</dt><dd>{{ ui.schema_link("Modality") }}</dd>
+  <dt>Class</dt><dd>{{ ui.schema_link(m.class_name) }}</dd>
   <dt>Broader</dt><dd>{% if ancestors %}{{ ui.modality_list([ancestors[0]]) }}{% else %}<span class="muted">none (top-level modality)</span>{% endif %}</dd>
   <dt>Narrower</dt><dd>{% if children %}{{ ui.modality_list(children) }}{% else %}<span class="muted">none</span>{% endif %}</dd>
   <dt>Alternate forms</dt><dd>{% if alternate_forms %}{% for form, source in alternate_forms %}<span class="chip">{{ ui.modality(form) }}</span>{% if source %} <span class="inherited">inherited from {{ ui.modality(source) }}</span>{% endif %}{% endfor %}{% else %}<span class="muted">none</span>{% endif %}</dd>
@@ -20,13 +20,13 @@
 <h2>Descriptors</h2>
 {% if descriptors %}
 <table>
-  <thead><tr><th>Descriptor</th><th>Datatype</th><th>Unit</th><th>Value</th><th>Source</th></tr></thead>
+  <thead><tr><th>Descriptor</th><th>Range</th><th>Unit</th><th>Value</th><th>Source</th></tr></thead>
   <tbody>
     {% for a in descriptors %}
     {% set d = atlas.descriptors[a.id] %}
     <tr>
       <td>{{ ui.descriptor(a.id) }}</td>
-      <td><code>{{ d.datatype }}</code>{% if d.multivalued %} <span class="badge">multivalued</span>{% endif %}</td>
+      <td>{{ ui.range(schema.slots[d.slot].range) }}{% if d.multivalued %} <span class="badge">multivalued</span>{% endif %}</td>
       <td>{% if d.unit %}{{ ui.enum_value("UnitEnum", d.unit) }}{% endif %}</td>
       <td>{% if a.value is not none %}<code>{{ a.value | descriptor_value }}</code>{% if a.fixed_by %} <span class="inherited">fixed by {{ ui.modality(a.fixed_by) }}</span>{% endif %}{% else %}<span class="muted">–</span>{% endif %}</td>
       <td{% if a.source %} class="inherited"{% endif %}>{% if a.source %}inherited from {{ ui.modality(a.source) }}{% else %}declared{% endif %}</td>
@@ -52,7 +52,7 @@
     {% for row in models %}
     <tr>
       <td>{{ ui.model(row.model) }}</td>
-      <td>{{ ui.model_type(atlas.models[row.model].model_type) }}</td>
+      <td>{{ ui.model_type(atlas.models[row.model].modelType) }}</td>
       <td>{{ relation(row.input) }}</td>
       <td>{{ relation(row.output) }}</td>
     </tr>

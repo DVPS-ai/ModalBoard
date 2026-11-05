@@ -310,7 +310,7 @@
       item.appendChild(link);
       const meta = document.createElement("span");
       meta.className = "muted";
-      const bits = [descriptor.datatype];
+      const bits = [descriptor.range];
       if (descriptor.multivalued) bits.push("multivalued");
       if (descriptor.unit) bits.push(descriptor.unit);
       meta.textContent = bits.filter(Boolean).join(" · ");

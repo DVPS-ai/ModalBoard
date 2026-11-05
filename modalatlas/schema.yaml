@@ -26,24 +26,6 @@ classes:
   Container:
     tree_root: true
     description: A container for collections of entities.
-  ModalitiesContainer:
-    is_a: Container
-    description: A collection of modalities.
-    attributes:
-      modalities:
-        range: Modality
-        multivalued: true
-        inlined_as_list: true
-  DescriptorsContainer:
-    is_a: Container
-    description: A collection of modality descriptors.
-    slots:
-      - descriptors
-    slot_usage:
-      descriptors:
-        inlined: true
-        inlined_as_list: true
-        description: The descriptors defined in the atlas.
   ModelsContainer:
     is_a: Container
     description: A collection of models.
@@ -61,64 +43,225 @@ classes:
       - name
       - description
 # ================================ Modalities ====================================== #
+# These classes are the modalities. is_a is the parent modality, and slots lists the
+# descriptors declared by that class.
   Modality:
-    is_a: NamedThing
+    abstract: true
     description: >-
-      A modality is a way of representing real-world information. A modality inherits
-      the descriptors of the modalities it is narrower than (via broader), along with
-      their fixed values.
+      A modality is a way of representing real-world information. A narrower modality
+      inherits the slots of the modalities it specializes, along with any values those
+      classes fix. A realization selects its class with type and may set the slots
+      that class left open.
     slots:
-      - broader
-      - alternate_forms
-      - descriptors
-      - descriptor_values
-  DescriptorValue:
-    description: A descriptor fixed to a constant value by a modality.
-    exactly_one_of:
-      - slot_conditions: {value: {required: true}}
-      - slot_conditions: {multivalues: {required: true}}
-    attributes:
-      descriptor:
-        range: Descriptor
-        inlined: false
+      - type
+    slot_usage:
+      type:
+        designates_type: true
+        range: uriorcurie
         required: true
-        description: The descriptor being fixed.
-      value:
-        any_of:
-          - range: string
-          - range: integer
-          - range: float
-          - range: boolean
-        description: The fixed value of a single-valued descriptor.
-      multivalues:
-        any_of:
-          - range: string
-          - range: integer
-          - range: float
-          - range: boolean
-        multivalued: true
-        minimum_cardinality: 1
-        description: The fixed ordered values of a multivalued descriptor.
-  Descriptor:
-    is_a: NamedThing
-    description: A descriptor that instances of a modality can have, e.g., the height of an image.
+  # ================================ text ================================ #
+  Text:
+    is_a: Modality
+    title: Text
+    description: Natural language text.
     slots:
-      - datatype
-      - multivalued
-      - allowed_values
-      - unit
+      - language
+  # ================================ Bounding Box ======================== #
+  BoundingBox:
+    is_a: Modality
+    title: Bounding Box
+    description: A rectangular region within a grid-like modality.
+    slots:
+      - boundingBoxFormat
+    annotations:
+      alternate_forms: [dvps:Text]
+  # ================================ image =============================== #
+  Image:
+    is_a: Modality
+    title: Image
+    description: A two-dimensional grid of pixels.
+    slots:
+      - height
+      - width
+  GrayscaleImage:
+    is_a: Image
+    title: Grayscale Image
+    description: An image with a single intensity channel.
+  XrayImage:
+    is_a: GrayscaleImage
+    title: X-ray Image
+    description: A grayscale image acquired via X-ray imaging.
+    annotations:
+      alternate_forms: [dvps:BiomedicalImage]
+  ChestXrayImage:
+    is_a: XrayImage
+    title: Chest X-ray Image
+    description: An X-ray image of the chest.
+  MultichannelImage:
+    is_a: Image
+    title: Multichannel Image
+    description: An image with an arbitrary number of named channels.
+    slots:
+      - channels
+  RgbImage:
+    is_a: MultichannelImage
+    title: RGB Image
+    description: An image with red, green, and blue channels.
+    slot_usage:
+      channels:
+        annotations:
+          fixed_values: [Red, Green, Blue]
+  BiomedicalImage:
+    is_a: RgbImage
+    title: Biomedical Image
+    description: An RGB biomedical figure, such as microscopy, histology, or radiography.
+  RemoteSensingRgbImage:
+    is_a: RgbImage
+    title: Remote Sensing RGB Image
+    description: An RGB image acquired by aerial or satellite remote sensing.
+  RgbiImage:
+    is_a: MultichannelImage
+    title: RGBI Image
+    description: An image with red, green, blue, and infrared channels.
+    slot_usage:
+      channels:
+        annotations:
+          fixed_values: [Red, Green, Blue, Infrared]
+  RgbieImage:
+    is_a: MultichannelImage
+    title: RGBIE Image
+    description: An image with red, green, blue, infrared, and elevation channels.
+    slot_usage:
+      channels:
+        annotations:
+          fixed_values: [Red, Green, Blue, Infrared, Elevation]
+  Sentinel2Image:
+    is_a: MultichannelImage
+    title: Sentinel-2 Image
+    description: A multispectral image acquired by the MultiSpectral Instrument of the Sentinel-2 satellites.
+  Sentinel2L1cImage:
+    is_a: Sentinel2Image
+    title: Sentinel-2 L1C Image
+    description: A Sentinel-2 Level-1C image of top-of-atmosphere reflectance.
+    slot_usage:
+      channels:
+        annotations:
+          fixed_values: [CoastalAerosol, Blue, Green, Red, RedEdge1, RedEdge2, RedEdge3, NIR, NarrowNIR, WaterVapour, Cirrus, SWIR1, SWIR2]
+  Sentinel2L2aImage:
+    is_a: Sentinel2Image
+    title: Sentinel-2 L2A Image
+    description: A Sentinel-2 Level-2A image of atmospherically corrected bottom-of-atmosphere reflectance.
+    slot_usage:
+      channels:
+        annotations:
+          fixed_values: [CoastalAerosol, Blue, Green, Red, RedEdge1, RedEdge2, RedEdge3, NIR, NarrowNIR, WaterVapour, SWIR1, SWIR2]
+  SarImage:
+    is_a: MultichannelImage
+    title: SAR Image
+    description: A radar backscatter image acquired by a synthetic aperture radar, with one channel per polarization.
+  Sentinel1Image:
+    is_a: SarImage
+    title: Sentinel-1 Image
+    description: A C-band SAR image acquired by the Sentinel-1 satellites.
+    slot_usage:
+      channels:
+        annotations:
+          fixed_values: [VV, VH]
+  Sentinel1GrdImage:
+    is_a: Sentinel1Image
+    title: Sentinel-1 GRD Image
+    description: A Sentinel-1 Ground Range Detected image, projected to ground range.
+  Sentinel1RtcImage:
+    is_a: Sentinel1Image
+    title: Sentinel-1 RTC Image
+    description: A Sentinel-1 image radiometrically corrected for terrain effects.
+  DigitalElevationModel:
+    is_a: Image
+    title: Digital Elevation Model
+    description: A raster of terrain elevation values.
+  NdviMap:
+    is_a: Image
+    title: NDVI Map
+    description: A raster of Normalized Difference Vegetation Index values, computed from red and near-infrared reflectance.
+  SegmentationMap:
+    is_a: Image
+    title: Segmentation Map
+    description: A raster assigning a class label to each pixel.
+  LandCoverMap:
+    is_a: SegmentationMap
+    title: Land Cover Map
+    description: A segmentation map whose classes are land use or land cover types.
+  # ================================ audio =============================== #
+  Audio:
+    is_a: Modality
+    title: Audio
+    description: A sampled audio signal.
+    slots:
+      - sampleRate
+  SpeechAudio:
+    is_a: Audio
+    title: Speech Audio
+    description: Audio containing human speech.
+  MusicAudio:
+    is_a: Audio
+    title: Music Audio
+    description: Audio containing music.
+  # ================================ Time Series ========================= #
+  TimeSeries:
+    is_a: Modality
+    title: Time Series
+    description: A sequence of values sampled over time.
+    slots:
+      - sampleRate
+  Ecg:
+    is_a: TimeSeries
+    title: ECG
+    description: An electrocardiogram, the electrical activity of the heart recorded over time.
+    annotations:
+      alternate_forms: [dvps:RgbImage]
+  Era5TimeSeries:
+    is_a: TimeSeries
+    title: ERA5 Time Series
+    description: A monthly time series of ERA5-Land surface weather, with 2 m temperature and total precipitation.
+  TerraclimateTimeSeries:
+    is_a: TimeSeries
+    title: TerraClimate Time Series
+    description: A monthly time series of TerraClimate water-balance variables, with climatic water deficit, soil moisture, and actual evapotranspiration.
+  ViirsNightLightsTimeSeries:
+    is_a: TimeSeries
+    title: VIIRS Night Lights Time Series
+    description: A monthly time series of nighttime light radiance from the VIIRS Day/Night Band.
+  # ================================ video =============================== #
+  Video:
+    is_a: Modality
+    title: Video
+    description: A sequence of image frames over time.
+    slots:
+      - height
+      - width
+      - fps
+  # ================================ Geolocation ========================= #
+  GeoCoordinates:
+    is_a: Modality
+    title: Geo Coordinates
+    description: A location on Earth given as latitude and longitude.
+    slots:
+      - crs
+      - axisOrder
+    annotations:
+      alternate_forms: [dvps:Text]
 # =================================== Models ======================================= #
   Model:
     is_a: NamedThing
     description: A machine learning model, such as a multimodal model, a tokenizer, or an encoder.
     slots:
-      - model_type
+      - modelType
       - checkpoint
-      - parameter_count
+      - parameterCount
       - precision
       - licence
-      - input_modalities
-      - output_modalities
+      - inputModalities
+      - outputModalities
 
 slots:
   id:
@@ -134,47 +277,73 @@ slots:
     slot_uri: schema:description
     range: string
     description: The description of the entity.
-  broader:
-    slot_uri: skos:broader
-    range: Modality
-    inlined: false
-    description: The more general modality this modality is a specialization of.
-  alternate_forms:
-    range: Modality
-    multivalued: true
-    inlined: false
-    description: Other modalities in which instances of this modality can also be represented; also applies to its narrower modalities.
-  descriptors:
-    range: Descriptor
-    multivalued: true
-    inlined: false
-    description: The descriptors declared by the modality, in addition to those inherited from broader modalities.
-  descriptor_values:
-    range: DescriptorValue
-    multivalued: true
-    inlined_as_list: true
-    description: Descriptors this modality fixes to a constant value; the value also applies to its narrower modalities.
-  datatype:
-    range: DatatypeEnum
-    description: The datatype of the descriptor values.
-  multivalued:
-    range: boolean
-    description: Whether the descriptor admits multiple (ordered) values.
-  allowed_values:
+  type:
+    designates_type: true
+    range: uriorcurie
+    required: true
+    description: The modality class this realization instantiates.
+# ================================ Modality descriptors =========================== #
+# These slots are the modality descriptors. A modality class lists the ones it
+# declares; a realization may set the ones that class left open.
+  language:
+    slot_uri: dvps:language
+    title: Language
     range: string
+    description: The language of the text.
+  height:
+    slot_uri: dvps:height
+    title: Height
+    range: integer
+    description: The height of the grid-like modality.
+  width:
+    slot_uri: dvps:width
+    title: Width
+    range: integer
+    description: The width of the grid-like modality.
+  channels:
+    slot_uri: dvps:channels
+    title: Channels
+    range: ChannelEnum
     multivalued: true
-    description: The values the descriptor is restricted to, if any.
-  unit:
-    range: UnitEnum
-    description: The unit of measurement of the descriptor values, if any.
-  model_type:
+    list_elements_ordered: true
+    description: The ordered channel names of the image.
+  sampleRate:
+    slot_uri: dvps:sampleRate
+    title: Sample Rate
+    range: integer
+    description: The sample rate of the sampled signal.
+    annotations:
+      unit: Hz
+  fps:
+    slot_uri: dvps:fps
+    title: Frames Per Second
+    range: integer
+    description: The frames per second of the video.
+    annotations:
+      unit: fps
+  boundingBoxFormat:
+    slot_uri: dvps:boundingBoxFormat
+    title: Bounding Box Format
+    range: BoundingBoxFormatEnum
+    description: The coordinate format of the bounding box.
+  crs:
+    slot_uri: dvps:crs
+    title: Coordinate Reference System
+    range: string
+    description: The coordinate reference system, as an EPSG code.
+  axisOrder:
+    slot_uri: dvps:axisOrder
+    title: Axis Order
+    range: AxisOrderEnum
+    description: The order of the latitude and longitude axes.
+  modelType:
     range: ModelTypeEnum
     required: true
     description: The kind of model.
   checkpoint:
     range: string
     description: The path or HuggingFace id to the model checkpoint.
-  parameter_count:
+  parameterCount:
     range: float
     description: The number of parameters in the model, in billions (e.g., 7.5 for 7.5B parameters).
   precision:
@@ -184,29 +353,53 @@ slots:
     slot_uri: schema:license
     range: LicenceEnum
     description: The licence of the model.
-  input_modalities:
+  inputModalities:
     range: Modality
     multivalued: true
-    inlined: false
-    description: The modalities the model accepts as input.
-  output_modalities:
+    inlined: true
+    inlined_as_list: true
+    description: Realizations of the modalities the model accepts as input. Each sets type and may set slots the class left open.
+  outputModalities:
     range: Modality
     multivalued: true
-    inlined: false
-    description: The modalities the model produces as output.
+    inlined: true
+    inlined_as_list: true
+    description: Realizations of the modalities the model produces as output. Each sets type and may set slots the class left open.
 
 enums:
-  DatatypeEnum:
-    description: XML Schema datatypes of descriptor values.
+  ChannelEnum:
+    description: Named channels of an image.
     permissible_values:
-      string:
-        meaning: xsd:string
-      integer:
-        meaning: xsd:integer
-      float:
-        meaning: xsd:float
-      boolean:
-        meaning: xsd:boolean
+      Red:
+      Green:
+      Blue:
+      Infrared:
+      Elevation:
+      CoastalAerosol:
+      RedEdge1:
+      RedEdge2:
+      RedEdge3:
+      NIR:
+      NarrowNIR:
+      WaterVapour:
+      Cirrus:
+      SWIR1:
+      SWIR2:
+      VV:
+      VH:
+  BoundingBoxFormatEnum:
+    description: Coordinate formats of a bounding box.
+    permissible_values:
+      XYXY:
+      XYWH:
+      CXCYWH:
+      YXYX:
+      YXHW:
+  AxisOrderEnum:
+    description: Orders of the latitude and longitude axes.
+    permissible_values:
+      LatLon:
+      LonLat:
   UnitEnum:
     description: QUDT units of measurement.
     permissible_values:
@@ -215,20 +408,21 @@ enums:
       fps:
         meaning: qudt:FRAME-PER-SEC
   FloatingPointPrecisionEnum:
+    description: Floating point precisions.
     permissible_values:
-      - FP32
-      - FP16
-      - BF16
-      - FP8
-      - FP4
+      FP32:
+      FP16:
+      BF16:
+      FP8:
+      FP4:
   ModelTypeEnum:
     description: The kind of model.
     permissible_values:
-      multimodal_model:
+      MultimodalModel:
         description: A model that consumes and produces modalities.
-      tokenizer:
+      Tokenizer:
         description: A model that converts a modality into discrete tokens.
-      encoder:
+      Encoder:
         description: A model that maps inputs to embeddings or other representations.
   LicenceEnum:
     description: SPDX licence identifiers.

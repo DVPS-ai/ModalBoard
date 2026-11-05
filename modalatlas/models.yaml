@@ -1,177 +1,259 @@
 models:
-  - id: dvps:qwen3_omni_30b_a3b_instruct
+  - id: dvps:qwen3Omni30bA3bInstruct
     name: Qwen3 Omni 30B A3B Instruct
     description: Qwen3 Omni 30B A3B Instruct is a 30B parameter multimodal model.
-    model_type: multimodal_model
+    modelType: MultimodalModel
     checkpoint: Qwen/Qwen3-Omni-30B-A3B-Instruct
     precision: BF16
     licence: Apache-2.0
-    parameter_count: 35.0
-    input_modalities: [dvps:text, dvps:rgb_image, dvps:audio, dvps:video]
-    output_modalities: [dvps:text, dvps:speech_audio]
-  - id: dvps:qwen3_vl_8b_instruct
+    parameterCount: 35.0
+    inputModalities:
+      - type: dvps:Text
+      - type: dvps:RgbImage
+      - type: dvps:Audio
+      - type: dvps:Video
+    outputModalities:
+      - type: dvps:Text
+      - type: dvps:SpeechAudio
+  - id: dvps:qwen3Vl8bInstruct
     name: Qwen3 VL 8B Instruct
     description: Qwen3 VL 8B Instruct is an 8B parameter vision-language model for image and video understanding, including visual grounding with bounding boxes.
-    model_type: multimodal_model
+    modelType: MultimodalModel
     checkpoint: Qwen/Qwen3-VL-8B-Instruct
     precision: BF16
     licence: Apache-2.0
-    parameter_count: 8.77
-    input_modalities: [dvps:text, dvps:rgb_image, dvps:video]
-    output_modalities: [dvps:text, dvps:bounding_box]
-  - id: dvps:florence_2_large
+    parameterCount: 8.77
+    inputModalities:
+      - type: dvps:Text
+      - type: dvps:RgbImage
+      - type: dvps:Video
+    outputModalities:
+      - type: dvps:Text
+      - type: dvps:BoundingBox
+  - id: dvps:florence2Large
     name: Florence-2 Large
     description: Florence-2 Large is a 0.77B parameter vision foundation model performing captioning, OCR, object detection and grounding from task prompts.
-    model_type: multimodal_model
+    modelType: MultimodalModel
     checkpoint: microsoft/Florence-2-large
     precision: FP16
     licence: MIT
-    parameter_count: 0.78
-    input_modalities: [dvps:text, dvps:rgb_image]
-    output_modalities: [dvps:text, dvps:bounding_box]
-  - id: dvps:chexagent_2_3b
+    parameterCount: 0.78
+    inputModalities:
+      - type: dvps:Text
+      - type: dvps:RgbImage
+    outputModalities:
+      - type: dvps:Text
+      - type: dvps:BoundingBox
+  - id: dvps:chexagent23b
     name: CheXagent 2 3B
     description: CheXagent 2 3B is a 3B parameter vision-language model for chest X-ray interpretation.
-    model_type: multimodal_model
+    modelType: MultimodalModel
     checkpoint: StanfordAIMI/CheXagent-2-3b
     precision: FP32
     licence: MIT
-    parameter_count: 3.14
-    input_modalities: [dvps:text, dvps:chest_xray_image]
-    output_modalities: [dvps:text]
-  - id: dvps:pulse_7b
+    parameterCount: 3.14
+    inputModalities:
+      - type: dvps:Text
+      - type: dvps:ChestXrayImage
+    outputModalities:
+      - type: dvps:Text
+  - id: dvps:pulse7b
     name: PULSE 7B
     description: PULSE 7B is a 7B parameter vision-language model for interpreting ECG images.
-    model_type: multimodal_model
+    modelType: MultimodalModel
     checkpoint: PULSE-ECG/PULSE-7B
     precision: BF16
     licence: Apache-2.0
-    parameter_count: 7.06
-    input_modalities: [dvps:text, dvps:rgb_image]
-    output_modalities: [dvps:text]
-  - id: dvps:phi_4_multimodal_instruct
+    parameterCount: 7.06
+    inputModalities:
+      - type: dvps:Text
+      - type: dvps:RgbImage
+    outputModalities:
+      - type: dvps:Text
+  - id: dvps:phi4MultimodalInstruct
     name: Phi-4 Multimodal Instruct
     description: Phi-4 Multimodal Instruct is a 5.6B parameter model processing text, image and audio inputs.
-    model_type: multimodal_model
+    modelType: MultimodalModel
     checkpoint: microsoft/Phi-4-multimodal-instruct
     precision: BF16
     licence: MIT
-    parameter_count: 5.57
-    input_modalities: [dvps:text, dvps:rgb_image, dvps:audio]
-    output_modalities: [dvps:text]
-  - id: dvps:qwen2_audio_7b_instruct
+    parameterCount: 5.57
+    inputModalities:
+      - type: dvps:Text
+      - type: dvps:RgbImage
+      - type: dvps:Audio
+    outputModalities:
+      - type: dvps:Text
+  - id: dvps:qwen2Audio7bInstruct
     name: Qwen2 Audio 7B Instruct
     description: Qwen2 Audio 7B Instruct is an 8B parameter audio-language model for speech, sound and music understanding.
-    model_type: multimodal_model
+    modelType: MultimodalModel
     checkpoint: Qwen/Qwen2-Audio-7B-Instruct
     precision: BF16
     licence: Apache-2.0
-    parameter_count: 8.40
-    input_modalities: [dvps:text, dvps:audio]
-    output_modalities: [dvps:text]
-  - id: dvps:kimi_audio_7b_instruct
+    parameterCount: 8.40
+    inputModalities:
+      - type: dvps:Text
+      - type: dvps:Audio
+    outputModalities:
+      - type: dvps:Text
+  - id: dvps:kimiAudio7bInstruct
     name: Kimi-Audio 7B Instruct
     description: Kimi-Audio 7B Instruct is a 10B parameter audio foundation model for audio understanding, generation and speech conversation.
-    model_type: multimodal_model
+    modelType: MultimodalModel
     checkpoint: moonshotai/Kimi-Audio-7B-Instruct
     precision: BF16
     licence: MIT
-    parameter_count: 9.77
-    input_modalities: [dvps:text, dvps:audio]
-    output_modalities: [dvps:text, dvps:speech_audio]
-  - id: dvps:ace_step_v1_3_5b
+    parameterCount: 9.77
+    inputModalities:
+      - type: dvps:Text
+      - type: dvps:Audio
+    outputModalities:
+      - type: dvps:Text
+      - type: dvps:SpeechAudio
+  - id: dvps:aceStepV135b
     name: ACE-Step v1 3.5B
     description: ACE-Step v1 3.5B is a 3.5B parameter music generation model producing songs from tags and lyrics.
-    model_type: multimodal_model
+    modelType: MultimodalModel
     checkpoint: ACE-Step/ACE-Step-v1-3.5B
     precision: BF16
     licence: Apache-2.0
-    parameter_count: 3.5
-    input_modalities: [dvps:text]
-    output_modalities: [dvps:music_audio]
-  - id: dvps:chatts_14b
+    parameterCount: 3.5
+    inputModalities:
+      - type: dvps:Text
+    outputModalities:
+      - type: dvps:MusicAudio
+  - id: dvps:chatts14b
     name: ChatTS 14B
     description: ChatTS 14B is a 14B parameter model for understanding and reasoning over multivariate time series.
-    model_type: multimodal_model
+    modelType: MultimodalModel
     checkpoint: bytedance-research/ChatTS-14B
     precision: FP16
     licence: Apache-2.0
-    parameter_count: 14.88
-    input_modalities: [dvps:text, dvps:time_series]
-    output_modalities: [dvps:text]
-  - id: dvps:terramind_1_0_base
+    parameterCount: 14.88
+    inputModalities:
+      - type: dvps:Text
+      - type: dvps:TimeSeries
+    outputModalities:
+      - type: dvps:Text
+  - id: dvps:terramind10Base
     name: TerraMind 1.0 Base
     description: TerraMind 1.0 Base is a 0.38B parameter any-to-any generative foundation model for Earth observation.
-    model_type: multimodal_model
+    modelType: MultimodalModel
     checkpoint: ibm-esa-geospatial/TerraMind-1.0-base
     precision: FP32
     licence: Apache-2.0
-    parameter_count: 0.38
-    input_modalities: [dvps:sentinel_2_image, dvps:sentinel_1_image, dvps:digital_elevation_model, dvps:land_cover_map, dvps:ndvi_map, dvps:geo_coordinates]
-    output_modalities: [dvps:sentinel_2_image, dvps:sentinel_1_image, dvps:digital_elevation_model, dvps:land_cover_map, dvps:ndvi_map, dvps:geo_coordinates]
-  - id: dvps:terramind_1_0_large
+    parameterCount: 0.38
+    inputModalities:
+      - type: dvps:Sentinel2Image
+      - type: dvps:Sentinel1Image
+      - type: dvps:DigitalElevationModel
+      - type: dvps:LandCoverMap
+      - type: dvps:NdviMap
+      - type: dvps:GeoCoordinates
+    outputModalities:
+      - type: dvps:Sentinel2Image
+      - type: dvps:Sentinel1Image
+      - type: dvps:DigitalElevationModel
+      - type: dvps:LandCoverMap
+      - type: dvps:NdviMap
+      - type: dvps:GeoCoordinates
+  - id: dvps:terramind10Large
     name: TerraMind 1.0 Large
     description: TerraMind 1.0 Large is a 0.95B parameter any-to-any generative foundation model for Earth observation.
-    model_type: multimodal_model
+    modelType: MultimodalModel
     checkpoint: ibm-esa-geospatial/TerraMind-1.0-large
     precision: FP32
     licence: Apache-2.0
-    parameter_count: 0.95
-    input_modalities: [dvps:sentinel_2_image, dvps:sentinel_1_image, dvps:digital_elevation_model, dvps:land_cover_map, dvps:ndvi_map, dvps:geo_coordinates]
-    output_modalities: [dvps:sentinel_2_image, dvps:sentinel_1_image, dvps:digital_elevation_model, dvps:land_cover_map, dvps:ndvi_map, dvps:geo_coordinates]
-  - id: dvps:galileo_base
+    parameterCount: 0.95
+    inputModalities:
+      - type: dvps:Sentinel2Image
+      - type: dvps:Sentinel1Image
+      - type: dvps:DigitalElevationModel
+      - type: dvps:LandCoverMap
+      - type: dvps:NdviMap
+      - type: dvps:GeoCoordinates
+    outputModalities:
+      - type: dvps:Sentinel2Image
+      - type: dvps:Sentinel1Image
+      - type: dvps:DigitalElevationModel
+      - type: dvps:LandCoverMap
+      - type: dvps:NdviMap
+      - type: dvps:GeoCoordinates
+  - id: dvps:galileoBase
     name: Galileo Base
     description: Galileo Base is a 0.09B parameter remote sensing encoder producing embeddings from multimodal Earth observation inputs.
-    model_type: encoder
+    modelType: Encoder
     checkpoint: nasaharvest/galileo
     precision: FP32
     licence: MIT
-    parameter_count: 0.09
-    input_modalities: [dvps:sentinel_2_image, dvps:sentinel_1_image, dvps:ndvi_map, dvps:digital_elevation_model, dvps:land_cover_map, dvps:era5_time_series, dvps:terraclimate_time_series, dvps:viirs_night_lights_time_series, dvps:geo_coordinates]
-  - id: dvps:flair_inc_rgb_15cl_resnet34_unet
+    parameterCount: 0.09
+    inputModalities:
+      - type: dvps:Sentinel2Image
+      - type: dvps:Sentinel1Image
+      - type: dvps:NdviMap
+      - type: dvps:DigitalElevationModel
+      - type: dvps:LandCoverMap
+      - type: dvps:Era5TimeSeries
+      - type: dvps:TerraclimateTimeSeries
+      - type: dvps:ViirsNightLightsTimeSeries
+      - type: dvps:GeoCoordinates
+  - id: dvps:flairIncRgb15clResnet34Unet
     name: FLAIR-INC RGB 15cl ResNet34 U-Net
     description: FLAIR-INC RGB 15cl ResNet34 U-Net is a 0.024B parameter model that segments aerial RGB images into 15 land cover classes.
-    model_type: multimodal_model
+    modelType: MultimodalModel
     checkpoint: IGNF/FLAIR-INC_rgb_15cl_resnet34-unet
     precision: FP32
     licence: Etalab-2.0
-    parameter_count: 0.024
-    input_modalities: [dvps:rgb_image]
-    output_modalities: [dvps:land_cover_map]
+    parameterCount: 0.024
+    inputModalities:
+      - type: dvps:RgbImage
+    outputModalities:
+      - type: dvps:LandCoverMap
   - id: dvps:biomedclip
     name: BiomedCLIP
     description: BiomedCLIP is a 0.196B parameter encoder continued-pretrained on biomedical figure-caption pairs.
-    model_type: encoder
+    modelType: Encoder
     checkpoint: microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224
     precision: FP32
     licence: MIT
-    parameter_count: 0.196
-    input_modalities: [dvps:biomedical_image, dvps:text]
-  - id: dvps:remoteclip_vit_b_32
+    parameterCount: 0.196
+    inputModalities:
+      - type: dvps:BiomedicalImage
+        height: 224
+        width: 224
+      - type: dvps:Text
+  - id: dvps:remoteclipVitB32
     name: RemoteCLIP ViT-B-32
     description: RemoteCLIP ViT-B-32 is a 0.151B parameter encoder fine-tuned on remote-sensing RGB imagery.
-    model_type: encoder
+    modelType: Encoder
     checkpoint: chendelong/RemoteCLIP
     precision: FP32
     licence: Apache-2.0
-    parameter_count: 0.151
-    input_modalities: [dvps:remote_sensing_rgb_image, dvps:text]
-  - id: dvps:satclip_vit16_l40
+    parameterCount: 0.151
+    inputModalities:
+      - type: dvps:RemoteSensingRgbImage
+      - type: dvps:Text
+  - id: dvps:satclipVit16L40
     name: SatCLIP ViT16-L40
     description: SatCLIP ViT16-L40 is a 0.023B parameter encoder aligning 13-band Sentinel-2 images with geographic coordinates.
-    model_type: encoder
+    modelType: Encoder
     checkpoint: microsoft/SatCLIP-ViT16-L40
     precision: FP32
     licence: MIT
-    parameter_count: 0.023
-    input_modalities: [dvps:sentinel_2_l1c_image, dvps:geo_coordinates]
-  - id: dvps:encodec_24khz
+    parameterCount: 0.023
+    inputModalities:
+      - type: dvps:Sentinel2L1cImage
+      - type: dvps:GeoCoordinates
+  - id: dvps:encodec24khz
     name: EnCodec 24 kHz
     description: EnCodec 24 kHz is a 0.023B parameter neural tokenizer mapping audio to discrete codes and back.
-    model_type: tokenizer
+    modelType: Tokenizer
     checkpoint: facebook/encodec_24khz
     precision: FP32
     licence: MIT
-    parameter_count: 0.023
-    input_modalities: [dvps:audio]
-    output_modalities: [dvps:audio]
+    parameterCount: 0.023
+    inputModalities:
+      - type: dvps:Audio
+    outputModalities:
+      - type: dvps:Audio

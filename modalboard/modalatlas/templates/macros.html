@@ -17,6 +17,22 @@
 {%- endif -%}
 {%- endmacro %}
 
+{% macro class_link(name) -%}
+{%- if name in modality_by_class -%}
+<a href="{{ root }}{{ urls[modality_by_class[name]] }}"><code>{{ name }}</code></a>
+{%- else -%}
+{{ schema_link(name) }}
+{%- endif -%}
+{%- endmacro %}
+
+{% macro slot_link(name) -%}
+{%- if name in descriptor_by_slot -%}
+<a href="{{ root }}{{ urls[descriptor_by_slot[name]] }}"><code>{{ name }}</code></a>
+{%- else -%}
+{{ schema_link(name) }}
+{%- endif -%}
+{%- endmacro %}
+
 {% macro range(r) -%}
 {%- if r.url -%}
 <a href="{{ root }}{{ r.url }}"><code>{{ r.name }}</code></a>
@@ -41,6 +57,12 @@
 
 {% macro modality_list(ids) -%}
 {%- for mid in ids %}<span class="chip">{{ modality(mid) }}</span>{% endfor -%}
+{%- endmacro %}
+
+{% macro realization_chips(rows) -%}
+{%- for r in rows -%}
+<span class="chip" data-mid="{{ r.modality }}">{{ modality(r.modality) }}{% if r["values"] %} <span class="muted">{% for key, value in r["values"].items() %}{{ key }}=<code>{{ value | descriptor_value }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}</span>
+{%- endfor -%}
 {%- endmacro %}
 
 {% macro uri(value) -%}

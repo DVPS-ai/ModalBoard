@@ -64,14 +64,14 @@
     {% for model_id, model in atlas.models.items() %}
     <tr data-id="{{ model_id }}">
       <td>{{ ui.model(model_id) }}</td>
-      <td>{{ ui.model_type(model.model_type) }}</td>
+      <td>{{ ui.model_type(model.modelType) }}</td>
       <td>
         {% set url = checkpoint_url(model.checkpoint) %}
         {% if url %}<a href="{{ url }}"><code>{{ model.checkpoint }}</code></a>{% elif model.checkpoint %}<code>{{ model.checkpoint }}</code>{% endif %}
       </td>
-      <td class="num">{{ model.parameter_count | billions }}</td>
-      <td data-direction="input">{% for mid in model.input_modalities or [] %}<span class="chip" data-mid="{{ mid }}">{{ ui.modality(mid) }}</span>{% endfor %}</td>
-      <td data-direction="output">{% for mid in model.output_modalities or [] %}<span class="chip" data-mid="{{ mid }}">{{ ui.modality(mid) }}</span>{% endfor %}</td>
+      <td class="num">{{ model.parameterCount | billions }}</td>
+      <td data-direction="input">{{ ui.realization_chips(model_realizations(model, "input")) }}</td>
+      <td data-direction="output">{{ ui.realization_chips(model_realizations(model, "output")) }}</td>
     </tr>
     {% endfor %}
   </tbody>

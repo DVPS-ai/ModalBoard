@@ -1,0 +1,24 @@
+---
+description: How ModalBoard generates the static website and its pages
+globs: modalboard/**
+alwaysApply: false
+---
+
+# Website generation
+
+`just site` validates the atlas, then `python -m modalboard.build --out site` writes a static site. `just serve [port]` builds and serves it. `just clean` removes `site/` (and `modalatlas/ttl/`). `build_site` deletes the output directory, copies `modalboard/static/` to `site/static/`, renders the Leaderboards tab, then calls `build_atlas_pages`.
+
+## Shell
+
+Jinja loads `modalboard/modalatlas/templates/` first, then `modalboard/templates/`. Every page extends `base.html` (topbar: Leaderboards, ModalAtlas). Atlas pages extend `atlas_base.html`, which extends that shell. `component` marks the active tab. `asset_version(path)` is a short hash of a file already written under the site root, appended as `?v=`.
+
+Each render sets `root` (`../` once per directory in the page path, so links stay inside the component) and `site_root` (`root` plus one more `../`, back to the site root). An atlas index page has `root=""` and `site_root="../"`; `modalities/RgbImage.html` has `root="../"` and `site_root="../../"`.
+
+## Pages
+
+- Leaderboards: `leaderboards.html` renders to `site/index.html`. It only extends the shell. Do not add ranking data.
+- ModalAtlas (`modalboard/modalatlas/`): `build_atlas_pages` reads the atlas from `load_atlas` (modality classes, descriptor slots, and `inputModalities` / `outputModalities` realizations) and writes `site/modalatlas/`, a direct child of the site root. It copies `static/` (`search.js` does client-side search and filters; `graph.js` draws `graph.html`), writes `search-index.js` (`window.ATLAS_INDEX`), and `downloads/` (the LinkML sources, plus a versioned zip of those sources, `validate.py`, a `linkml-validate.yaml` rewritten to run from the archive root, `README.md`, and `LICENSE`). `section` marks the sidebar link.
+- List pages: `index.html`, `descriptors.html`, `modalities.html`, `graph.html`, `models.html`, `schema.html`, `about.html`. The schema tab lists the remaining classes, slots, and enums; modality classes and descriptor slots stay on their own tabs.
+- Entity pages come from `page_paths`: the local name of the id, with characters outside `\w.-` replaced by `_`, under `descriptors/`, `modalities/`, or `models/`. Two ids that sanitize to the same filename are an error. Schema class, slot, and enum pages use the same scheme.
+
+`build.py` queries the atlas for page context: `effective_descriptors` (returns `DescriptorAssignment`), `effective_alternate_forms`, `models_for_modality`, `modality_closure`, `modality_tree`, and `modality_graph`.
