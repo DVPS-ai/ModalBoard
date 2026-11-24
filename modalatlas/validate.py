@@ -24,7 +24,14 @@ from linkml_runtime.utils.schemaview import SchemaView
 
 ATLAS_DIR = Path(__file__).resolve().parent
 
-LINKML_FILES = ("schema.yaml", "models.yaml")
+LINKML_FILES = (
+    "schema.yaml",
+    "schema/enums.yaml",
+    "schema/slots.yaml",
+    "schema/modalities.yaml",
+    "schema/models.yaml",
+    "models.yaml",
+)
 
 MODALITY_ROOT = "Modality"
 REALIZATION_SLOTS = ("inputModalities", "outputModalities")
@@ -132,7 +139,7 @@ def load_schema_entities(
     modalities: dict[str, dict] = {}
     by_uri: dict[str, str] = {}
     names: list[str] = []
-    for class_name in sv.all_classes(imports=False):
+    for class_name in sv.all_classes(imports=True):
         if not is_modality_class(sv, class_name):
             continue
         cls = sv.get_class(class_name)

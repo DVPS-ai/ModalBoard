@@ -1,0 +1,222 @@
+id: https://dvps-ai.github.io/modalboard/atlas/modalities
+name: dvps-ai-modalatlas-modalities
+description: Modality classes and the specialization hierarchy.
+default_prefix: dvps
+
+prefixes:
+  dvps: https://dvps-ai.github.io/modalboard/atlas/
+  linkml: https://w3id.org/linkml/
+
+# ./ keeps the import relative to this file for both SchemaView and linkml-convert.
+imports:
+  - ./slots
+
+classes:
+# ================================ Modalities ====================================== #
+# These classes are the modalities. is_a is the parent modality, and slots lists the
+# descriptors declared by that class.
+  Modality:
+    abstract: true
+    description: >-
+      A modality is a way of representing real-world information. A narrower modality
+      inherits the slots of the modalities it specializes, along with any values those
+      classes fix. A realization selects its class with type and may set the slots
+      that class left open.
+    slots:
+      - type
+    slot_usage:
+      type:
+        designates_type: true
+        range: uriorcurie
+        required: true
+  # ================================ text ================================ #
+  Text:
+    is_a: Modality
+    title: Text
+    description: Natural language text.
+    slots:
+      - language
+  # ================================ Bounding Box ======================== #
+  BoundingBox:
+    is_a: Modality
+    title: Bounding Box
+    description: A rectangular region within a grid-like modality.
+    slots:
+      - boundingBoxFormat
+    annotations:
+      alternate_forms: [dvps:Text]
+  # ================================ image =============================== #
+  Image:
+    is_a: Modality
+    title: Image
+    description: A two-dimensional grid of pixels.
+    slots:
+      - height
+      - width
+  GrayscaleImage:
+    is_a: Image
+    title: Grayscale Image
+    description: An image with a single intensity channel.
+  XrayImage:
+    is_a: GrayscaleImage
+    title: X-ray Image
+    description: A grayscale image acquired via X-ray imaging.
+    annotations:
+      alternate_forms: [dvps:BiomedicalImage]
+  ChestXrayImage:
+    is_a: XrayImage
+    title: Chest X-ray Image
+    description: An X-ray image of the chest.
+  MultichannelImage:
+    is_a: Image
+    title: Multichannel Image
+    description: An image with an arbitrary number of named channels.
+    slots:
+      - channels
+  RgbImage:
+    is_a: MultichannelImage
+    title: RGB Image
+    description: An image with red, green, and blue channels.
+    slot_usage:
+      channels:
+        annotations:
+          fixed_values: [Red, Green, Blue]
+  BiomedicalImage:
+    is_a: RgbImage
+    title: Biomedical Image
+    description: An RGB biomedical figure, such as microscopy, histology, or radiography.
+  RemoteSensingRgbImage:
+    is_a: RgbImage
+    title: Remote Sensing RGB Image
+    description: An RGB image acquired by aerial or satellite remote sensing.
+  RgbiImage:
+    is_a: MultichannelImage
+    title: RGBI Image
+    description: An image with red, green, blue, and infrared channels.
+    slot_usage:
+      channels:
+        annotations:
+          fixed_values: [Red, Green, Blue, Infrared]
+  RgbieImage:
+    is_a: MultichannelImage
+    title: RGBIE Image
+    description: An image with red, green, blue, infrared, and elevation channels.
+    slot_usage:
+      channels:
+        annotations:
+          fixed_values: [Red, Green, Blue, Infrared, Elevation]
+  Sentinel2Image:
+    is_a: MultichannelImage
+    title: Sentinel-2 Image
+    description: A multispectral image acquired by the MultiSpectral Instrument of the Sentinel-2 satellites.
+  Sentinel2L1cImage:
+    is_a: Sentinel2Image
+    title: Sentinel-2 L1C Image
+    description: A Sentinel-2 Level-1C image of top-of-atmosphere reflectance.
+    slot_usage:
+      channels:
+        annotations:
+          fixed_values: [CoastalAerosol, Blue, Green, Red, RedEdge1, RedEdge2, RedEdge3, NIR, NarrowNIR, WaterVapour, Cirrus, SWIR1, SWIR2]
+  Sentinel2L2aImage:
+    is_a: Sentinel2Image
+    title: Sentinel-2 L2A Image
+    description: A Sentinel-2 Level-2A image of atmospherically corrected bottom-of-atmosphere reflectance.
+    slot_usage:
+      channels:
+        annotations:
+          fixed_values: [CoastalAerosol, Blue, Green, Red, RedEdge1, RedEdge2, RedEdge3, NIR, NarrowNIR, WaterVapour, SWIR1, SWIR2]
+  SarImage:
+    is_a: MultichannelImage
+    title: SAR Image
+    description: A radar backscatter image acquired by a synthetic aperture radar, with one channel per polarization.
+  Sentinel1Image:
+    is_a: SarImage
+    title: Sentinel-1 Image
+    description: A C-band SAR image acquired by the Sentinel-1 satellites.
+    slot_usage:
+      channels:
+        annotations:
+          fixed_values: [VV, VH]
+  Sentinel1GrdImage:
+    is_a: Sentinel1Image
+    title: Sentinel-1 GRD Image
+    description: A Sentinel-1 Ground Range Detected image, projected to ground range.
+  Sentinel1RtcImage:
+    is_a: Sentinel1Image
+    title: Sentinel-1 RTC Image
+    description: A Sentinel-1 image radiometrically corrected for terrain effects.
+  DigitalElevationModel:
+    is_a: Image
+    title: Digital Elevation Model
+    description: A raster of terrain elevation values.
+  NdviMap:
+    is_a: Image
+    title: NDVI Map
+    description: A raster of Normalized Difference Vegetation Index values, computed from red and near-infrared reflectance.
+  SegmentationMap:
+    is_a: Image
+    title: Segmentation Map
+    description: A raster assigning a class label to each pixel.
+  LandCoverMap:
+    is_a: SegmentationMap
+    title: Land Cover Map
+    description: A segmentation map whose classes are land use or land cover types.
+  # ================================ audio =============================== #
+  Audio:
+    is_a: Modality
+    title: Audio
+    description: A sampled audio signal.
+    slots:
+      - sampleRate
+  SpeechAudio:
+    is_a: Audio
+    title: Speech Audio
+    description: Audio containing human speech.
+  MusicAudio:
+    is_a: Audio
+    title: Music Audio
+    description: Audio containing music.
+  # ================================ Time Series ========================= #
+  TimeSeries:
+    is_a: Modality
+    title: Time Series
+    description: A sequence of values sampled over time.
+    slots:
+      - sampleRate
+  Ecg:
+    is_a: TimeSeries
+    title: ECG
+    description: An electrocardiogram, the electrical activity of the heart recorded over time.
+    annotations:
+      alternate_forms: [dvps:RgbImage]
+  Era5TimeSeries:
+    is_a: TimeSeries
+    title: ERA5 Time Series
+    description: A monthly time series of ERA5-Land surface weather, with 2 m temperature and total precipitation.
+  TerraclimateTimeSeries:
+    is_a: TimeSeries
+    title: TerraClimate Time Series
+    description: A monthly time series of TerraClimate water-balance variables, with climatic water deficit, soil moisture, and actual evapotranspiration.
+  ViirsNightLightsTimeSeries:
+    is_a: TimeSeries
+    title: VIIRS Night Lights Time Series
+    description: A monthly time series of nighttime light radiance from the VIIRS Day/Night Band.
+  # ================================ video =============================== #
+  Video:
+    is_a: Modality
+    title: Video
+    description: A sequence of image frames over time.
+    slots:
+      - height
+      - width
+      - fps
+  # ================================ Geolocation ========================= #
+  GeoCoordinates:
+    is_a: Modality
+    title: Geo Coordinates
+    description: A location on Earth given as latitude and longitude.
+    slots:
+      - crs
+      - axisOrder
+    annotations:
+      alternate_forms: [dvps:Text]

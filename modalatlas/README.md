@@ -1,11 +1,15 @@
 # ModalAtlas
 
-ModalAtlas is the ModalBoard knowledge graph of modalities and of the models that use them. It is written in [LinkML](https://linkml.io): [`schema.yaml`](schema.yaml) defines the modality classes, the slots that describe them, and the model class, and [`models.yaml`](models.yaml) holds the model instances.
+ModalAtlas is the ModalBoard knowledge graph of modalities and of the models that use them. It is written in [LinkML](https://linkml.io). [`schema.yaml`](schema.yaml) is the schema entry point and imports the modules under [`schema/`](schema/). [`models.yaml`](models.yaml) holds the model instances. [`schema/models.yaml`](schema/models.yaml) is the class module for models, not the instance file.
 
 | File | Content |
 | --- | --- |
-| [`schema.yaml`](schema.yaml) | The schema: modality classes, descriptor slots, and the model class |
-| [`models.yaml`](models.yaml) | Models and the modality realizations they consume and produce |
+| [`schema.yaml`](schema.yaml) | Root schema: metadata, prefixes, and imports of the modules below |
+| [`schema/enums.yaml`](schema/enums.yaml) | Enumerations for descriptors and models |
+| [`schema/slots.yaml`](schema/slots.yaml) | Descriptor slots and model slots |
+| [`schema/modalities.yaml`](schema/modalities.yaml) | Modality classes |
+| [`schema/models.yaml`](schema/models.yaml) | Model classes (`Container`, `ModelsContainer`, `NamedThing`, `Model`) |
+| [`models.yaml`](models.yaml) | Model instances and the modality realizations they consume and produce |
 | [`validate.py`](validate.py) | Python API to load the atlas, and the semantic checks the schema cannot express, also as a `linkml-validate` plugin |
 | [`linkml-validate.yaml`](linkml-validate.yaml) | `linkml-validate` configuration enabling the schema checks and the semantic-checks plugin |
 
@@ -72,7 +76,7 @@ inputModalities:
 
 ### A descriptor slot
 
-Add the slot to [`schema.yaml`](schema.yaml), then list it under `slots` on the modality class that declares it:
+Add the slot to [`schema/slots.yaml`](schema/slots.yaml), then list it under `slots` on the modality class that declares it:
 
 ```yaml
 bitDepth:
@@ -82,11 +86,11 @@ bitDepth:
   description: The number of bits per sample of the audio.
 ```
 
-Add a `unit` annotation only if the unit exists in `UnitEnum`. Otherwise add the unit to that enum first, with its [QUDT](https://qudt.org/vocab/unit/) `meaning`.
+Add a `unit` annotation only if the unit exists in `UnitEnum`. Otherwise add the unit to that enum in [`schema/enums.yaml`](schema/enums.yaml) first, with its [QUDT](https://qudt.org/vocab/unit/) `meaning`.
 
 ### A modality
 
-Add a class to [`schema.yaml`](schema.yaml), next to its parent class:
+Add a class to [`schema/modalities.yaml`](schema/modalities.yaml), next to its parent class:
 
 ```yaml
 DepthImage:
@@ -96,6 +100,10 @@ DepthImage:
 ```
 
 Set `is_a` to the most specific existing modality it specializes, and list in `slots` only slots that are not already inherited. Add any new descriptor slot first. If the modality fixes a parent slot, use `equals_string` or `equals_number` for a single value, and `fixed_values` for an ordered list.
+
+### A model class
+
+Add a class to [`schema/models.yaml`](schema/models.yaml), next to `Model`. That module is where model classes grow, for example a tokenizer class. It is separate from the instance file below.
 
 ### A model
 
@@ -119,7 +127,7 @@ In [`models.yaml`](models.yaml), under `models:`:
       - type: dvps:Text
 ```
 
-If a model type, licence, or precision is missing from its enumeration, add it to [`schema.yaml`](schema.yaml) first (licences with their SPDX `meaning`).
+If a model type, licence, or precision is missing from its enumeration, add it to [`schema/enums.yaml`](schema/enums.yaml) first (licences with their SPDX `meaning`).
 
 ## Checking and exporting
 
@@ -138,7 +146,7 @@ From the repository root, inside `.venv`:
 
 ### From the downloaded archive
 
-The zip from the website contains `schema.yaml`, `models.yaml`, `validate.py`, `linkml-validate.yaml`, `README.md`, and `LICENSE`. With `linkml` installed, validate the models from the extracted folder:
+The zip from the website contains `schema.yaml`, the modules under `schema/` (`enums.yaml`, `slots.yaml`, `modalities.yaml`, and `models.yaml` for the model classes), the instance file `models.yaml`, `validate.py`, `linkml-validate.yaml`, `README.md`, and `LICENSE`. With `linkml` installed, validate the models from the extracted folder:
 
 ```sh
 PYTHONPATH=. linkml-validate --config linkml-validate.yaml -s schema.yaml -C ModelsContainer models.yaml

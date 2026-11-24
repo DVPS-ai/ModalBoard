@@ -28,10 +28,10 @@
 <section id="download">
   <h2>Download</h2>
   <p><a class="button" href="{{ downloads.archive }}" download>Download all LinkML files (.zip, {{ (downloads.archive_size / 1024) | round(1) }} KB)</a></p>
-  <p>The archive includes <code>schema.yaml</code>, <code>models.yaml</code>, <code>validate.py</code>, <code>linkml-validate.yaml</code>, the licence and <code>README.md</code>, which explains how to validate them. Individual LinkML files:</p>
+  <p>The archive includes the schema (<code>schema.yaml</code> and the modules under <code>schema/</code>, including the model classes in <code>schema/models.yaml</code>), the model instances in <code>models.yaml</code>, <code>validate.py</code>, <code>linkml-validate.yaml</code>, the licence and <code>README.md</code>, which explains how to validate them. Individual LinkML files:</p>
   <ul>
     {% for f in downloads.files %}
-    <li><a href="{{ f }}" download><code>{{ f.rsplit("/", 1)[-1] }}</code></a></li>
+    <li><a href="{{ f }}" download><code>{{ f.split("/", 1)[1] }}</code></a></li>
     {% endfor %}
   </ul>
 </section>

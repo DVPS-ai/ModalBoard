@@ -1,0 +1,118 @@
+id: https://dvps-ai.github.io/modalboard/atlas/slots
+name: dvps-ai-modalatlas-slots
+description: Slots for identified entities, modality descriptors, and models.
+default_prefix: dvps
+default_range: string
+
+prefixes:
+  dvps: https://dvps-ai.github.io/modalboard/atlas/
+  linkml: https://w3id.org/linkml/
+  schema: http://schema.org/
+
+# ./ keeps the import relative to this file for both SchemaView and linkml-convert.
+imports:
+  - linkml:types
+  - ./enums
+
+slots:
+  id:
+    identifier: true
+    slot_uri: schema:identifier
+    range: uriorcurie
+    description: The identifier of the entity (CURIE format).
+  name:
+    slot_uri: schema:name
+    range: string
+    description: The name of the entity.
+  description:
+    slot_uri: schema:description
+    range: string
+    description: The description of the entity.
+  type:
+    designates_type: true
+    range: uriorcurie
+    required: true
+    description: The modality class this realization instantiates.
+# ================================ Modality descriptors =========================== #
+# These slots are the modality descriptors. A modality class lists the ones it
+# declares; a realization may set the ones that class left open.
+  language:
+    slot_uri: dvps:language
+    title: Language
+    range: string
+    description: The language of the text.
+  height:
+    slot_uri: dvps:height
+    title: Height
+    range: integer
+    description: The height of the grid-like modality.
+  width:
+    slot_uri: dvps:width
+    title: Width
+    range: integer
+    description: The width of the grid-like modality.
+  channels:
+    slot_uri: dvps:channels
+    title: Channels
+    range: ChannelEnum
+    multivalued: true
+    list_elements_ordered: true
+    description: The ordered channel names of the image.
+  sampleRate:
+    slot_uri: dvps:sampleRate
+    title: Sample Rate
+    range: integer
+    description: The sample rate of the sampled signal.
+    annotations:
+      unit: Hz
+  fps:
+    slot_uri: dvps:fps
+    title: Frames Per Second
+    range: integer
+    description: The frames per second of the video.
+    annotations:
+      unit: fps
+  boundingBoxFormat:
+    slot_uri: dvps:boundingBoxFormat
+    title: Bounding Box Format
+    range: BoundingBoxFormatEnum
+    description: The coordinate format of the bounding box.
+  crs:
+    slot_uri: dvps:crs
+    title: Coordinate Reference System
+    range: string
+    description: The coordinate reference system, as an EPSG code.
+  axisOrder:
+    slot_uri: dvps:axisOrder
+    title: Axis Order
+    range: AxisOrderEnum
+    description: The order of the latitude and longitude axes.
+  modelType:
+    range: ModelTypeEnum
+    required: true
+    description: The kind of model.
+  checkpoint:
+    range: string
+    description: The path or HuggingFace id to the model checkpoint.
+  parameterCount:
+    range: float
+    description: The number of parameters in the model, in billions (e.g., 7.5 for 7.5B parameters).
+  precision:
+    range: FloatingPointPrecisionEnum
+    description: The floating point precision of the model.
+  licence:
+    slot_uri: schema:license
+    range: LicenceEnum
+    description: The licence of the model.
+  inputModalities:
+    range: Modality
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    description: Realizations of the modalities the model accepts as input. Each sets type and may set slots the class left open.
+  outputModalities:
+    range: Modality
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+    description: Realizations of the modalities the model produces as output. Each sets type and may set slots the class left open.

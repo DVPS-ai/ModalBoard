@@ -6,7 +6,7 @@ Ranks multimodal models by how well they solve tasks on benchmarks, grouped by t
 
 ## Planned inputs
 
-- **Models** and **modalities** from ModalAtlas (`models.yaml`, modality classes in `schema.yaml`).
+- **Models** and **modalities** from ModalAtlas (`models.yaml`, modality classes in `schema/modalities.yaml`).
 - **Benchmarks**: a task, a dataset, the modalities it exercises and its evaluation protocol.
 - **Results**: a score for one model on one benchmark, with provenance (paper, code, checkpoint).
 

@@ -1,0 +1,114 @@
+id: https://dvps-ai.github.io/modalboard/atlas/enums
+name: dvps-ai-modalatlas-enums
+description: Enumerations for modality descriptors and models.
+default_prefix: dvps
+
+prefixes:
+  dvps: https://dvps-ai.github.io/modalboard/atlas/
+  linkml: https://w3id.org/linkml/
+  qudt: http://qudt.org/vocab/unit/
+  spdx: http://spdx.org/licenses/
+
+enums:
+  ChannelEnum:
+    description: Named channels of an image.
+    permissible_values:
+      Red:
+      Green:
+      Blue:
+      Infrared:
+      Elevation:
+      CoastalAerosol:
+      RedEdge1:
+      RedEdge2:
+      RedEdge3:
+      NIR:
+      NarrowNIR:
+      WaterVapour:
+      Cirrus:
+      SWIR1:
+      SWIR2:
+      VV:
+      VH:
+  BoundingBoxFormatEnum:
+    description: Coordinate formats of a bounding box.
+    permissible_values:
+      XYXY:
+      XYWH:
+      CXCYWH:
+      YXYX:
+      YXHW:
+  AxisOrderEnum:
+    description: Orders of the latitude and longitude axes.
+    permissible_values:
+      LatLon:
+      LonLat:
+  UnitEnum:
+    description: QUDT units of measurement.
+    permissible_values:
+      Hz:
+        meaning: qudt:HZ
+      fps:
+        meaning: qudt:FRAME-PER-SEC
+  FloatingPointPrecisionEnum:
+    description: Floating point precisions.
+    permissible_values:
+      FP32:
+      FP16:
+      BF16:
+      FP8:
+      FP4:
+  ModelTypeEnum:
+    description: The kind of model.
+    permissible_values:
+      MultimodalModel:
+        description: A model that consumes and produces modalities.
+      Tokenizer:
+        description: A model that converts a modality into discrete tokens.
+      Encoder:
+        description: A model that maps inputs to embeddings or other representations.
+  LicenceEnum:
+    description: SPDX licence identifiers.
+    permissible_values:
+      Apache-2.0:
+        meaning: spdx:Apache-2.0
+      MIT:
+        meaning: spdx:MIT
+      BSD-3-Clause:
+        meaning: spdx:BSD-3-Clause
+      BSD-2-Clause:
+        meaning: spdx:BSD-2-Clause
+      ISC:
+        meaning: spdx:ISC
+      MPL-2.0:
+        meaning: spdx:MPL-2.0
+      AFL-3.0:
+        meaning: spdx:AFL-3.0
+      BSL-1.0:
+        meaning: spdx:BSL-1.0
+      Zlib:
+        meaning: spdx:Zlib
+      Unlicense:
+        meaning: spdx:Unlicense
+      CC0-1.0:
+        meaning: spdx:CC0-1.0
+      CC-BY-4.0:
+        meaning: spdx:CC-BY-4.0
+      CC-BY-SA-4.0:
+        meaning: spdx:CC-BY-SA-4.0
+      CC-BY-NC-4.0:
+        meaning: spdx:CC-BY-NC-4.0
+      CC-BY-NC-SA-4.0:
+        meaning: spdx:CC-BY-NC-SA-4.0
+      CC-BY-ND-4.0:
+        meaning: spdx:CC-BY-ND-4.0
+      CC-BY-NC-ND-4.0:
+        meaning: spdx:CC-BY-NC-ND-4.0
+      GPL-3.0-only:
+        meaning: spdx:GPL-3.0-only
+      LGPL-3.0-only:
+        meaning: spdx:LGPL-3.0-only
+      AGPL-3.0-only:
+        meaning: spdx:AGPL-3.0-only
+      Etalab-2.0:
+        meaning: spdx:etalab-2.0

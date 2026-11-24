@@ -1,0 +1,46 @@
+id: https://dvps-ai.github.io/modalboard/atlas/models
+name: dvps-ai-modalatlas-models
+description: Classes for models and the document that contains them.
+default_prefix: dvps
+default_range: string
+
+prefixes:
+  dvps: https://dvps-ai.github.io/modalboard/atlas/
+  linkml: https://w3id.org/linkml/
+
+# ./ keeps the import relative to this file for both SchemaView and linkml-convert.
+imports:
+  - ./slots
+
+classes:
+  Container:
+    tree_root: true
+    description: A container for collections of entities.
+  ModelsContainer:
+    is_a: Container
+    description: A collection of models.
+    attributes:
+      models:
+        range: Model
+        multivalued: true
+        inlined_as_list: true
+# ================================ Base Classes ==================================== #
+  NamedThing:
+    abstract: true
+    description: An identified entity with a human-readable name and description.
+    slots:
+      - id
+      - name
+      - description
+# =================================== Models ======================================= #
+  Model:
+    is_a: NamedThing
+    description: A machine learning model, such as a multimodal model, a tokenizer, or an encoder.
+    slots:
+      - modelType
+      - checkpoint
+      - parameterCount
+      - precision
+      - licence
+      - inputModalities
+      - outputModalities

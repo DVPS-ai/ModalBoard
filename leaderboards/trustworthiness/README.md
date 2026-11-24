@@ -6,7 +6,7 @@ Ranks multimodal models by how reliably and safely they behave, beyond raw task 
 
 ## Planned inputs
 
-- **Models** and **modalities** from ModalAtlas (`models.yaml`, modality classes in `schema.yaml`).
+- **Models** and **modalities** from ModalAtlas (`models.yaml`, modality classes in `schema/modalities.yaml`).
 - **Evaluations**: a trustworthiness dimension, the protocol used to measure it and the modalities it applies to.
 - **Results**: a measurement for one model under one evaluation, with provenance.
 

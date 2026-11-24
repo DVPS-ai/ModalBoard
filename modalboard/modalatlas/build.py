@@ -235,9 +235,9 @@ def checkpoint_url(checkpoint: str | None) -> str | None:
 
 
 def schema_views(sv: SchemaView) -> dict:
-    classes = list(sv.all_classes(imports=False))
-    slots = list(sv.all_slots(imports=False))
-    enums = list(sv.all_enums(imports=False))
+    classes = list(sv.all_classes(imports=True))
+    slots = list(sv.all_slots(imports=True))
+    enums = list(sv.all_enums(imports=True))
     urls = {
         **{c: f"schema/classes/{c}.html" for c in classes},
         **{s: f"schema/slots/{s}.html" for s in slots},
@@ -275,7 +275,7 @@ def schema_views(sv: SchemaView) -> dict:
             "description": cls.description or "",
             "uri": sv.get_uri(cname, expand=True),
             "is_a": cls.is_a,
-            "children": sv.class_children(cname, imports=False),
+            "children": sv.class_children(cname, imports=True),
             "ancestors": sv.class_ancestors(cname, reflexive=False),
             "abstract": bool(cls.abstract),
             "tree_root": bool(cls.tree_root),
@@ -462,7 +462,9 @@ def write_downloads(atlas: Atlas, out: Path, license_file: Path) -> dict:
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
         for data, name in members:
             if name in LINKML_FILES:
-                (target / name).write_bytes(data)
+                dest = target / name
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(data)
             info = zipfile.ZipInfo(f"{stem}/{name}", date_time=ARCHIVE_DATE)
             info.compress_type = zipfile.ZIP_DEFLATED
             zf.writestr(info, data)
