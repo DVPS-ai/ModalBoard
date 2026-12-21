@@ -181,7 +181,8 @@ def card_to_summaries(
             # Commit of the evaluated weights, known only when the card is the model's own.
             "revision": revision if checkpoint == repo else None,
             "source": "model-card",
-            "reference": f"https://huggingface.co/{repo}/blob/{revision}/README.md",
+            # The model's own Hugging Face page; the card read is recorded in card_revision.
+            "reference": f"https://huggingface.co/{checkpoint}" if checkpoint else None,
             "card_revision": revision,
             "evaluated_on": None,
             "public": True,

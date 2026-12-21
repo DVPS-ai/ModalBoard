@@ -42,7 +42,7 @@
       <td><code>{{ s.id }}</code></td>
       <td>{{ lb.model_link(s.manifest.model) }}</td>
       <td>{{ s.manifest.source }}{% if s.manifest.card_revision %} <span class="badge muted">{{ s.manifest.card_revision[:7] }}</span>{% endif %}</td>
-      <td>{% if s.manifest.reference %}<a href="{{ s.manifest.reference }}">{{ s.manifest.reference.split("/blob/")[0] | replace("https://", "") }}</a>{% endif %}</td>
+      <td>{% if s.manifest.reference %}<a href="{{ s.manifest.reference }}">{{ s.manifest.reference | replace("https://", "") }}</a>{% endif %}</td>
     </tr>
     {% endfor %}
   </tbody>

@@ -2,7 +2,7 @@ model: dvps:dvpsFmV1
 checkpoint: dvps/dvps-fm-v1
 revision: aa7294a0d721cbcbc6d7e53d9148772ced842797
 source: model-card
-reference: https://huggingface.co/dvps/dvps-fm-v1/blob/aa7294a0d721cbcbc6d7e53d9148772ced842797/README.md
+reference: https://huggingface.co/dvps/dvps-fm-v1
 card_revision: aa7294a0d721cbcbc6d7e53d9148772ced842797
 evaluated_on: null
 public: true
