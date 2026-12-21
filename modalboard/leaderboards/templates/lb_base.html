@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block page_title %}{% block title %}{% endblock %} · ModalBoard Leaderboards{% endblock %}
+{% block sidebar %}
+  <aside class="sidebar">
+    <a class="brand" href="{{ site_root }}index.html">Leaderboards</a>
+    <span class="version">Performance</span>
+    <nav>
+      <a href="{{ site_root }}index.html"{% if section == "overview" %} class="active"{% endif %}>Overview</a>
+      {% for entry in lb_domains %}
+      <a href="{{ site_root }}{{ entry.url }}"{% if section == entry.domain.id %} class="active"{% endif %}>{{ entry.domain.name }}</a>
+      {% if section == entry.domain.id %}
+      <div class="subnav">
+        {% for b in entry.benchmarks %}
+        <a href="{{ site_root }}{{ b.url }}"{% if bench is defined and bench.id == b.bench.id %} class="active"{% endif %}>{{ b.bench.name }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% endfor %}
+    </nav>
+    <a class="button" href="{{ site_root }}leaderboards/results.csv" download>Download</a>
+    <a class="download-help" href="{{ site_root }}leaderboards/results.json">All results · CSV / JSON</a>
+  </aside>
+{% endblock %}

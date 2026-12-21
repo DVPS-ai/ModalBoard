@@ -24,7 +24,12 @@ build-atlas-ttl: validate-atlas
     gen-owl {{atlas_schema}} > {{atlas_schema_owl}}
     linkml-convert -s {{atlas_schema}} -C ModelsContainer {{atlas_models}} -o {{atlas_models_ttl}}
 
-# Leaderboards (planned, see leaderboards/README.md)
+# Leaderboards
+
+# Transcribe the DVPS-FM-v1 model card tables into results/ (card: path to its README.md)
+card-to-summary card revision="aa7294a0d721cbcbc6d7e53d9148772ced842797":
+    python -m modalboard.leaderboards.card {{card}} --repo dvps/dvps-fm-v1 --revision {{revision}} \
+        --column "Qwen2.5-Omni-7B=dvps:qwen25Omni7b" --column "DVPS-FM-v1=dvps:dvpsFmV1"
 
 # Website
 

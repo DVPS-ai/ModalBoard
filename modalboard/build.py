@@ -14,6 +14,14 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from modalatlas.validate import ATLAS_DIR, AtlasError, load_atlas
+from modalboard.leaderboards import build as leaderboards_site
+from modalboard.leaderboards.results import (
+    RESULTS_DIR,
+    ResultsError,
+    flat_rows,
+    load_config,
+    load_submissions,
+)
 from modalboard.modalatlas import build as atlas_site
 
 PACKAGE_DIR = Path(__file__).resolve().parent
@@ -25,7 +33,9 @@ STATIC_DIR = PACKAGE_DIR / "static"
 
 def make_env() -> Environment:
     env = Environment(
-        loader=FileSystemLoader([atlas_site.TEMPLATES_DIR, TEMPLATES_DIR]),
+        loader=FileSystemLoader(
+            [atlas_site.TEMPLATES_DIR, leaderboards_site.TEMPLATES_DIR, TEMPLATES_DIR]
+        ),
         autoescape=select_autoescape(["html"]),
         trim_blocks=True,
         lstrip_blocks=True,
@@ -40,8 +50,16 @@ def asset_version(out: Path, path: str) -> str:
     return hashlib.sha256((out / path).read_bytes()).hexdigest()[:10]
 
 
-def build_site(atlas_dir: Path, out: Path, license_file: Path = LICENSE_FILE) -> None:
+def build_site(
+    atlas_dir: Path,
+    out: Path,
+    license_file: Path = LICENSE_FILE,
+    results_dir: Path = RESULTS_DIR,
+) -> None:
     atlas = load_atlas(atlas_dir)
+    config = load_config(atlas)
+    submissions = load_submissions(atlas, results_dir)
+    rows = flat_rows(config, submissions)
     env = make_env()
 
     if out.exists():
@@ -50,11 +68,7 @@ def build_site(atlas_dir: Path, out: Path, license_file: Path = LICENSE_FILE) ->
     shutil.copytree(STATIC_DIR, out / "static")
     env.globals["asset_version"] = lambda path: asset_version(out, path)
 
-    html = env.get_template("leaderboards.html").render(
-        root="", site_root="", component="leaderboards"
-    )
-    (out / "index.html").write_text(html)
-
+    leaderboards_site.build_leaderboard_pages(atlas, config, submissions, rows, out, env)
     atlas_site.build_atlas_pages(atlas, out / "modalatlas", env, license_file)
 
 
@@ -62,11 +76,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--atlas-dir", type=Path, default=ATLAS_DIR)
     parser.add_argument("--license", type=Path, default=LICENSE_FILE)
+    parser.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
-        build_site(args.atlas_dir, args.out, args.license)
-    except AtlasError as e:
+        build_site(args.atlas_dir, args.out, args.license, args.results_dir)
+    except (AtlasError, ResultsError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
     print(f"ModalBoard site written to {args.out}")

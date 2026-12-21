@@ -1,0 +1,215 @@
+{
+  "model": "DVPS-FM-v1",
+  "datasets": {
+    "MMLU-redux": {
+      "dataset": "MMLU-redux",
+      "benchmark": "MMLU-redux",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "mmlu_redux": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "exact_match": {
+              "score": 73.51,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "DVPS-FM-v1",
+        "name": "dvps/dvps-fm-v1",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "MMLU-Pro": {
+      "dataset": "MMLU-Pro",
+      "benchmark": "MMLU-Pro",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "mmlu_pro": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "exact_match": {
+              "score": 42.1,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "DVPS-FM-v1",
+        "name": "dvps/dvps-fm-v1",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "GPQA-Diamond": {
+      "dataset": "GPQA-Diamond",
+      "benchmark": "GPQA-Diamond",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "gpqa_diamond_cot_zeroshot": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "exact_match,flexible-extract": {
+              "score": 29.8,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "DVPS-FM-v1",
+        "name": "dvps/dvps-fm-v1",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "GSM8K": {
+      "dataset": "GSM8K",
+      "benchmark": "GSM8K",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "gsm8k_cot": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "exact_match,flexible-extract": {
+              "score": 84.84,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "DVPS-FM-v1",
+        "name": "dvps/dvps-fm-v1",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "MATH": {
+      "dataset": "MATH",
+      "benchmark": "MATH",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "minerva_math": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "math_verify": {
+              "score": 58.66,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "DVPS-FM-v1",
+        "name": "dvps/dvps-fm-v1",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "HumanEval": {
+      "dataset": "HumanEval",
+      "benchmark": "HumanEval",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "humaneval_instruct": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "pass@1": {
+              "score": 73.17,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "DVPS-FM-v1",
+        "name": "dvps/dvps-fm-v1",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "MBPP": {
+      "dataset": "MBPP",
+      "benchmark": "MBPP",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "mbpp_instruct": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "pass@1": {
+              "score": 59.6,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "DVPS-FM-v1",
+        "name": "dvps/dvps-fm-v1",
+        "class": null,
+        "uses_adapter": false
+      }
+    }
+  }
+}

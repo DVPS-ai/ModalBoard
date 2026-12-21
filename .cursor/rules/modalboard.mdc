@@ -6,6 +6,8 @@ alwaysApply: true
 ModalBoard: leaderboards of performance and trustworthiness of multimodal models. Currently a sketch.
 
 - `modalatlas/`: ModalAtlas, knowledge graph of modalities and models (implemented, see `modalatlas.mdc`).
-- `leaderboards/performance/`, `leaderboards/trustworthiness/`: planned, design notes only. Do not implement ranking data.
-- `modalboard/`: builds one website into `site/` (`just site`, `just serve`). Two tabs: Leaderboards, an empty page at `site/index.html`, and ModalAtlas, rendered by `modalboard/modalatlas/` into `site/modalatlas/`.
+- `leaderboards/performance/`, `leaderboards/trustworthiness/`: design notes. Trustworthiness is deferred; do not implement it.
+- `results/<model>/<submission>/`: DVPSBench summary JSONs plus a `modalboard.yaml` manifest per submission. Phase A submissions are transcribed from the DVPS-FM-v1 model card (`just card-to-summary`).
+- `modalboard/`: builds one website into `site/` (`just site`, `just serve`). Two tabs: Leaderboards, rendered by `modalboard/leaderboards/` into `site/index.html` and `site/leaderboards/`, and ModalAtlas, rendered by `modalboard/modalatlas/` into `site/modalatlas/`.
+- Leaderboards are per domain: domain, then benchmark, then every task and metric. No aggregate or mean scores. Benchmarks are not in LinkML; they are configured in `modalboard/leaderboards/benchmarks.yaml`, with DVPSBench task and metric names as the canonical keys.
 - Conventions: leaderboards reference ModalAtlas ids. Performance and trustworthiness belong to the Leaderboards tab; they are not separate site components.

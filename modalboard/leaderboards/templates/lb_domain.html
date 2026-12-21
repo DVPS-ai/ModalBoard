@@ -1,0 +1,29 @@
+{% extends "lb_base.html" %}
+{% import "lb_macros.html" as lb with context %}
+{% block title %}{{ entry.domain.name }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ site_root }}index.html">Leaderboards</a> /</p>
+<h1>{{ entry.domain.name }}</h1>
+<p class="lead">{{ entry.domain.description }}</p>
+{% if entry.domain.reference_model %}
+<p class="hint">Benchmark pages in this domain show each model's difference from {{ lb.model_link(entry.domain.reference_model) }}.</p>
+{% endif %}
+
+<table>
+  <thead><tr><th>Benchmark</th><th>Input</th><th class="num">Metrics</th><th>Models</th></tr></thead>
+  <tbody>
+    {% for b in entry.benchmarks %}
+    <tr>
+      <td>
+        <a href="{{ site_root }}{{ b.url }}"><strong>{{ b.bench.name }}</strong></a>
+        {% if not b.bench.held_out %}<span class="badge warn" data-tooltip="Test split used to monitor training loss">not held out</span>{% endif %}
+        <p class="muted small">{{ b.bench.description }}</p>
+      </td>
+      <td class="small">{{ b.bench.datasets[0].input }}</td>
+      <td class="num">{{ b.metrics }}</td>
+      <td>{% for mid in b.models %}<span class="chip">{{ atlas.models[mid].name }}</span>{% else %}<span class="empty">none yet</span>{% endfor %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

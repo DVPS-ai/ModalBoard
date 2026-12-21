@@ -1,0 +1,50 @@
+{% extends "lb_base.html" %}
+{% import "lb_macros.html" as lb with context %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<h1>Leaderboards</h1>
+<p class="lead">Performance of multimodal models on the DVPSBench benchmarks. Pick an application domain, then a benchmark, to see every metric reported for it.</p>
+
+<div class="cards domain-cards">
+  {% for entry in lb_domains %}
+  <a class="card" href="{{ site_root }}{{ entry.url }}">
+    <span class="card-title">{{ entry.domain.name }}</span>
+    <strong>{{ entry.benchmarks | length }}</strong>
+    benchmark{{ "s" if entry.benchmarks | length != 1 }} · {{ entry.models | length }} model{{ "s" if entry.models | length != 1 }}
+    <p class="muted">{{ entry.domain.description }}</p>
+  </a>
+  {% endfor %}
+</div>
+
+<h2>Models</h2>
+<table>
+  <thead><tr><th>Model</th><th>Checkpoint</th><th class="num">Parameters</th><th>Licence</th></tr></thead>
+  <tbody>
+    {% for mid in lb_models %}
+    {% set m = atlas.models[mid] %}
+    <tr>
+      <td>{{ lb.model_link(mid) }}</td>
+      <td><code>{{ m.checkpoint }}</code></td>
+      <td class="num">{{ m.parameterCount | billions }}</td>
+      <td>{{ m.licence }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Sources</h2>
+<p>Each result comes from a submission in <code>results/&lt;model&gt;/&lt;submission&gt;/</code>: a manifest plus the summary files written by the evaluation harness.</p>
+<table>
+  <thead><tr><th>Submission</th><th>Model</th><th>Source</th><th>Reference</th></tr></thead>
+  <tbody>
+    {% for s in lb_submissions %}
+    <tr>
+      <td><code>{{ s.id }}</code></td>
+      <td>{{ lb.model_link(s.manifest.model) }}</td>
+      <td>{{ s.manifest.source }}{% if s.manifest.card_revision %} <span class="badge muted">{{ s.manifest.card_revision[:7] }}</span>{% endif %}</td>
+      <td>{% if s.manifest.reference %}<a href="{{ s.manifest.reference }}">{{ s.manifest.reference.split("/blob/")[0] | replace("https://", "") }}</a>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

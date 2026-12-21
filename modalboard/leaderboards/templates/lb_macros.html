@@ -1,0 +1,3 @@
+{% macro model_link(mid) -%}
+  <a href="{{ site_root }}{{ model_urls[mid] }}">{{ atlas.models[mid].name }}</a>
+{%- endmacro %}

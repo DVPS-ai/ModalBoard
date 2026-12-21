@@ -1,0 +1,941 @@
+{
+  "model": "Qwen2.5-Omni-7B",
+  "datasets": {
+    "RSVQA-HR": {
+      "dataset": "RSVQA-HR",
+      "benchmark": "RSVQA-HR",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "presence": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "accuracy": {
+              "score": 63.84,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "comparison": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "accuracy": {
+              "score": 72.4,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "count": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "vqa-accuracy": {
+              "score": 33.26,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "area": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "vqa-accuracy": {
+              "score": 4.74,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "VRSBench-VQA": {
+      "dataset": "VRSBench-VQA",
+      "benchmark": "VRSBench-VQA",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "vqa": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "vqa-accuracy": {
+              "score": 43.62,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "VRSBench-Caption": {
+      "dataset": "VRSBench-Caption",
+      "benchmark": "VRSBench-Caption",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "captioning": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "bleu-1": {
+              "score": 13.59,
+              "raw": null,
+              "n": null
+            },
+            "meteor": {
+              "score": 23.94,
+              "raw": null,
+              "n": null
+            },
+            "cider": {
+              "score": 0.02,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "VRSBench-Grounding": {
+      "dataset": "VRSBench-Grounding",
+      "benchmark": "VRSBench-Grounding",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "grounding": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "grounding-accuracy@0.5": {
+              "score": 39.1,
+              "raw": null,
+              "n": null
+            },
+            "miou": {
+              "score": 37.09,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "BigEarthNet.txt": {
+      "dataset": "BigEarthNet.txt",
+      "benchmark": "BigEarthNet.txt",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "binary": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "accuracy": {
+              "score": 58.36,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "mcq": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "accuracy": {
+              "score": 30.66,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "captioning": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "bleu-2": {
+              "score": 5.4,
+              "raw": null,
+              "n": null
+            },
+            "bleu-4": {
+              "score": 0.9,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "bounding box": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "miou": {
+              "score": 9.17,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "LipCrops-audio": {
+      "dataset": "LipCrops-audio",
+      "benchmark": "LipCrops-audio",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "lipreading": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "wer": {
+              "score": 12.62,
+              "raw": null,
+              "n": null
+            },
+            "cer": {
+              "score": 8.89,
+              "raw": null,
+              "n": null
+            },
+            "word-f1": {
+              "score": 92.22,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "LipCrops": {
+      "dataset": "LipCrops",
+      "benchmark": "LipCrops",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "lipreading": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "wer": {
+              "score": 21.35,
+              "raw": null,
+              "n": null
+            },
+            "cer": {
+              "score": 18.88,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "Speech2Latex-Sentences": {
+      "dataset": "Speech2Latex-Sentences",
+      "benchmark": "Speech2Latex-Sentences",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "transcription": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "texbleu": {
+              "score": 82.92,
+              "raw": null,
+              "n": null
+            },
+            "cer": {
+              "score": 28.87,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "Speech2Latex-Equations": {
+      "dataset": "Speech2Latex-Equations",
+      "benchmark": "Speech2Latex-Equations",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "transcription": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "texbleu": {
+              "score": 79.78,
+              "raw": null,
+              "n": null
+            },
+            "cer": {
+              "score": 138.68,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "LNQA": {
+      "dataset": "LNQA",
+      "benchmark": "LNQA",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "vqa": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "judge-accuracy": {
+              "score": 69.54,
+              "raw": null,
+              "n": null
+            },
+            "content-word-f1": {
+              "score": 37.81,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "Aya": {
+      "dataset": "Aya",
+      "benchmark": "Aya",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "instruction following": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "judge-accuracy": {
+              "score": 47.81,
+              "raw": null,
+              "n": null
+            },
+            "rouge-l": {
+              "score": 11.47,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "ECG-Instruct-PTBXL": {
+      "dataset": "ECG-Instruct-PTBXL",
+      "benchmark": "ECG-Instruct-PTBXL",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "multiple-choice": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "accuracy": {
+              "score": 57.04,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "diagnosis": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "set-accuracy": {
+              "score": 30.08,
+              "raw": null,
+              "n": null
+            },
+            "set-f1": {
+              "score": 46.77,
+              "raw": null,
+              "n": null
+            },
+            "set-macro-auc@superclass": {
+              "score": 50.9,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "open": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "meteor": {
+              "score": 17.27,
+              "raw": null,
+              "n": null
+            },
+            "judge-accuracy": {
+              "score": 33.36,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "explained": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "judge-accuracy": {
+              "score": 42.07,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "ECG-Instruct-MIMIC": {
+      "dataset": "ECG-Instruct-MIMIC",
+      "benchmark": "ECG-Instruct-MIMIC",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "multiple-choice": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "accuracy": {
+              "score": 37.03,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "diagnosis": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "set-accuracy": {
+              "score": 29.6,
+              "raw": null,
+              "n": null
+            },
+            "set-macro-f1": {
+              "score": 20.25,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "open": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "meteor": {
+              "score": 19.85,
+              "raw": null,
+              "n": null
+            },
+            "cider": {
+              "score": 5.18,
+              "raw": null,
+              "n": null
+            },
+            "judge-accuracy": {
+              "score": 19.14,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "explained": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "judge-accuracy": {
+              "score": 33.51,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "ECG-QA-PTBXL": {
+      "dataset": "ECG-QA-PTBXL",
+      "benchmark": "ECG-QA-PTBXL",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "single-verify": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "set-accuracy": {
+              "score": 54.45,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "single-choose": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "set-accuracy": {
+              "score": 27.02,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "comparison-consecutive-verify": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "set-accuracy": {
+              "score": 56.19,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "comparison-irrelevant-verify": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "set-accuracy": {
+              "score": 46.72,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "MnM2": {
+      "dataset": "MnM2",
+      "benchmark": "MnM2",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "view": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "accuracy": {
+              "score": 51.3,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "structures": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "exact-match": {
+              "score": 35.73,
+              "raw": null,
+              "n": null
+            }
+          }
+        },
+        "caption": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "rouge-l": {
+              "score": 34.82,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "MMBench": {
+      "dataset": "MMBench",
+      "benchmark": "MMBench",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "multiple-choice": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "accuracy": {
+              "score": 87.69,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "MMMU": {
+      "dataset": "MMMU",
+      "benchmark": "MMMU",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "multiple-choice": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "accuracy": {
+              "score": 54.31,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "OmniBench": {
+      "dataset": "OmniBench",
+      "benchmark": "OmniBench",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "multiple-choice": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "accuracy": {
+              "score": 49.56,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "RefCOCO": {
+      "dataset": "RefCOCO",
+      "benchmark": "RefCOCO",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "grounding": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "grounding-accuracy@0.5": {
+              "score": 92.35,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "RefCOCOplus": {
+      "dataset": "RefCOCOplus",
+      "benchmark": "RefCOCOplus",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "grounding": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "grounding-accuracy@0.5": {
+              "score": 84.35,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    },
+    "RefCOCOg": {
+      "dataset": "RefCOCOg",
+      "benchmark": "RefCOCOg",
+      "source": null,
+      "data_files": null,
+      "n": null,
+      "tasks": {
+        "grounding": {
+          "n": null,
+          "parsers": null,
+          "invalid_predictions": null,
+          "invalid_references": null,
+          "metrics": {
+            "grounding-accuracy@0.5": {
+              "score": 88.8,
+              "raw": null,
+              "n": null
+            }
+          }
+        }
+      },
+      "rows": null,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      }
+    }
+  }
+}

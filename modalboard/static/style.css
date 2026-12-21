@@ -254,6 +254,24 @@ tr[hidden] { display: none; }
 .card strong { display: block; font-size: 1.8rem; color: var(--accent); }
 .card:hover { border-color: var(--accent); text-decoration: none; }
 
+.small { font-size: 0.85rem; }
+td p.small { margin: 0.15rem 0 0; }
+.sidebar .subnav { display: flex; flex-direction: column; gap: 0.1rem; margin: 0.1rem 0 0.4rem 0.75rem; padding-left: 0.5rem; border-left: 1px solid var(--border); }
+.sidebar .subnav a { padding: 0.2rem 0.5rem; font-size: 0.85rem; }
+.domain-cards { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.card-title { display: block; font-weight: 600; font-size: 1.05rem; }
+.card p { margin: 0.5rem 0 0; font-size: 0.9rem; }
+.badge.warn, .warning { background: var(--highlight); color: var(--fg); }
+.warning { padding: 0.5rem 0.75rem; border-radius: 6px; }
+.scores th.num { text-align: right; }
+.scores tr.extra td { color: var(--muted); }
+.model-meta { display: block; font-weight: 400; font-size: 0.75rem; color: var(--muted); }
+.note { margin-left: 0.1rem; color: var(--accent); cursor: help; }
+.notes { list-style: none; padding: 0; margin: 0.5rem 0; color: var(--muted); font-size: 0.9rem; }
+.delta { display: block; font-size: 0.75rem; color: var(--muted); }
+.delta.up { color: #2b8a3e; }
+.delta.down { color: #c92a2a; }
+
 .results { list-style: none; padding: 0; }
 .results li { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
 .results .type { margin-right: 0.4rem; }

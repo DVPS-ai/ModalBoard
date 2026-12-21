@@ -9,3 +9,5 @@
 __pycache__
 
 /site/
+/scripts/helios/logs/
+/scripts/helios/screenshots/
