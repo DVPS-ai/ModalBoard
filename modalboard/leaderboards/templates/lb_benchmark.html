@@ -23,44 +23,58 @@
 {% if not models %}
 <p class="empty">No results yet.</p>
 {% else %}
-<p class="hint">↓ lower is better. The best score in each row is in bold.{% if reference %} Small numbers give the difference from {{ atlas.models[reference].name }}.{% endif %}</p>
+{% if table.has_best or reference %}
+<p class="hint">{% if table.has_best %}The best score in each column is in bold.{% endif %}{% if reference %} Small numbers give the difference from {{ atlas.models[reference].name }}.{% endif %}</p>
+{% endif %}
+<div class="table-scroll">
 <table class="scores">
   <thead>
     <tr>
-      <th>Task</th>
-      <th>Metric</th>
-      {% for mid in models %}
-      <th class="num">{{ lb.model_link(mid) }}<span class="model-meta">{{ atlas.models[mid].parameterCount | billions }} · {{ atlas.models[mid].licence }}</span></th>
+      <th rowspan="2">Model</th>
+      {% if table.show_dataset %}<th rowspan="2">Dataset</th>{% endif %}
+      {% for task, span in table.groups %}
+      <th class="task" colspan="{{ span }}"><code>{{ task }}</code></th>
       {% endfor %}
-      {% if table.has_baselines %}<th class="num">Majority</th>{% endif %}
+    </tr>
+    <tr>
+      {% for c in table.columns %}
+      <th class="num{% if not c.listed %} extra{% endif %}">{{ c.label }}{% if not c.higher_is_better %} <span data-tooltip="Lower is better">↓</span>{% endif %}</th>
+      {% endfor %}
     </tr>
   </thead>
   <tbody>
-    {% for line in table.lines %}
-    <tr{% if not line.listed %} class="extra"{% endif %}>
-      <td><code>{{ line.task }}</code></td>
-      <td>{{ line.label }}{% if not line.higher_is_better %} ↓{% endif %}{% if line.label != line.metric %} <code class="muted small">{{ line.metric }}</code>{% endif %}</td>
-      {% for cell in line.cells %}
+    {% for row in table.rows %}
+    <tr>
+      <td class="model-cell">{{ lb.model_link(row.model) }}<span class="model-meta">{{ atlas.models[row.model].parameterCount | billions }} · {{ atlas.models[row.model].licence }}</span></td>
+      {% if table.show_dataset %}
+      <td><code class="small">{{ row.dataset }}</code>{% if row.note %}<sup class="note" data-tooltip="{{ row.note_text }}">{{ row.note }}</sup>{% endif %}</td>
+      {% endif %}
+      {% for cell in row.cells %}
       <td class="num">
         {%- if cell.score is none -%}<span class="muted">–</span>
         {%- else -%}
           {% if cell.best %}<strong>{{ "%.2f" | format(cell.score) }}</strong>{% else %}{{ "%.2f" | format(cell.score) }}{% endif %}
-          {%- if cell.note %}<sup class="note" data-tooltip="{{ cell.note_text }}">{{ cell.note }}</sup>{% endif %}
           {%- if cell.delta is not none %}<span class="delta {{ 'up' if cell.delta_better else ('down' if cell.delta != 0 else '') }}">{{ "%+.2f" | format(cell.delta) }}</span>{% endif %}
         {%- endif -%}
       </td>
       {% endfor %}
-      {% if table.has_baselines %}<td class="num muted">{% if line.baseline is not none %}{{ "%.2f" | format(line.baseline) }}{% endif %}</td>{% endif %}
     </tr>
     {% endfor %}
+    {% if table.baselines %}
+    <tr class="baseline">
+      <td><span data-tooltip="Score of always predicting the most frequent answer">Majority baseline</span></td>
+      {% if table.show_dataset %}<td></td>{% endif %}
+      {% for c in table.columns %}<td class="num">{% if c.baseline is not none %}{{ "%.2f" | format(c.baseline) }}{% endif %}</td>{% endfor %}
+    </tr>
+    {% endif %}
   </tbody>
 </table>
+</div>
 {% if table.notes %}
 <ul class="notes">
   {% for mark, text in table.notes %}<li><sup>{{ mark }}</sup> {{ text }}</li>{% endfor %}
 </ul>
 {% endif %}
-{% if table.has_baselines %}<p class="hint">Majority: score of always predicting the most frequent answer.</p>{% endif %}
 {% endif %}
 
 <h2>Provenance</h2>

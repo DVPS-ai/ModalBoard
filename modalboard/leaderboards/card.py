@@ -2,7 +2,8 @@
 
 Each model column of the card becomes `results/<model>/model-card-<revision>/`
 with a `modalboard.yaml` manifest and one DVPSBench-shaped summary per harness.
-Task and metric keys come from `benchmarks.yaml`; everything the card does not
+Task and metric keys, and the dataset each card row was run on, come from
+`benchmarks.yaml`; everything the card does not
 give (raw, n, parsers, ...) is null, and cells without a score are left out.
 
 Usage: python -m modalboard.leaderboards.card README.md --repo dvps/dvps-fm-v1 \\
@@ -79,13 +80,13 @@ def parse_value(cell: str, part: int | None) -> float | None:
 
 
 def card_index(benchmarks: dict[str, Benchmark]) -> dict[tuple[str, str], list]:
+    """(card row, card metric label) -> [(benchmark, metric, card row entry)]."""
     index: dict[tuple[str, str], list] = {}
     for bench in benchmarks.values():
-        if not bench.card:
-            continue
-        for m in bench.metrics:
-            key = (bench.card["row"], m.get("card", m["label"]))
-            index.setdefault(key, []).append((bench, m))
+        for row in bench.card:
+            for m in bench.metrics:
+                key = (row["row"], m.get("card", m["label"]))
+                index.setdefault(key, []).append((bench, m, row))
     return index
 
 
@@ -135,23 +136,25 @@ def card_to_summaries(
         targets = index.get((benchmark, metric))
         if not targets:
             raise ResultsError(f"card row '{benchmark}' / '{metric}' is not in benchmarks.yaml")
-        found.add((benchmark, metric))
+        found.add(benchmark)
         for column, model in column_models.items():
             cell = values[columns.index(column)]
-            for bench, m in targets:
+            for bench, m, row in targets:
                 score = parse_value(cell, m.get("part"))
                 if score is None:
                     continue
-                dataset = (bench.card.get("datasets") or {}).get(model, bench.datasets[0]["name"])
+                dataset = (row.get("datasets") or {}).get(
+                    model, row.get("dataset", bench.datasets[0]["name"])
+                )
                 tasks = scores[model].setdefault(bench.harness, {}).setdefault(dataset, {})
                 tasks.setdefault(m["task"], {})[m["metric"]] = {
                     "score": score,
                     "raw": None,
                     "n": None,
                 }
-    missing = sorted(set(index) - found)
+    missing = sorted({row for row, _ in index} - found)
     if missing:
-        raise ResultsError(f"benchmarks.yaml rows not found in the card: {missing}")
+        raise ResultsError(f"benchmarks.yaml card rows not found in the card: {missing}")
 
     written = []
     for column, model_id in column_models.items():

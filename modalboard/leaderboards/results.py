@@ -82,7 +82,7 @@ class Benchmark:
     datasets: list[dict]
     metrics: list[dict]
     baselines: list[dict]
-    card: dict | None
+    card: list[dict]
 
     def dataset(self, name: str) -> dict:
         return next(d for d in self.datasets if d["name"] == name)
@@ -147,6 +147,8 @@ def load_config(atlas: Atlas, path: Path = CONFIG_FILE) -> Config:
         for b in entry.get("baselines") or []:
             if (b.get("task"), b.get("metric")) not in keys:
                 raise ResultsError(f"{where}: baseline for an unlisted metric {b}")
+        card = entry.get("card") or []
+        card = [card] if isinstance(card, dict) else card
         bench = Benchmark(
             id=entry["id"],
             name=entry["name"],
@@ -157,7 +159,7 @@ def load_config(atlas: Atlas, path: Path = CONFIG_FILE) -> Config:
             datasets=entry["datasets"],
             metrics=entry["metrics"],
             baselines=entry.get("baselines") or [],
-            card=entry.get("card"),
+            card=card,
         )
         for d in bench.datasets:
             _require(d, ("name",), f"{where}: dataset")
@@ -168,11 +170,15 @@ def load_config(atlas: Atlas, path: Path = CONFIG_FILE) -> Config:
                 )
             by_dataset[key] = bench
         names = {d["name"] for d in bench.datasets}
-        for model, dataset in ((bench.card or {}).get("datasets") or {}).items():
-            if model not in atlas.models:
-                raise ResultsError(f"{where}: card: unknown model '{model}'")
-            if dataset not in names:
-                raise ResultsError(f"{where}: card: '{dataset}' is not one of its datasets")
+        for row in bench.card:
+            _require(row, ("row",), f"{where}: card")
+            if row.get("dataset", bench.datasets[0]["name"]) not in names:
+                raise ResultsError(f"{where}: card: '{row['dataset']}' is not one of its datasets")
+            for model, dataset in (row.get("datasets") or {}).items():
+                if model not in atlas.models:
+                    raise ResultsError(f"{where}: card: unknown model '{model}'")
+                if dataset not in names:
+                    raise ResultsError(f"{where}: card: '{dataset}' is not one of its datasets")
         benchmarks[bench.id] = bench
         domains[bench.domain].benchmarks.append(bench)
     return Config(domains, benchmarks, by_dataset)
@@ -267,12 +273,12 @@ def summary_rows(
 
 
 def flat_rows(config: Config, submissions: list[Submission]) -> list[dict[str, Any]]:
-    """All rows. The same model, benchmark, task and metric may appear once."""
+    """All rows. The same model, dataset, task and metric may appear once."""
     seen: dict[tuple, dict] = {}
     for submission in submissions:
         for file in submission.manifest["files"]:
             for row in summary_rows(config, submission, file):
-                key = (row["model"], row["benchmark"], row["task"], row["metric"])
+                key = (row["model"], row["dataset"], row["task"], row["metric"])
                 other = seen.get(key)
                 if other is None:
                     seen[key] = row

@@ -44,55 +44,89 @@ def model_order(atlas: Atlas, rows: list[dict]) -> list[str]:
 def benchmark_table(
     bench: Benchmark, rows: list[dict], models: list[str], reference: str | None
 ) -> dict[str, Any]:
-    """One line per task and metric: the listed metrics first, then any others found."""
-    notes: list[str] = []
-    for r in rows:
-        if r["note"] and r["note"] not in notes:
-            notes.append(r["note"])
+    """One row per model and dataset, one column per task and metric.
+
+    Columns are the listed metrics first, then any others found, grouped by task.
+    """
     listed = [(m["task"], m["metric"]) for m in bench.metrics]
-    others = sorted({(r["task"], r["metric"]) for r in rows} - set(listed))
-    lines = []
-    for task, metric in listed + others:
-        by_model = {
-            r["model"]: r for r in rows if (r["task"], r["metric"]) == (task, metric)
+    found = {(r["task"], r["metric"]) for r in rows}
+    keys = [k for k in listed if k in found] + sorted(found - set(listed))
+    task_order = list(dict.fromkeys(task for task, _ in keys))
+    keys.sort(key=lambda k: task_order.index(k[0]))
+    columns = [
+        {
+            "task": task,
+            "metric": metric,
+            "label": bench.label(task, metric) or metric,
+            "listed": (task, metric) in listed,
+            "higher_is_better": higher_is_better(metric),
+            "baseline": bench.baseline(task, metric),
         }
-        hib = higher_is_better(metric)
-        scores = [r["score"] for r in by_model.values() if r["score"] is not None]
-        best = (max if hib else min)(scores) if len(scores) > 1 else None
-        ref = by_model.get(reference, {}).get("score") if reference else None
+        for task, metric in keys
+    ]
+    groups: list[list] = []  # [task, colspan] for consecutive columns of one task
+    for column in columns:
+        if groups and groups[-1][0] == column["task"]:
+            groups[-1][1] += 1
+        else:
+            groups.append([column["task"], 1])
+
+    results: dict[tuple[str, str], dict[tuple[str, str], dict]] = {}
+    for r in rows:
+        results.setdefault((r["model"], r["dataset"]), {})[(r["task"], r["metric"])] = r
+    entries = [
+        (model, d)
+        for model in models
+        for d in bench.datasets
+        if (model, d["name"]) in results
+    ]
+    best = {}
+    for key, column in zip(keys, columns):
+        scores = [
+            s
+            for model, d in entries
+            if (s := results[(model, d["name"])].get(key, {}).get("score")) is not None
+        ]
+        if len(scores) > 1:
+            best[key] = (max if column["higher_is_better"] else min)(scores)
+
+    notes = list(dict.fromkeys(d["note"] for _, d in entries if d.get("note")))
+    table_rows = []
+    for model, d in entries:
+        own = results[(model, d["name"])]
+        ref = results.get((reference, d["name"]), {}) if model != reference else {}
         cells = []
-        for model in models:
-            r = by_model.get(model)
-            score = r["score"] if r else None
+        for key, column in zip(keys, columns):
+            score = own.get(key, {}).get("score")
+            ref_score = ref.get(key, {}).get("score")
             delta = None
-            if score is not None and ref is not None and model != reference:
-                delta = round(score - ref, 2)
+            if score is not None and ref_score is not None:
+                delta = round(score - ref_score, 2)
             cells.append(
                 {
                     "score": score,
-                    "best": score is not None and score == best,
-                    "note": NOTE_MARKS[notes.index(r["note"])] if r and r["note"] else None,
-                    "note_text": r["note"] if r else None,
+                    "best": score is not None and score == best.get(key),
                     "delta": delta,
-                    "delta_better": delta is not None and (delta > 0) == hib and delta != 0,
+                    "delta_better": bool(delta) and (delta > 0) == column["higher_is_better"],
                 }
             )
-        lines.append(
+        table_rows.append(
             {
-                "task": task,
-                "metric": metric,
-                "label": bench.label(task, metric) or metric,
-                "listed": (task, metric) in listed,
-                "higher_is_better": hib,
-                "baseline": bench.baseline(task, metric),
+                "model": model,
+                "dataset": d["name"],
+                "note": NOTE_MARKS[notes.index(d["note"])] if d.get("note") else None,
+                "note_text": d.get("note"),
                 "cells": cells,
             }
         )
     return {
-        "lines": lines,
+        "columns": columns,
+        "groups": groups,
+        "rows": table_rows,
         "notes": [(NOTE_MARKS[i], text) for i, text in enumerate(notes)],
-        "has_baselines": any(line["baseline"] is not None for line in lines),
-        "has_others": bool(others),
+        "show_dataset": len({d["name"] for _, d in entries}) > 1,
+        "has_best": bool(best),
+        "baselines": any(c["baseline"] is not None for c in columns),
     }
 
 

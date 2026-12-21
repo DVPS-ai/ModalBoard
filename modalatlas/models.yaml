@@ -17,7 +17,7 @@ models:
       - type: dvps:SpeechAudio
   - id: dvps:qwen25Omni7b
     name: Qwen2.5 Omni 7B
-    description: Qwen2.5 Omni 7B is an 11B parameter end-to-end multimodal model that understands text, images, audio and video and answers in text and speech.
+    description: Qwen2.5 Omni 7B is a 10.7B parameter end-to-end multimodal model that understands text, images, audio and video and answers in text and speech. The 7B in its name is the language model; the checkpoint also holds the vision and audio encoders and the speech generator.
     modelType: MultimodalModel
     checkpoint: Qwen/Qwen2.5-Omni-7B
     precision: BF16

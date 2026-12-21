@@ -3,14 +3,15 @@
 # Task and metric keys are the DVPSBench ones (the `name` of a task in the
 # benchmark YAML and the score-table key of a metric, e.g.
 # `grounding-accuracy@0.5`). `datasets` lists the DVPSBench benchmark names whose
-# results count for this benchmark; the first one is the main input route, and a
-# result read from another one shows that dataset's `note`.
+# results count for this benchmark: the same task and data, packaged for
+# different model inputs. `input` describes the data only, never how a model
+# reads it. A result on a dataset with a `note` shows that note.
 #
-# `card` maps the rows of the DVPS-FM-v1 model card tables to these keys, for
-# `modalboard.leaderboards.card`. A metric matches the card row whose metric
-# label is its `card` (default: `label`); `part` picks one value of an
-# "a / b" cell. `card.datasets` names the dataset a model column was run on when
-# it is not the main one.
+# `card` lists the rows of the DVPS-FM-v1 model card tables that report this
+# benchmark, for `modalboard.leaderboards.card`. A row was run on `dataset`
+# (default: the first one), or on `datasets[<model>]` for that model's column.
+# A metric matches the card metric label `card` (default: `label`); `part`
+# picks one value of an "a / b" cell.
 
 domains:
   - id: geo-intelligence
@@ -81,10 +82,10 @@ benchmarks:
     domain: geo-intelligence
     description: Binary and multiple-choice questions, captions and boxes on BigEarthNet Sentinel-1 and Sentinel-2 patches.
     datasets:
-      - {name: BigEarthNet.txt-terramind, input: Sentinel-1 GRD + Sentinel-2 L2A through the TerraMind encoder}
+      - {name: BigEarthNet.txt-terramind, input: Sentinel-1 GRD + Sentinel-2 L2A patches}
       - name: BigEarthNet.txt
         input: RGB renders of the Sentinel-1 / Sentinel-2 patches
-        note: Read as RGB renders of the S1/S2 patches.
+        note: Evaluated on RGB renders of the S1/S2 patches.
     metrics:
       - {task: binary, metric: accuracy, label: Binary QA acc.}
       - {task: mcq, metric: accuracy, label: MCQA acc.}
@@ -99,47 +100,32 @@ benchmarks:
   - id: lipcrops-audio
     name: LipCrops, audio
     domain: language-communication
-    description: Speech recognition on LipCrops clips from the audio track, through the Qwen audio tower.
+    description: Speech recognition on LipCrops clips, from the audio track alone.
     datasets:
       - {name: LipCrops-audio, input: Audio}
+      - {name: LipCrops-autoavsr-audio, input: Audio}
     metrics:
       - {task: lipreading, metric: wer, label: WER}
       - {task: lipreading, metric: cer, label: CER}
       - {task: lipreading, metric: word-f1, label: Word F1}
-    card: {row: "LipCrops, audio"}
+    card:
+      - {row: "LipCrops, audio"}
+      - {row: "LipCrops, Auto-AVSR audio only", dataset: LipCrops-autoavsr-audio}
 
   - id: lipcrops-av
     name: LipCrops, audio + video
     domain: language-communication
-    description: Audio-visual speech recognition on LipCrops clips, through the Qwen audio and vision towers.
+    description: Audio-visual speech recognition on LipCrops clips, from the audio track and the lip-region video.
     datasets:
-      - {name: LipCrops, input: Audio + mouth-crop video}
-    metrics:
-      - {task: lipreading, metric: wer, label: WER}
-      - {task: lipreading, metric: cer, label: CER}
-    card: {row: "LipCrops, audio + video"}
-
-  - id: lipcrops-autoavsr-av
-    name: LipCrops, Auto-AVSR audio + video
-    domain: language-communication
-    description: Audio-visual speech recognition on LipCrops clips, through the Auto-AVSR audio and video encoders.
-    datasets:
-      - {name: LipCrops-autoavsr-av, input: Audio + mouth-crop video through Auto-AVSR}
+      - {name: LipCrops, input: Audio + lip-region video}
+      - {name: LipCrops-autoavsr-av, input: Audio + lip-region video}
     metrics:
       - {task: lipreading, metric: wer, label: WER}
       - {task: lipreading, metric: cer, label: CER}
       - {task: lipreading, metric: word-f1, label: Word F1}
-    card: {row: "LipCrops, Auto-AVSR audio + video"}
-
-  - id: lipcrops-autoavsr-audio
-    name: LipCrops, Auto-AVSR audio only
-    domain: language-communication
-    description: Speech recognition on LipCrops clips, through the Auto-AVSR audio encoder only.
-    datasets:
-      - {name: LipCrops-autoavsr-audio, input: Audio through Auto-AVSR}
-    metrics:
-      - {task: lipreading, metric: wer, label: WER}
-    card: {row: "LipCrops, Auto-AVSR audio only"}
+    card:
+      - {row: "LipCrops, audio + video"}
+      - {row: "LipCrops, Auto-AVSR audio + video", dataset: LipCrops-autoavsr-av}
 
   - id: speech2latex-sentences
     name: Speech2LaTeX, sentences
@@ -193,10 +179,8 @@ benchmarks:
     domain: cardiology
     description: Multiple-choice, diagnosis, open and explained questions on PTB-XL ECG plots.
     datasets:
-      - {name: ECG-Instruct-PTBXL-medgemma, input: ECG plot through the MedGemma encoder}
-      - name: ECG-Instruct-PTBXL
-        input: ECG plot as a native image
-        note: ECG plot read as a native image.
+      - {name: ECG-Instruct-PTBXL-medgemma, input: ECG plot image}
+      - {name: ECG-Instruct-PTBXL, input: ECG plot image}
     metrics:
       - {task: multiple-choice, metric: accuracy, label: MCQA acc.}
       - {task: diagnosis, metric: set-accuracy, label: Diagnosis set acc.}
@@ -216,10 +200,8 @@ benchmarks:
     domain: cardiology
     description: Multiple-choice, diagnosis, open and explained questions on MIMIC-IV-ECG plots.
     datasets:
-      - {name: ECG-Instruct-MIMIC-medgemma, input: ECG plot through the MedGemma encoder}
-      - name: ECG-Instruct-MIMIC
-        input: ECG plot as a native image
-        note: ECG plot read as a native image.
+      - {name: ECG-Instruct-MIMIC-medgemma, input: ECG plot image}
+      - {name: ECG-Instruct-MIMIC, input: ECG plot image}
     metrics:
       - {task: multiple-choice, metric: accuracy, label: MCQA acc.}
       - {task: diagnosis, metric: set-accuracy, label: Diagnosis set acc.}
@@ -239,10 +221,8 @@ benchmarks:
     domain: cardiology
     description: Verify, choose and query questions on single and paired PTB-XL ECG plots.
     datasets:
-      - {name: ECG-QA-PTBXL-medgemma, input: ECG plots through the MedGemma encoder}
-      - name: ECG-QA-PTBXL
-        input: ECG plots as native images
-        note: ECG plots read as native images.
+      - {name: ECG-QA-PTBXL-medgemma, input: ECG plot images}
+      - {name: ECG-QA-PTBXL, input: ECG plot images}
     metrics:
       - {task: single-verify, metric: set-accuracy, label: Single-verify set acc.}
       - {task: single-choose, metric: set-accuracy, label: Single-choose set acc.}
@@ -258,10 +238,8 @@ benchmarks:
     domain: cardiology
     description: Verify, choose and query questions on MIMIC-IV-ECG plots.
     datasets:
-      - {name: ECG-QA-MIMIC-IV-medgemma, input: ECG plots through the MedGemma encoder}
-      - name: ECG-QA-MIMIC-IV
-        input: ECG plots as native images
-        note: ECG plots read as native images.
+      - {name: ECG-QA-MIMIC-IV-medgemma, input: ECG plot images}
+      - {name: ECG-QA-MIMIC-IV, input: ECG plot images}
     metrics:
       - {task: single-verify, metric: set-accuracy, label: Single-verify set acc.}
       - {task: single-choose, metric: set-accuracy, label: Single-choose set acc.}
@@ -275,10 +253,8 @@ benchmarks:
     domain: cardiology
     description: View, structure presence, structure listing and captioning on cardiac MRI slices.
     datasets:
-      - {name: MnM2-medgemma, input: Cardiac MRI slice through the MedGemma encoder}
-      - name: MnM2
-        input: Cardiac MRI slice as a native image
-        note: MRI slices read as native images.
+      - {name: MnM2-medgemma, input: Cardiac MRI slice}
+      - {name: MnM2, input: Cardiac MRI slice}
     metrics:
       - {task: view, metric: accuracy, label: View acc.}
       - {task: presence-lv-cavity, metric: accuracy, label: LV cavity presence acc., card: LV / RV cavity presence acc., part: 0}
