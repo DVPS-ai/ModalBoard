@@ -1,0 +1,10 @@
+model: dvps:gemma412bIt
+checkpoint: google/gemma-4-12B-it
+revision: null
+source: dvpsbench
+reference: https://huggingface.co/google/gemma-4-12B-it
+evaluated_on: 2026-12-22
+public: true
+files:
+  - path: summary-gemma-4-12B-it.json
+    harness: dvpsbench

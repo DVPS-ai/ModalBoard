@@ -31,6 +31,20 @@ models:
     outputModalities:
       - type: dvps:Text
       - type: dvps:SpeechAudio
+  - id: dvps:gemma412bIt
+    name: Gemma 4 12B IT
+    description: Gemma 4 12B IT is a 12B parameter instruction-tuned multimodal model that understands text, images and audio and answers in text.
+    modelType: MultimodalModel
+    checkpoint: google/gemma-4-12B-it
+    precision: BF16
+    licence: Apache-2.0
+    parameterCount: 11.96
+    inputModalities:
+      - type: dvps:Text
+      - type: dvps:RgbImage
+      - type: dvps:Audio
+    outputModalities:
+      - type: dvps:Text
   - id: dvps:dvpsFmV1
     name: DVPS-FM-v1
     description: DVPS-FM-v1 is a 10B parameter multimodal model that extends the Qwen2.5 Omni 7B Thinker with TerraMind, MedGemma and Auto-AVSR encoders for Earth observation, cardiology and speech.
