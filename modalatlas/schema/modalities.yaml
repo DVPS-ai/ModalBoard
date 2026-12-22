@@ -67,6 +67,16 @@ classes:
     is_a: XrayImage
     title: Chest X-ray Image
     description: An X-ray image of the chest.
+  MriImage:
+    is_a: GrayscaleImage
+    title: MRI Image
+    description: A grayscale image acquired via magnetic resonance imaging.
+    annotations:
+      alternate_forms: [dvps:BiomedicalImage]
+  CardiacMriImage:
+    is_a: MriImage
+    title: Cardiac MRI Image
+    description: An MRI image of the heart.
   MultichannelImage:
     is_a: Image
     title: Multichannel Image

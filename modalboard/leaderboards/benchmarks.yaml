@@ -7,11 +7,54 @@
 # different model inputs. `input` describes the data only, never how a model
 # reads it. A result on a dataset with a `note` shows that note.
 #
+# `modalities` are the ModalAtlas modalities of the input data; the text prompt
+# every benchmark has is not listed. `task_types` gives each listed task one of
+# the types below, whose keywords the benchmark search also matches. `links`
+# point to the paper and pages that introduce the benchmark.
+#
 # `card` lists the rows of the DVPS-FM-v1 model card tables that report this
 # benchmark, for `modalboard.leaderboards.card`. A row was run on `dataset`
 # (default: the first one), or on `datasets[<model>]` for that model's column.
 # A metric matches the card metric label `card` (default: `label`); `part`
 # picks one value of an "a / b" cell.
+
+task_types:
+  question-answering:
+    name: Question answering
+    keywords: [qa, vqa, question, questions, answer, answering, "yes", "no"]
+  multiple-choice:
+    name: Multiple-choice QA
+    keywords: [mcq, mcqa, choice, question, questions, answering, exam, quiz]
+  classification:
+    name: Classification
+    keywords: [classify, classification, diagnosis, diagnose, label, labels, recognition]
+  captioning:
+    name: Captioning
+    keywords: [caption, captions, describe, description]
+  report-generation:
+    name: Report generation
+    keywords: [report, reports, caption, captions, describe, description, interpretation]
+  explanation:
+    name: Explained answers
+    keywords: [explain, explanation, explanations, rationale, reasoning]
+  grounding:
+    name: Grounding
+    keywords: [grounding, localization, localize, bounding, box, boxes, detection, detect, referring]
+  speech-recognition:
+    name: Speech recognition
+    keywords: [asr, transcription, transcribe, speech, lipreading, lip, reading]
+  speech-to-latex:
+    name: Speech to LaTeX
+    keywords: [latex, math, transcription, transcribe, equation, equations, formula]
+  instruction-following:
+    name: Instruction following
+    keywords: [instruction, instructions, chat, dialogue, multilingual]
+  math:
+    name: Math reasoning
+    keywords: [math, mathematics, arithmetic, reasoning, word, problems]
+  code:
+    name: Code generation
+    keywords: [code, coding, programming, python, synthesis]
 
 domains:
   - id: geo-intelligence
@@ -34,8 +77,17 @@ benchmarks:
     name: RSVQA-HR
     domain: geo-intelligence
     description: Visual question answering on high-resolution aerial RGB images, by question type.
+    modalities: [dvps:RemoteSensingRgbImage]
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/2003.07333"}
+      - {label: Website, url: "https://rsvqa.sylvainlobry.com/"}
     datasets:
       - {name: RSVQA-HR, input: RGB aerial image}
+    task_types:
+      presence: question-answering
+      comparison: question-answering
+      count: question-answering
+      area: question-answering
     metrics:
       - {task: presence, metric: accuracy, label: Presence acc.}
       - {task: comparison, metric: accuracy, label: Comparison acc.}
@@ -47,8 +99,13 @@ benchmarks:
     name: VRSBench-VQA
     domain: geo-intelligence
     description: Open visual question answering on remote-sensing RGB images.
+    modalities: [dvps:RemoteSensingRgbImage]
+    links: &vrsbench-links
+      - {label: Paper, url: "https://arxiv.org/abs/2406.12384"}
+      - {label: Website, url: "https://vrsbench.github.io/"}
     datasets:
       - {name: VRSBench-VQA, input: RGB remote-sensing image}
+    task_types: {vqa: question-answering}
     metrics:
       - {task: vqa, metric: vqa-accuracy, label: Accuracy}
       - {task: vqa, metric: judge-accuracy, label: LLM-judge acc.}
@@ -58,8 +115,11 @@ benchmarks:
     name: VRSBench-Caption
     domain: geo-intelligence
     description: Captioning of remote-sensing RGB images.
+    modalities: [dvps:RemoteSensingRgbImage]
+    links: *vrsbench-links
     datasets:
       - {name: VRSBench-Caption, input: RGB remote-sensing image}
+    task_types: {captioning: captioning}
     metrics:
       - {task: captioning, metric: bleu-1, label: BLEU-1}
       - {task: captioning, metric: meteor, label: METEOR}
@@ -70,8 +130,11 @@ benchmarks:
     name: VRSBench-Grounding
     domain: geo-intelligence
     description: Referring-expression grounding on remote-sensing RGB images, with boxes in percent coordinates.
+    modalities: [dvps:RemoteSensingRgbImage]
+    links: *vrsbench-links
     datasets:
       - {name: VRSBench-Grounding, input: RGB remote-sensing image}
+    task_types: {grounding: grounding}
     metrics:
       - {task: grounding, metric: grounding-accuracy@0.5, label: acc@0.5}
       - {task: grounding, metric: miou, label: mIoU}
@@ -81,11 +144,21 @@ benchmarks:
     name: BigEarthNet.txt
     domain: geo-intelligence
     description: Binary and multiple-choice questions, captions and boxes on BigEarthNet Sentinel-1 and Sentinel-2 patches.
+    modalities: [dvps:Sentinel1GrdImage, dvps:Sentinel2L2aImage, dvps:RemoteSensingRgbImage]
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/2603.29630"}
+      - {label: Website, url: "https://txt.bigearth.net/"}
+      - {label: Code, url: "https://github.com/rsim-tu-berlin/BigEarthNet.txt-Code"}
     datasets:
       - {name: BigEarthNet.txt-terramind, input: Sentinel-1 GRD + Sentinel-2 L2A patches}
       - name: BigEarthNet.txt
         input: RGB renders of the Sentinel-1 / Sentinel-2 patches
         note: Evaluated on RGB renders of the S1/S2 patches.
+    task_types:
+      binary: question-answering
+      mcq: multiple-choice
+      captioning: captioning
+      bounding box: grounding
     metrics:
       - {task: binary, metric: accuracy, label: Binary QA acc.}
       - {task: mcq, metric: accuracy, label: MCQA acc.}
@@ -101,9 +174,11 @@ benchmarks:
     name: LipCrops, audio
     domain: language-communication
     description: Speech recognition on LipCrops clips, from the audio track alone.
+    modalities: [dvps:SpeechAudio]
     datasets:
       - {name: LipCrops-audio, input: Audio}
       - {name: LipCrops-autoavsr-audio, input: Audio}
+    task_types: {lipreading: speech-recognition}
     metrics:
       - {task: lipreading, metric: wer, label: WER}
       - {task: lipreading, metric: cer, label: CER}
@@ -116,9 +191,11 @@ benchmarks:
     name: LipCrops, audio + video
     domain: language-communication
     description: Audio-visual speech recognition on LipCrops clips, from the audio track and the lip-region video.
+    modalities: [dvps:SpeechAudio, dvps:Video]
     datasets:
       - {name: LipCrops, input: Audio + lip-region video}
       - {name: LipCrops-autoavsr-av, input: Audio + lip-region video}
+    task_types: {lipreading: speech-recognition}
     metrics:
       - {task: lipreading, metric: wer, label: WER}
       - {task: lipreading, metric: cer, label: CER}
@@ -132,8 +209,13 @@ benchmarks:
     domain: language-communication
     description: Transcription of spoken sentences containing math into LaTeX.
     held_out: false
+    modalities: [dvps:SpeechAudio]
+    links: &speech2latex-links
+      - {label: Paper, url: "https://arxiv.org/abs/2508.03542"}
+      - {label: Dataset, url: "https://huggingface.co/datasets/marsianin500/Speech2Latex"}
     datasets:
       - {name: Speech2Latex-Sentences, input: Audio}
+    task_types: {transcription: speech-to-latex}
     metrics:
       - {task: transcription, metric: texbleu, label: TeXBLEU}
       - {task: transcription, metric: cer, label: CER}
@@ -144,8 +226,11 @@ benchmarks:
     domain: language-communication
     description: Transcription of spoken equations into LaTeX.
     held_out: false
+    modalities: [dvps:SpeechAudio]
+    links: *speech2latex-links
     datasets:
       - {name: Speech2Latex-Equations, input: Audio}
+    task_types: {transcription: speech-to-latex}
     metrics:
       - {task: transcription, metric: texbleu, label: TeXBLEU}
       - {task: transcription, metric: cer, label: CER}
@@ -155,8 +240,13 @@ benchmarks:
     name: LNQA
     domain: language-communication
     description: Free-form questions about RGB images, answered in natural language.
+    modalities: [dvps:RgbImage]
+    links:
+      - {label: Dataset, url: "https://huggingface.co/datasets/vikhyatk/lnqa"}
+      - {label: Website, url: "https://vikhyat.net/posts/2024-08-17-lnqa.html"}
     datasets:
       - {name: LNQA, input: RGB image}
+    task_types: {vqa: question-answering}
     metrics:
       - {task: vqa, metric: judge-accuracy, label: LLM-judge binary acc.}
       - {task: vqa, metric: content-word-f1, label: Content-word F1}
@@ -166,8 +256,13 @@ benchmarks:
     name: Aya
     domain: language-communication
     description: Multilingual instruction following.
+    modalities: [dvps:Text]
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/2402.06619"}
+      - {label: Dataset, url: "https://huggingface.co/datasets/CohereForAI/aya_dataset"}
     datasets:
       - {name: Aya, input: Text}
+    task_types: {instruction following: instruction-following}
     metrics:
       - {task: instruction following, metric: judge-accuracy, label: LLM-judge acc.}
       - {task: instruction following, metric: rouge-l, label: ROUGE-L}
@@ -178,9 +273,19 @@ benchmarks:
     name: ECG-Instruct PTB-XL
     domain: cardiology
     description: Multiple-choice, diagnosis, open and explained questions on PTB-XL ECG plots.
+    modalities: [dvps:Ecg]
+    links: &ecg-instruct-links
+      - {label: Paper, url: "https://arxiv.org/abs/2410.19008"}
+      - {label: Website, url: "https://aimedlab.github.io/PULSE/"}
+      - {label: Dataset, url: "https://huggingface.co/datasets/PULSE-ECG/ECGInstruct"}
     datasets:
       - {name: ECG-Instruct-PTBXL-medgemma, input: ECG plot image}
       - {name: ECG-Instruct-PTBXL, input: ECG plot image}
+    task_types: &ecg-instruct-tasks
+      multiple-choice: multiple-choice
+      diagnosis: classification
+      open: report-generation
+      explained: explanation
     metrics:
       - {task: multiple-choice, metric: accuracy, label: MCQA acc.}
       - {task: diagnosis, metric: set-accuracy, label: Diagnosis set acc.}
@@ -199,9 +304,12 @@ benchmarks:
     name: ECG-Instruct MIMIC
     domain: cardiology
     description: Multiple-choice, diagnosis, open and explained questions on MIMIC-IV-ECG plots.
+    modalities: [dvps:Ecg]
+    links: *ecg-instruct-links
     datasets:
       - {name: ECG-Instruct-MIMIC-medgemma, input: ECG plot image}
       - {name: ECG-Instruct-MIMIC, input: ECG plot image}
+    task_types: *ecg-instruct-tasks
     metrics:
       - {task: multiple-choice, metric: accuracy, label: MCQA acc.}
       - {task: diagnosis, metric: set-accuracy, label: Diagnosis set acc.}
@@ -220,9 +328,19 @@ benchmarks:
     name: ECG-QA PTB-XL
     domain: cardiology
     description: Verify, choose and query questions on single and paired PTB-XL ECG plots.
+    modalities: [dvps:Ecg]
+    links: &ecg-qa-links
+      - {label: Paper, url: "https://arxiv.org/abs/2306.15681"}
+      - {label: Code, url: "https://github.com/Jwoo5/ecg-qa"}
     datasets:
       - {name: ECG-QA-PTBXL-medgemma, input: ECG plot images}
       - {name: ECG-QA-PTBXL, input: ECG plot images}
+    task_types:
+      single-verify: question-answering
+      single-choose: question-answering
+      single-query: question-answering
+      comparison-consecutive-verify: question-answering
+      comparison-irrelevant-verify: question-answering
     metrics:
       - {task: single-verify, metric: set-accuracy, label: Single-verify set acc.}
       - {task: single-choose, metric: set-accuracy, label: Single-choose set acc.}
@@ -237,9 +355,15 @@ benchmarks:
     name: ECG-QA MIMIC-IV
     domain: cardiology
     description: Verify, choose and query questions on MIMIC-IV-ECG plots.
+    modalities: [dvps:Ecg]
+    links: *ecg-qa-links
     datasets:
       - {name: ECG-QA-MIMIC-IV-medgemma, input: ECG plot images}
       - {name: ECG-QA-MIMIC-IV, input: ECG plot images}
+    task_types:
+      single-verify: question-answering
+      single-choose: question-answering
+      single-query: question-answering
     metrics:
       - {task: single-verify, metric: set-accuracy, label: Single-verify set acc.}
       - {task: single-choose, metric: set-accuracy, label: Single-choose set acc.}
@@ -252,9 +376,19 @@ benchmarks:
     name: M&Ms-2
     domain: cardiology
     description: View, structure presence, structure listing and captioning on cardiac MRI slices.
+    modalities: [dvps:CardiacMriImage]
+    links:
+      - {label: Paper, url: "https://doi.org/10.1109/JBHI.2023.3267857"}
+      - {label: Website, url: "https://www.ub.edu/mnms-2/"}
     datasets:
       - {name: MnM2-medgemma, input: Cardiac MRI slice}
       - {name: MnM2, input: Cardiac MRI slice}
+    task_types:
+      view: classification
+      presence-lv-cavity: question-answering
+      presence-rv-cavity: question-answering
+      structures: classification
+      caption: captioning
     metrics:
       - {task: view, metric: accuracy, label: View acc.}
       - {task: presence-lv-cavity, metric: accuracy, label: LV cavity presence acc., card: LV / RV cavity presence acc., part: 0}
@@ -276,8 +410,13 @@ benchmarks:
     domain: general
     harness: lm-eval-harness
     description: Re-annotated subset of MMLU, multiple-choice knowledge questions.
+    modalities: [dvps:Text]
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/2406.04127"}
+      - {label: Dataset, url: "https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0"}
     datasets:
       - {name: MMLU-redux, input: Text}
+    task_types: {mmlu_redux: multiple-choice}
     metrics:
       - {task: mmlu_redux, metric: exact_match, label: Exact match}
     card: {row: MMLU-redux}
@@ -287,8 +426,13 @@ benchmarks:
     domain: general
     harness: lm-eval-harness
     description: Harder ten-choice knowledge and reasoning questions.
+    modalities: [dvps:Text]
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/2406.01574"}
+      - {label: Dataset, url: "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro"}
     datasets:
       - {name: MMLU-Pro, input: Text}
+    task_types: {mmlu_pro: multiple-choice}
     metrics:
       - {task: mmlu_pro, metric: exact_match, label: Exact match}
     card: {row: MMLU-Pro}
@@ -298,8 +442,13 @@ benchmarks:
     domain: general
     harness: lm-eval-harness
     description: Graduate-level science questions, chain of thought, zero-shot.
+    modalities: [dvps:Text]
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/2311.12022"}
+      - {label: Code, url: "https://github.com/idavidrein/gpqa"}
     datasets:
       - {name: GPQA-Diamond, input: Text}
+    task_types: {gpqa_diamond_cot_zeroshot: multiple-choice}
     metrics:
       - {task: gpqa_diamond_cot_zeroshot, metric: "exact_match,flexible-extract", label: Exact match (flexible)}
     card: {row: GPQA Diamond}
@@ -309,8 +458,13 @@ benchmarks:
     domain: general
     harness: lm-eval-harness
     description: Grade-school math word problems, chain of thought.
+    modalities: [dvps:Text]
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/2110.14168"}
+      - {label: Code, url: "https://github.com/openai/grade-school-math"}
     datasets:
       - {name: GSM8K, input: Text}
+    task_types: {gsm8k_cot: math}
     metrics:
       - {task: gsm8k_cot, metric: "exact_match,flexible-extract", label: Exact match (flexible)}
     card: {row: GSM8K}
@@ -320,8 +474,13 @@ benchmarks:
     domain: general
     harness: lm-eval-harness
     description: Competition mathematics, checked with math-verify.
+    modalities: [dvps:Text]
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/2103.03874"}
+      - {label: Code, url: "https://github.com/hendrycks/math"}
     datasets:
       - {name: MATH, input: Text}
+    task_types: {minerva_math: math}
     metrics:
       - {task: minerva_math, metric: math_verify, label: math-verify}
     card: {row: MATH}
@@ -331,8 +490,13 @@ benchmarks:
     domain: general
     harness: lm-eval-harness
     description: Python function synthesis, instruct variant.
+    modalities: [dvps:Text]
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/2107.03374"}
+      - {label: Code, url: "https://github.com/openai/human-eval"}
     datasets:
       - {name: HumanEval, input: Text}
+    task_types: {humaneval_instruct: code}
     metrics:
       - {task: humaneval_instruct, metric: pass@1, label: pass@1}
     card: {row: HumanEval}
@@ -342,8 +506,12 @@ benchmarks:
     domain: general
     harness: lm-eval-harness
     description: Basic Python programming problems, instruct variant.
+    modalities: [dvps:Text]
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/2108.07732"}
     datasets:
       - {name: MBPP, input: Text}
+    task_types: {mbpp_instruct: code}
     metrics:
       - {task: mbpp_instruct, metric: pass@1, label: pass@1}
     card: {row: MBPP}
@@ -352,8 +520,13 @@ benchmarks:
     name: MMBench
     domain: general
     description: Multiple-choice perception and reasoning questions on images.
+    modalities: [dvps:RgbImage]
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/2307.06281"}
+      - {label: Code, url: "https://github.com/open-compass/MMBench"}
     datasets:
       - {name: MMBench, input: RGB image}
+    task_types: {multiple-choice: multiple-choice}
     metrics:
       - {task: multiple-choice, metric: accuracy, label: Accuracy}
     card: {row: MMBench}
@@ -362,8 +535,13 @@ benchmarks:
     name: MMMU
     domain: general
     description: College-level multi-discipline questions on images.
+    modalities: [dvps:RgbImage]
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/2311.16502"}
+      - {label: Website, url: "https://mmmu-benchmark.github.io/"}
     datasets:
       - {name: MMMU, input: RGB image}
+    task_types: {multiple-choice: multiple-choice}
     metrics:
       - {task: multiple-choice, metric: accuracy, label: MCQA accuracy}
     card: {row: MMMU}
@@ -372,8 +550,13 @@ benchmarks:
     name: OmniBench
     domain: general
     description: Multiple-choice questions that need both an image and an audio clip.
+    modalities: [dvps:RgbImage, dvps:Audio]
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/2409.15272"}
+      - {label: Website, url: "https://m-a-p.ai/OmniBench/"}
     datasets:
       - {name: OmniBench, input: RGB image + audio}
+    task_types: {multiple-choice: multiple-choice}
     metrics:
       - {task: multiple-choice, metric: accuracy, label: Accuracy}
     baselines:
@@ -384,8 +567,13 @@ benchmarks:
     name: MMAU
     domain: general
     description: Multiple-choice questions on speech, sound and music clips.
+    modalities: [dvps:Audio]
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/2410.19168"}
+      - {label: Website, url: "https://sakshi113.github.io/mmau_homepage/"}
     datasets:
       - {name: MMAU, input: Audio}
+    task_types: {multiple-choice: multiple-choice}
     metrics:
       - {task: multiple-choice, metric: accuracy, label: Accuracy}
     card: {row: MMAU}
@@ -394,8 +582,13 @@ benchmarks:
     name: LibriSpeech
     domain: general
     description: Read English speech recognition, clean and other test sets.
+    modalities: [dvps:SpeechAudio]
+    links:
+      - {label: Paper, url: "https://doi.org/10.1109/ICASSP.2015.7178964"}
+      - {label: Website, url: "https://www.openslr.org/12/"}
     datasets:
       - {name: LibriSpeech, input: Audio}
+    task_types: {test-clean: speech-recognition, test-other: speech-recognition}
     metrics:
       - {task: test-clean, metric: wer, label: WER (test-clean), card: WER, part: 0}
       - {task: test-other, metric: wer, label: WER (test-other), card: WER, part: 1}
@@ -405,8 +598,13 @@ benchmarks:
     name: RefCOCO
     domain: general
     description: Referring-expression grounding on COCO images.
+    modalities: [dvps:RgbImage]
+    links: &refcoco-links
+      - {label: Paper, url: "https://arxiv.org/abs/1608.00272"}
+      - {label: Code, url: "https://github.com/lichengunc/refer"}
     datasets:
       - {name: RefCOCO, input: RGB image}
+    task_types: {grounding: grounding}
     metrics:
       - {task: grounding, metric: grounding-accuracy@0.5, label: acc@0.5}
     card: {row: RefCOCO}
@@ -415,8 +613,11 @@ benchmarks:
     name: RefCOCO+
     domain: general
     description: Referring-expression grounding on COCO images, without location words.
+    modalities: [dvps:RgbImage]
+    links: *refcoco-links
     datasets:
       - {name: RefCOCOplus, input: RGB image}
+    task_types: {grounding: grounding}
     metrics:
       - {task: grounding, metric: grounding-accuracy@0.5, label: acc@0.5}
     card: {row: RefCOCO+}
@@ -425,8 +626,13 @@ benchmarks:
     name: RefCOCOg
     domain: general
     description: Referring-expression grounding on COCO images, with longer expressions.
+    modalities: [dvps:RgbImage]
+    links:
+      - {label: Paper, url: "https://arxiv.org/abs/1511.02283"}
+      - {label: Code, url: "https://github.com/lichengunc/refer"}
     datasets:
       - {name: RefCOCOg, input: RGB image}
+    task_types: {grounding: grounding}
     metrics:
       - {task: grounding, metric: grounding-accuracy@0.5, label: acc@0.5}
     card: {row: RefCOCOg}

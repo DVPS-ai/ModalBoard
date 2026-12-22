@@ -271,6 +271,8 @@ td p.small { margin: 0.15rem 0 0; }
 .scores .model-cell, .scores td code { white-space: nowrap; }
 .scores tr.baseline td { color: var(--muted); font-style: italic; }
 .model-meta { display: block; font-weight: 400; font-size: 0.75rem; color: var(--muted); }
+.links a + a { margin-left: 1rem; }
+a.chip:hover { text-decoration: none; border-color: var(--accent); }
 .note { margin-left: 0.1rem; color: var(--accent); cursor: help; }
 .notes { list-style: none; padding: 0; margin: 0.5rem 0; color: var(--muted); font-size: 0.9rem; }
 .delta { display: block; font-size: 0.75rem; color: var(--muted); }

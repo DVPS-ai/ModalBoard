@@ -65,4 +65,26 @@
 <p>Browse and filter models with {{ m.name }} as
   <a href="{{ root }}models.html?input={{ m.id | urlencode }}">input</a> or
   <a href="{{ root }}models.html?output={{ m.id | urlencode }}">output</a> →</p>
+
+{% if benchmarks is not none %}
+<h2>Benchmarks</h2>
+{% if benchmarks %}
+<table>
+  <thead><tr><th>Benchmark</th><th>Domain</th><th>Tasks</th><th>Input</th></tr></thead>
+  <tbody>
+    {% for b in benchmarks %}
+    <tr>
+      <td><a href="{{ site_root }}{{ b.url }}">{{ b.name }}</a></td>
+      <td>{{ b.domain }}</td>
+      <td>{{ b.task_types | join(", ") }}</td>
+      <td>{% if b.via %}<span class="inherited">via {{ ui.modality(b.via) }}</span>{% else %}yes{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p><a href="{{ site_root }}index.html?modality={{ m.id | urlencode }}">Find the best model for a task on {{ m.name }} →</a></p>
+{% else %}
+<p class="empty">No leaderboard benchmark uses this modality.</p>
+{% endif %}
+{% endif %}
 {% endblock %}

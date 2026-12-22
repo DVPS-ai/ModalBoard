@@ -10,6 +10,17 @@
 {% endif %}
 
 <dl class="props">
+  {% if bench.links %}
+  <dt>Introduced in</dt>
+  <dd class="links">{% for link in bench.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</dd>
+  {% endif %}
+  <dt>Input modalities</dt><dd>{{ lb.modality_chips(bench.modalities) }}</dd>
+  <dt>Tasks</dt>
+  <dd>
+    {% for task in bench.tasks() %}
+    <div><code>{{ task }}</code> <span class="muted">· {{ lb_task_types[bench.task_types[task]].name }}</span></div>
+    {% endfor %}
+  </dd>
   <dt>Harness</dt><dd>{{ bench.harness }}</dd>
   <dt>Datasets</dt>
   <dd>

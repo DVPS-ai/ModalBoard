@@ -69,7 +69,13 @@ def build_site(
     env.globals["asset_version"] = lambda path: asset_version(out, path)
 
     leaderboards_site.build_leaderboard_pages(atlas, config, submissions, rows, out, env)
-    atlas_site.build_atlas_pages(atlas, out / "modalatlas", env, license_file)
+    atlas_site.build_atlas_pages(
+        atlas,
+        out / "modalatlas",
+        env,
+        license_file,
+        leaderboards_site.benchmarks_by_modality(atlas, config),
+    )
 
 
 def main(argv: list[str] | None = None) -> int:

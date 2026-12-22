@@ -1,3 +1,7 @@
 {% macro model_link(mid) -%}
   <a href="{{ site_root }}{{ model_urls[mid] }}">{{ atlas.models[mid].name }}</a>
 {%- endmacro %}
+
+{% macro modality_chips(ids) -%}
+{%- for mid in ids %}<a class="chip" href="{{ site_root }}{{ modality_urls[mid] }}" title="{{ mid }}">{{ atlas.modalities[mid].name }}</a>{% endfor -%}
+{%- endmacro %}

@@ -5,6 +5,39 @@
 <h1>Leaderboards</h1>
 <p class="lead">Performance of multimodal models on the DVPSBench benchmarks. Pick an application domain, then a benchmark, to see every metric reported for it.</p>
 
+<h2>Find a benchmark</h2>
+<form class="filters" data-benchmark-search>
+  <input type="search" name="q" placeholder="e.g. best model for captioning ECG data" aria-label="Search benchmarks">
+  <select name="modality" aria-label="Input modality">
+    <option value="">Any modality</option>
+    {% for mid, depth in modality_options %}
+    <option value="{{ mid }}">{{ ("&nbsp;&nbsp;" * depth) | safe }}{{ atlas.modalities[mid].name }}</option>
+    {% endfor %}
+  </select>
+  <select name="task" aria-label="Task type">
+    <option value="">Any task</option>
+    {% for tid, t in lb_task_types.items() %}
+    <option value="{{ tid }}">{{ t.name }}</option>
+    {% endfor %}
+  </select>
+  <select name="domain" aria-label="Domain">
+    <option value="">Any domain</option>
+    {% for entry in lb_domains %}
+    <option value="{{ entry.domain.id }}">{{ entry.domain.name }}</option>
+    {% endfor %}
+  </select>
+  <span class="count" data-count></span>
+</form>
+<div class="table-scroll" data-results hidden>
+<table>
+  <thead><tr><th>Benchmark</th><th>Task</th><th>Input</th><th>Best model</th><th class="num">Score</th></tr></thead>
+  <tbody></tbody>
+</table>
+</div>
+<p class="empty" data-no-results hidden>No benchmark task matches. Try another modality or task.</p>
+
+<h2>Domains</h2>
+
 <div class="cards domain-cards">
   {% for entry in lb_domains %}
   <a class="card" href="{{ site_root }}{{ entry.url }}">
@@ -47,4 +80,8 @@
     {% endfor %}
   </tbody>
 </table>
+{% endblock %}
+{% block scripts %}
+<script src="{{ site_root }}leaderboards/search-index.js?v={{ asset_version('leaderboards/search-index.js') }}"></script>
+<script src="{{ site_root }}static/benchmark-search.js?v={{ asset_version('static/benchmark-search.js') }}"></script>
 {% endblock %}

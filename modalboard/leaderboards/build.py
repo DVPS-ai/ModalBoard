@@ -1,7 +1,8 @@
 """Render the Leaderboards tab of the ModalBoard website.
 
-The landing page lists the application domains, a domain page lists its
-benchmarks, and a benchmark page shows every task and metric for every model.
+The landing page searches benchmark tasks by modality and task type and lists
+the application domains, a domain page lists its benchmarks, and a benchmark
+page shows every task and metric for every model.
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ from modalboard.leaderboards.results import (
     higher_is_better,
     rows_csv,
 )
-from modalboard.modalatlas.build import page_paths
+from modalboard.modalatlas.build import modality_tree, page_paths
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 TEMPLATES_DIR = PACKAGE_DIR / "templates"
@@ -39,6 +40,110 @@ def benchmark_path(benchmark_id: str) -> str:
 def model_order(atlas: Atlas, rows: list[dict]) -> list[str]:
     present = {r["model"] for r in rows}
     return [m for m in atlas.models if m in present]
+
+
+def benchmarks_by_modality(atlas: Atlas, config: Config) -> dict[str, list[dict]]:
+    """Benchmarks on each modality, directly or via one of its narrower modalities."""
+    result: dict[str, list[dict]] = {}
+    for mid in atlas.modalities:
+        closure = [mid, *sorted(atlas.descendants[mid])]
+        for bench in config.benchmarks.values():
+            match = next((m for m in closure if m in bench.modalities), None)
+            if match is None:
+                continue
+            result.setdefault(mid, []).append(
+                {
+                    "name": bench.name,
+                    "url": benchmark_path(bench.id),
+                    "domain": config.domains[bench.domain].name,
+                    "task_types": list(
+                        dict.fromkeys(
+                            config.task_types[bench.task_types[t]]["name"]
+                            for t in bench.tasks()
+                        )
+                    ),
+                    "via": None if match == mid else match,
+                }
+            )
+    return result
+
+
+def best_result(bench: Benchmark, task: str, rows: list[dict]) -> dict | None:
+    """Best score on the first listed metric of a task that has results."""
+    for m in bench.metrics:
+        if m["task"] != task:
+            continue
+        scored = [
+            r for r in rows
+            if (r["task"], r["metric"]) == (task, m["metric"]) and r["score"] is not None
+        ]
+        if not scored:
+            continue
+        pick = max if higher_is_better(m["metric"]) else min
+        best = pick(scored, key=lambda r: r["score"])
+        return {
+            "model": best["model"],
+            "score": best["score"],
+            "label": m["label"],
+            "higher_is_better": higher_is_better(m["metric"]),
+            "models": len({r["model"] for r in scored}),
+        }
+    return None
+
+
+def search_index(
+    atlas: Atlas,
+    config: Config,
+    by_benchmark: dict[str, list[dict]],
+    model_urls: dict[str, str],
+    modality_urls: dict[str, str],
+) -> list[dict]:
+    """One entry per benchmark task, for the benchmark search on the overview page."""
+    def name(mid: str) -> str:
+        return atlas.modalities[mid].get("name", mid)
+
+    index = []
+    for bench in config.benchmarks.values():
+        domain = config.domains[bench.domain]
+        lineage = list(
+            dict.fromkeys(m for mid in bench.modalities for m in [mid, *atlas.ancestors[mid]])
+        )
+        rows = by_benchmark.get(bench.id, [])
+        for task in bench.tasks():
+            ttype = config.task_types[bench.task_types[task]]
+            best = best_result(bench, task, rows)
+            if best:
+                best["model_name"] = atlas.models[best["model"]].get("name", best["model"])
+                best["model_url"] = model_urls[best["model"]]
+            index.append(
+                {
+                    "benchmark": bench.name,
+                    "url": benchmark_path(bench.id),
+                    "domain": domain.name,
+                    "task": task,
+                    "task_type": ttype["name"],
+                    "modalities": [
+                        {"name": name(m), "url": modality_urls[m]} for m in bench.modalities
+                    ],
+                    "best": best,
+                    "words": " ".join(
+                        [bench.name, bench.id, domain.name, task, ttype["name"], *ttype["keywords"]]
+                        + [name(m) for m in lineage]
+                    ).lower(),
+                    "facets": {
+                        "modality": lineage,
+                        "task_type": [bench.task_types[task]],
+                        "domain": [domain.id],
+                    },
+                }
+            )
+    return index
+
+
+def modality_options(atlas: Atlas, index: list[dict]) -> list[tuple[str, int]]:
+    """Modalities some benchmark is on, in atlas tree order with their depth."""
+    used = {m for entry in index for m in entry["facets"]["modality"]}
+    return [(mid, depth) for mid, depth in modality_tree(atlas) if mid in used]
 
 
 def benchmark_table(
@@ -143,9 +248,14 @@ def build_leaderboard_pages(
     model_urls = {
         mid: f"modalatlas/{path}" for mid, path in page_paths(atlas.models, "models").items()
     }
+    modality_urls = {
+        mid: f"modalatlas/{path}"
+        for mid, path in page_paths(atlas.modalities, "modalities").items()
+    }
     by_benchmark: dict[str, list[dict]] = {}
     for r in rows:
         by_benchmark.setdefault(r["benchmark"], []).append(r)
+    index = search_index(atlas, config, by_benchmark, model_urls, modality_urls)
     submissions_by_id = {s.id: s for s in submissions}
 
     def benchmark_summary(bench: Benchmark) -> dict[str, Any]:
@@ -175,12 +285,17 @@ def build_leaderboard_pages(
     target.mkdir(parents=True, exist_ok=True)
     (target / "results.json").write_text(json.dumps(rows, indent=1) + "\n")
     (target / "results.csv").write_text(rows_csv(rows))
+    (target / "search-index.js").write_text(
+        "window.LB_INDEX = " + json.dumps(index, ensure_ascii=False, indent=1) + ";\n"
+    )
 
     globals_ = {
         "component": "leaderboards",
         "atlas": atlas,
         "lb_domains": domains,
+        "lb_task_types": config.task_types,
         "model_urls": model_urls,
+        "modality_urls": modality_urls,
         "lb_models": model_order(atlas, rows),
         "lb_submissions": submissions,
     }
@@ -194,7 +309,12 @@ def build_leaderboard_pages(
         )
         dest.write_text(html)
 
-    render("leaderboards.html", "index.html", section="overview")
+    render(
+        "leaderboards.html",
+        "index.html",
+        section="overview",
+        modality_options=modality_options(atlas, index),
+    )
     for entry in domains:
         domain = entry["domain"]
         render("lb_domain.html", entry["url"], section=domain.id, entry=entry)

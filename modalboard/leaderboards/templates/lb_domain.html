@@ -19,7 +19,7 @@
         {% if not b.bench.held_out %}<span class="badge warn" data-tooltip="Test split used to monitor training loss">not held out</span>{% endif %}
         <p class="muted small">{{ b.bench.description }}</p>
       </td>
-      <td class="small">{{ b.bench.datasets[0].input }}</td>
+      <td>{{ lb.modality_chips(b.bench.modalities) }}</td>
       <td class="num">{{ b.metrics }}</td>
       <td>{% for mid in b.models %}<span class="chip">{{ atlas.models[mid].name }}</span>{% else %}<span class="empty">none yet</span>{% endfor %}</td>
     </tr>

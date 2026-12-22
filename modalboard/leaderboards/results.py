@@ -17,7 +17,7 @@ from typing import Any
 
 import yaml
 
-from modalatlas.validate import Atlas
+from modalatlas.validate import Atlas, resolve_modality
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 CONFIG_FILE = PACKAGE_DIR / "benchmarks.yaml"
@@ -83,6 +83,12 @@ class Benchmark:
     metrics: list[dict]
     baselines: list[dict]
     card: list[dict]
+    modalities: list[str]
+    task_types: dict[str, str]
+    links: list[dict]
+
+    def tasks(self) -> list[str]:
+        return list(dict.fromkeys(m["task"] for m in self.metrics))
 
     def dataset(self, name: str) -> dict:
         return next(d for d in self.datasets if d["name"] == name)
@@ -102,6 +108,7 @@ class Benchmark:
 
 @dataclass
 class Config:
+    task_types: dict[str, dict]  # id -> {name, keywords}
     domains: dict[str, Domain]
     benchmarks: dict[str, Benchmark]
     by_dataset: dict[tuple[str, str], Benchmark]  # (harness, dataset) -> benchmark
@@ -115,6 +122,14 @@ def _require(entry: dict, keys: tuple[str, ...], where: str) -> None:
 
 def load_config(atlas: Atlas, path: Path = CONFIG_FILE) -> Config:
     data = yaml.safe_load(path.read_text())
+    task_types: dict[str, dict] = {}
+    for tid, entry in (data.get("task_types") or {}).items():
+        _require(entry, ("name",), f"{path.name}: task type '{tid}'")
+        keywords = entry.get("keywords") or []
+        if not all(isinstance(k, str) for k in keywords):
+            raise ResultsError(f"{path.name}: task type '{tid}': keywords must be strings (quote yes / no)")
+        task_types[tid] = {"name": entry["name"], "keywords": keywords}
+
     domains: dict[str, Domain] = {}
     for entry in data.get("domains") or []:
         _require(entry, ("id", "name"), f"{path.name}: domain")
@@ -131,7 +146,7 @@ def load_config(atlas: Atlas, path: Path = CONFIG_FILE) -> Config:
     by_dataset: dict[tuple[str, str], Benchmark] = {}
     for entry in data.get("benchmarks") or []:
         where = f"{path.name}: benchmark '{entry.get('id')}'"
-        _require(entry, ("id", "name", "domain", "datasets", "metrics"), where)
+        _require(entry, ("id", "name", "domain", "datasets", "metrics", "modalities"), where)
         if entry["id"] in benchmarks:
             raise ResultsError(f"{where}: duplicate id")
         if entry["domain"] not in domains:
@@ -147,6 +162,26 @@ def load_config(atlas: Atlas, path: Path = CONFIG_FILE) -> Config:
         for b in entry.get("baselines") or []:
             if (b.get("task"), b.get("metric")) not in keys:
                 raise ResultsError(f"{where}: baseline for an unlisted metric {b}")
+        modalities = []
+        for token in entry["modalities"]:
+            mid = resolve_modality(atlas, token)
+            if mid is None:
+                raise ResultsError(f"{where}: unknown modality '{token}'")
+            modalities.append(mid)
+        types = entry.get("task_types") or {}
+        for task in dict.fromkeys(task for task, _ in keys):
+            if task not in types:
+                raise ResultsError(f"{where}: task '{task}' has no task type")
+        for task, tid in types.items():
+            if task not in {t for t, _ in keys}:
+                raise ResultsError(f"{where}: task type for an unlisted task '{task}'")
+            if tid not in task_types:
+                raise ResultsError(f"{where}: task '{task}': unknown task type '{tid}'")
+        links = entry.get("links") or []
+        for link in links:
+            _require(link, ("label", "url"), f"{where}: link")
+            if not link["url"].startswith(("https://", "http://")):
+                raise ResultsError(f"{where}: link '{link['url']}' is not a web URL")
         card = entry.get("card") or []
         card = [card] if isinstance(card, dict) else card
         bench = Benchmark(
@@ -160,6 +195,9 @@ def load_config(atlas: Atlas, path: Path = CONFIG_FILE) -> Config:
             metrics=entry["metrics"],
             baselines=entry.get("baselines") or [],
             card=card,
+            modalities=modalities,
+            task_types=types,
+            links=links,
         )
         for d in bench.datasets:
             _require(d, ("name",), f"{where}: dataset")
@@ -181,7 +219,7 @@ def load_config(atlas: Atlas, path: Path = CONFIG_FILE) -> Config:
                     raise ResultsError(f"{where}: card: '{dataset}' is not one of its datasets")
         benchmarks[bench.id] = bench
         domains[bench.domain].benchmarks.append(bench)
-    return Config(domains, benchmarks, by_dataset)
+    return Config(task_types, domains, benchmarks, by_dataset)
 
 
 # ================================ Submissions ================================== #

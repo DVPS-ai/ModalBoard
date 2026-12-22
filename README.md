@@ -16,7 +16,7 @@ ModalBoard collects leaderboards of the **performance** and **trustworthiness** 
 
 > Status: ModalAtlas and the performance leaderboards are implemented. Results are transcribed from the DVPS-FM-v1 model card until the DVPSBench result files are available; trustworthiness is a design note.
 
-Results live in `results/<model>/<submission>/`: the summary JSONs written by DVPSBench and a `modalboard.yaml` manifest. Benchmarks, their domains and display labels are configured in `modalboard/leaderboards/benchmarks.yaml`.
+Results live in `results/<model>/<submission>/`: the summary JSONs written by DVPSBench and a `modalboard.yaml` manifest. Benchmarks, their domains and display labels are configured in `modalboard/leaderboards/benchmarks.yaml`, along with each benchmark's input modalities (linked to ModalAtlas), task types for the benchmark search, and links to the paper and pages that introduce it.
 
 ## Usage
 

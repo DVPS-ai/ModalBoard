@@ -476,9 +476,17 @@ def write_downloads(atlas: Atlas, out: Path, license_file: Path) -> dict:
 
 
 def build_atlas_pages(
-    atlas: Atlas, out: Path, env: Environment, license_file: Path
+    atlas: Atlas,
+    out: Path,
+    env: Environment,
+    license_file: Path,
+    benchmarks: dict[str, list[dict]] | None = None,
 ) -> None:
-    """Render the atlas into `out`, which must be a direct subdirectory of the site root."""
+    """Render the atlas into `out`, which must be a direct subdirectory of the site root.
+
+    `benchmarks` maps a modality to the leaderboard benchmarks on it, with URLs
+    relative to the site root; without it modality pages have no benchmark section.
+    """
     schema = schema_views(atlas.sv)
     modality_classes = {m["class_name"] for m in atlas.modalities.values()}
     descriptor_slots = {d["slot"] for d in atlas.descriptors.values()}
@@ -583,6 +591,7 @@ def build_atlas_pages(
             alternate_forms=effective_alternate_forms(atlas, mid),
             descriptors=effective_descriptors(atlas, mid),
             models=models_for_modality(atlas, mid),
+            benchmarks=None if benchmarks is None else benchmarks.get(mid, []),
         )
 
     for model_id, model in atlas.models.items():
