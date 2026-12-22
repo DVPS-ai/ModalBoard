@@ -44,13 +44,14 @@ def model_order(atlas: Atlas, rows: list[dict]) -> list[str]:
 def benchmark_table(
     bench: Benchmark, rows: list[dict], models: list[str], reference: str | None
 ) -> dict[str, Any]:
-    """One row per model and dataset, one column per task and metric.
+    """One row per model and dataset, one column per listed task and metric.
 
-    Columns are the listed metrics first, then any others found, grouped by task.
+    Metrics a run computed but the benchmark does not list stay in the
+    downloadable results and are left off the page.
     """
     listed = [(m["task"], m["metric"]) for m in bench.metrics]
     found = {(r["task"], r["metric"]) for r in rows}
-    keys = [k for k in listed if k in found] + sorted(found - set(listed))
+    keys = [k for k in listed if k in found]
     task_order = list(dict.fromkeys(task for task, _ in keys))
     keys.sort(key=lambda k: task_order.index(k[0]))
     columns = [
