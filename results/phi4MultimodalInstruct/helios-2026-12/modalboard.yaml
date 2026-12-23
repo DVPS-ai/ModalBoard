@@ -5,6 +5,9 @@ source: dvpsbench
 reference: https://huggingface.co/microsoft/Phi-4-multimodal-instruct
 evaluated_on: '2026-12-23'
 public: true
+notes: >-
+  With vision and speech LoRA adapters served via vLLM --enable-lora.
+  ECG-QA-MIMIC-IV and LLM-judge scores pending.
 files:
 - path: summary-Phi-4-multimodal-instruct.json
   harness: dvpsbench
