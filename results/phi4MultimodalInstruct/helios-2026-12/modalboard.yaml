@@ -1,0 +1,10 @@
+model: dvps:phi4MultimodalInstruct
+checkpoint: microsoft/Phi-4-multimodal-instruct
+revision: null
+source: dvpsbench
+reference: https://huggingface.co/microsoft/Phi-4-multimodal-instruct
+evaluated_on: '2026-12-23'
+public: true
+files:
+- path: summary-Phi-4-multimodal-instruct.json
+  harness: dvpsbench
