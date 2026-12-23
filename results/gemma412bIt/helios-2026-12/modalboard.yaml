@@ -5,6 +5,9 @@ source: dvpsbench
 reference: https://huggingface.co/google/gemma-4-12B-it
 evaluated_on: 2026-12-22
 public: true
+notes: >-
+  LLM-judge, Speech2LaTeX and MIMIC ECG scores pending. On LipCrops, Gemma often
+  replies to the speech instead of transcribing it, which raises WER above 100.
 files:
   - path: summary-gemma-4-12B-it.json
     harness: dvpsbench

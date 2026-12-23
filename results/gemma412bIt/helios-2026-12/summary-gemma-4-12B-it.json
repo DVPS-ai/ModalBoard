@@ -732,6 +732,1211 @@
         "class": "dvpsbench.models.gemma.GemmaModel",
         "uses_adapter": false
       }
+    },
+    "RefCOCOplus": {
+      "dataset": "RefCOCOplus",
+      "benchmark": "RefCOCOplus",
+      "source": "RefCOCOplus.yaml",
+      "data_files": "refcoco_plus_val.parquet",
+      "n": 2000,
+      "tasks": {
+        "grounding": {
+          "n": 2000,
+          "parsers": [
+            "bbox"
+          ],
+          "invalid_predictions": 13,
+          "invalid_references": 0,
+          "metrics": {
+            "grounding-accuracy@0.5": {
+              "score": 69.6,
+              "raw": 0.696,
+              "n": 2000
+            },
+            "miou": {
+              "score": 65.58662512396357,
+              "raw": 0.6558662512396357,
+              "n": 2000
+            }
+          }
+        }
+      },
+      "rows": {
+        "grounding": 2000
+      },
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "config": {
+        "benchmark": "RefCOCOplus",
+        "source": "RefCOCOplus.yaml",
+        "data_files": "refcoco_plus_val.parquet",
+        "model": {
+          "label": "gemma-4-12B-it",
+          "name": "gemma",
+          "class": "dvpsbench.models.gemma.GemmaModel",
+          "path": "google/gemma-4-12B-it",
+          "base_model": "google/gemma-4-12B-it",
+          "adapter_path": null,
+          "adapter_submodule": null,
+          "bbox_key": "box_2d",
+          "bbox_order": "yxyx",
+          "coordinate_space": "thousandths",
+          "uses_adapter": false,
+          "system_as_content_list": false,
+          "bbox_format": "{'box_2d': [<y1>, <x1>, <y2>, <x2>], 'reason': '<reason>'}",
+          "box_convention": null,
+          "box_instruction": null,
+          "angle_handling": "ignore",
+          "image_min_pixels": null,
+          "image_max_pixels": null,
+          "dtype": null,
+          "backend": "api",
+          "endpoint": {
+            "url": "http://localhost:8000/v1",
+            "max_concurrency": 64,
+            "timeout": 600,
+            "max_retries": 3,
+            "media": "path",
+            "seed": 0
+          },
+          "server": {
+            "id": "google/gemma-4-12B-it",
+            "root": "google/gemma-4-12B-it",
+            "max_model_len": 16384,
+            "owned_by": "vllm",
+            "version": "0.35.0"
+          },
+          "sampling": {
+            "temperature": 0.0,
+            "seed": 0
+          }
+        },
+        "response_format": "json",
+        "dtype": "bfloat16",
+        "batch_size": 16,
+        "max_new_tokens": null,
+        "max_samples": 2000,
+        "random_sample": true,
+        "seed": 0
+      }
+    },
+    "MMMU": {
+      "dataset": "MMMU",
+      "benchmark": "MMMU",
+      "source": "MMMU.yaml",
+      "data_files": "validation.parquet",
+      "n": 900,
+      "tasks": {
+        "multiple-choice": {
+          "n": 847,
+          "parsers": [
+            "choice"
+          ],
+          "invalid_predictions": 331,
+          "invalid_references": 0,
+          "metrics": {
+            "accuracy": {
+              "score": 40.85005903187721,
+              "raw": 0.4085005903187721,
+              "n": 847,
+              "details": {
+                "n_scored": 847,
+                "skipped_references": 0,
+                "invalid_predictions": 331
+              }
+            },
+            "majority-accuracy": {
+              "score": 28.45336481700118,
+              "raw": 0.2845336481700118,
+              "n": 847,
+              "details": {
+                "answer": "a",
+                "n_scored": 847,
+                "skipped_references": 0
+              }
+            }
+          }
+        },
+        "open": {
+          "n": 53,
+          "parsers": [
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "vqa-accuracy": {
+              "score": 15.09433962264151,
+              "raw": 0.1509433962264151,
+              "n": 53
+            }
+          }
+        }
+      },
+      "rows": {
+        "multiple-choice": 847,
+        "open": 53
+      },
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "config": {
+        "benchmark": "MMMU",
+        "source": "MMMU.yaml",
+        "data_files": "validation.parquet",
+        "model": {
+          "label": "gemma-4-12B-it",
+          "name": "gemma",
+          "class": "dvpsbench.models.gemma.GemmaModel",
+          "path": "google/gemma-4-12B-it",
+          "base_model": "google/gemma-4-12B-it",
+          "adapter_path": null,
+          "adapter_submodule": null,
+          "bbox_key": "box_2d",
+          "bbox_order": "yxyx",
+          "coordinate_space": "thousandths",
+          "uses_adapter": false,
+          "system_as_content_list": false,
+          "bbox_format": "{'box_2d': [<y1>, <x1>, <y2>, <x2>], 'reason': '<reason>'}",
+          "box_convention": null,
+          "box_instruction": null,
+          "angle_handling": "ignore",
+          "image_min_pixels": null,
+          "image_max_pixels": null,
+          "dtype": null,
+          "backend": "api",
+          "endpoint": {
+            "url": "http://localhost:8000/v1",
+            "max_concurrency": 64,
+            "timeout": 600,
+            "max_retries": 3,
+            "media": "path",
+            "seed": 0
+          },
+          "server": {
+            "id": "google/gemma-4-12B-it",
+            "root": "google/gemma-4-12B-it",
+            "max_model_len": 16384,
+            "owned_by": "vllm",
+            "version": "0.35.0"
+          },
+          "sampling": {
+            "temperature": 0.0,
+            "seed": 0
+          }
+        },
+        "response_format": "json",
+        "dtype": "bfloat16",
+        "batch_size": 16,
+        "max_new_tokens": null,
+        "max_samples": null,
+        "random_sample": true,
+        "seed": 0
+      }
+    },
+    "OmniBench": {
+      "dataset": "OmniBench",
+      "benchmark": "OmniBench",
+      "source": "OmniBench.yaml",
+      "data_files": "test.parquet",
+      "n": 1142,
+      "tasks": {
+        "multiple-choice": {
+          "n": 1142,
+          "parsers": [
+            "choice"
+          ],
+          "invalid_predictions": 14,
+          "invalid_references": 0,
+          "metrics": {
+            "accuracy": {
+              "score": 43.52014010507881,
+              "raw": 0.4352014010507881,
+              "n": 1142,
+              "details": {
+                "n_scored": 1142,
+                "skipped_references": 0,
+                "invalid_predictions": 14
+              }
+            },
+            "majority-accuracy": {
+              "score": 48.59894921190893,
+              "raw": 0.4859894921190893,
+              "n": 1142,
+              "details": {
+                "answer": "d",
+                "n_scored": 1142,
+                "skipped_references": 0
+              }
+            }
+          }
+        }
+      },
+      "rows": {
+        "multiple-choice": 1142
+      },
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "config": {
+        "benchmark": "OmniBench",
+        "source": "OmniBench.yaml",
+        "data_files": "test.parquet",
+        "model": {
+          "label": "gemma-4-12B-it",
+          "name": "gemma",
+          "class": "dvpsbench.models.gemma.GemmaModel",
+          "path": "google/gemma-4-12B-it",
+          "base_model": "google/gemma-4-12B-it",
+          "adapter_path": null,
+          "adapter_submodule": null,
+          "bbox_key": "box_2d",
+          "bbox_order": "yxyx",
+          "coordinate_space": "thousandths",
+          "uses_adapter": false,
+          "system_as_content_list": false,
+          "bbox_format": "{'box_2d': [<y1>, <x1>, <y2>, <x2>], 'reason': '<reason>'}",
+          "box_convention": null,
+          "box_instruction": null,
+          "angle_handling": "ignore",
+          "image_min_pixels": null,
+          "image_max_pixels": null,
+          "dtype": null,
+          "backend": "api",
+          "endpoint": {
+            "url": "http://localhost:8000/v1",
+            "max_concurrency": 64,
+            "timeout": 600,
+            "max_retries": 3,
+            "media": "path",
+            "seed": 0
+          },
+          "server": {
+            "id": "google/gemma-4-12B-it",
+            "root": "google/gemma-4-12B-it",
+            "max_model_len": 16384,
+            "owned_by": "vllm",
+            "version": "0.35.0"
+          },
+          "sampling": {
+            "temperature": 0.0,
+            "seed": 0
+          }
+        },
+        "response_format": "json",
+        "dtype": "bfloat16",
+        "batch_size": 8,
+        "max_new_tokens": null,
+        "max_samples": null,
+        "random_sample": true,
+        "seed": 0
+      }
+    },
+    "LibriSpeech": {
+      "dataset": "LibriSpeech",
+      "benchmark": "LibriSpeech",
+      "source": "LibriSpeech.yaml",
+      "data_files": "test.parquet",
+      "n": 2000,
+      "tasks": {
+        "test-clean": {
+          "n": 1000,
+          "parsers": [
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "wer": {
+              "score": 18.73524783634933,
+              "raw": 0.1873524783634933,
+              "n": 1000
+            },
+            "cer": {
+              "score": 16.893622882328636,
+              "raw": 0.16893622882328635,
+              "n": 1000
+            }
+          }
+        },
+        "test-other": {
+          "n": 1000,
+          "parsers": [
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "wer": {
+              "score": 22.503328894806923,
+              "raw": 0.22503328894806923,
+              "n": 1000
+            },
+            "cer": {
+              "score": 19.10334297825089,
+              "raw": 0.1910334297825089,
+              "n": 1000
+            }
+          }
+        }
+      },
+      "rows": {
+        "test-clean": 1000,
+        "test-other": 1000
+      },
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "config": {
+        "benchmark": "LibriSpeech",
+        "source": "LibriSpeech.yaml",
+        "data_files": "test.parquet",
+        "model": {
+          "label": "gemma-4-12B-it",
+          "name": "gemma",
+          "class": "dvpsbench.models.gemma.GemmaModel",
+          "path": "google/gemma-4-12B-it",
+          "base_model": "google/gemma-4-12B-it",
+          "adapter_path": null,
+          "adapter_submodule": null,
+          "bbox_key": "box_2d",
+          "bbox_order": "yxyx",
+          "coordinate_space": "thousandths",
+          "uses_adapter": false,
+          "system_as_content_list": false,
+          "bbox_format": "{'box_2d': [<y1>, <x1>, <y2>, <x2>], 'reason': '<reason>'}",
+          "box_convention": null,
+          "box_instruction": null,
+          "angle_handling": "ignore",
+          "image_min_pixels": null,
+          "image_max_pixels": null,
+          "dtype": null,
+          "backend": "api",
+          "endpoint": {
+            "url": "http://localhost:8000/v1",
+            "max_concurrency": 64,
+            "timeout": 600,
+            "max_retries": 3,
+            "media": "path",
+            "seed": 0
+          },
+          "server": {
+            "id": "google/gemma-4-12B-it",
+            "root": "google/gemma-4-12B-it",
+            "max_model_len": 16384,
+            "owned_by": "vllm",
+            "version": "0.35.0"
+          },
+          "sampling": {
+            "temperature": 0.0,
+            "seed": 0
+          }
+        },
+        "response_format": "json",
+        "dtype": "bfloat16",
+        "batch_size": 8,
+        "max_new_tokens": null,
+        "max_samples": 1000,
+        "random_sample": true,
+        "seed": 0
+      }
+    },
+    "RefCOCOg": {
+      "dataset": "RefCOCOg",
+      "benchmark": "RefCOCOg",
+      "source": "RefCOCOg.yaml",
+      "data_files": "refcocog_val.parquet",
+      "n": 2000,
+      "tasks": {
+        "grounding": {
+          "n": 2000,
+          "parsers": [
+            "bbox"
+          ],
+          "invalid_predictions": 11,
+          "invalid_references": 0,
+          "metrics": {
+            "grounding-accuracy@0.5": {
+              "score": 86.0,
+              "raw": 0.86,
+              "n": 2000
+            },
+            "miou": {
+              "score": 78.71330287431566,
+              "raw": 0.7871330287431566,
+              "n": 2000
+            }
+          }
+        }
+      },
+      "rows": {
+        "grounding": 2000
+      },
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "config": {
+        "benchmark": "RefCOCOg",
+        "source": "RefCOCOg.yaml",
+        "data_files": "refcocog_val.parquet",
+        "model": {
+          "label": "gemma-4-12B-it",
+          "name": "gemma",
+          "class": "dvpsbench.models.gemma.GemmaModel",
+          "path": "google/gemma-4-12B-it",
+          "base_model": "google/gemma-4-12B-it",
+          "adapter_path": null,
+          "adapter_submodule": null,
+          "bbox_key": "box_2d",
+          "bbox_order": "yxyx",
+          "coordinate_space": "thousandths",
+          "uses_adapter": false,
+          "system_as_content_list": false,
+          "bbox_format": "{'box_2d': [<y1>, <x1>, <y2>, <x2>], 'reason': '<reason>'}",
+          "box_convention": null,
+          "box_instruction": null,
+          "angle_handling": "ignore",
+          "image_min_pixels": null,
+          "image_max_pixels": null,
+          "dtype": null,
+          "backend": "api",
+          "endpoint": {
+            "url": "http://localhost:8000/v1",
+            "max_concurrency": 64,
+            "timeout": 600,
+            "max_retries": 3,
+            "media": "path",
+            "seed": 0
+          },
+          "server": {
+            "id": "google/gemma-4-12B-it",
+            "root": "google/gemma-4-12B-it",
+            "max_model_len": 16384,
+            "owned_by": "vllm",
+            "version": "0.35.0"
+          },
+          "sampling": {
+            "temperature": 0.0,
+            "seed": 0
+          }
+        },
+        "response_format": "json",
+        "dtype": "bfloat16",
+        "batch_size": 16,
+        "max_new_tokens": null,
+        "max_samples": 2000,
+        "random_sample": true,
+        "seed": 0
+      }
+    },
+    "RefCOCO": {
+      "dataset": "RefCOCO",
+      "benchmark": "RefCOCO",
+      "source": "RefCOCO.yaml",
+      "data_files": "refcoco_val.parquet",
+      "n": 2000,
+      "tasks": {
+        "grounding": {
+          "n": 2000,
+          "parsers": [
+            "bbox"
+          ],
+          "invalid_predictions": 11,
+          "invalid_references": 0,
+          "metrics": {
+            "grounding-accuracy@0.5": {
+              "score": 82.15,
+              "raw": 0.8215,
+              "n": 2000
+            },
+            "miou": {
+              "score": 75.65935759930471,
+              "raw": 0.7565935759930471,
+              "n": 2000
+            }
+          }
+        }
+      },
+      "rows": {
+        "grounding": 2000
+      },
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "config": {
+        "benchmark": "RefCOCO",
+        "source": "RefCOCO.yaml",
+        "data_files": "refcoco_val.parquet",
+        "model": {
+          "label": "gemma-4-12B-it",
+          "name": "gemma",
+          "class": "dvpsbench.models.gemma.GemmaModel",
+          "path": "google/gemma-4-12B-it",
+          "base_model": "google/gemma-4-12B-it",
+          "adapter_path": null,
+          "adapter_submodule": null,
+          "bbox_key": "box_2d",
+          "bbox_order": "yxyx",
+          "coordinate_space": "thousandths",
+          "uses_adapter": false,
+          "system_as_content_list": false,
+          "bbox_format": "{'box_2d': [<y1>, <x1>, <y2>, <x2>], 'reason': '<reason>'}",
+          "box_convention": null,
+          "box_instruction": null,
+          "angle_handling": "ignore",
+          "image_min_pixels": null,
+          "image_max_pixels": null,
+          "dtype": null,
+          "backend": "api",
+          "endpoint": {
+            "url": "http://localhost:8000/v1",
+            "max_concurrency": 64,
+            "timeout": 600,
+            "max_retries": 3,
+            "media": "path",
+            "seed": 0
+          },
+          "server": {
+            "id": "google/gemma-4-12B-it",
+            "root": "google/gemma-4-12B-it",
+            "max_model_len": 16384,
+            "owned_by": "vllm",
+            "version": "0.35.0"
+          },
+          "sampling": {
+            "temperature": 0.0,
+            "seed": 0
+          }
+        },
+        "response_format": "json",
+        "dtype": "bfloat16",
+        "batch_size": 16,
+        "max_new_tokens": null,
+        "max_samples": 2000,
+        "random_sample": true,
+        "seed": 0
+      }
+    },
+    "MMAU": {
+      "dataset": "MMAU",
+      "benchmark": "MMAU",
+      "source": "MMAU.yaml",
+      "data_files": "test_mini.parquet",
+      "n": 1000,
+      "tasks": {
+        "multiple-choice": {
+          "n": 1000,
+          "parsers": [
+            "choice"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "accuracy": {
+              "score": 66.60000000000001,
+              "raw": 0.666,
+              "n": 1000,
+              "details": {
+                "n_scored": 1000,
+                "skipped_references": 0,
+                "invalid_predictions": 0
+              }
+            },
+            "majority-accuracy": {
+              "score": 39.5,
+              "raw": 0.395,
+              "n": 1000,
+              "details": {
+                "answer": "a",
+                "n_scored": 1000,
+                "skipped_references": 0
+              }
+            }
+          }
+        }
+      },
+      "rows": {
+        "multiple-choice": 1000
+      },
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "config": {
+        "benchmark": "MMAU",
+        "source": "MMAU.yaml",
+        "data_files": "test_mini.parquet",
+        "model": {
+          "label": "gemma-4-12B-it",
+          "name": "gemma",
+          "class": "dvpsbench.models.gemma.GemmaModel",
+          "path": "google/gemma-4-12B-it",
+          "base_model": "google/gemma-4-12B-it",
+          "adapter_path": null,
+          "adapter_submodule": null,
+          "bbox_key": "box_2d",
+          "bbox_order": "yxyx",
+          "coordinate_space": "thousandths",
+          "uses_adapter": false,
+          "system_as_content_list": false,
+          "bbox_format": "{'box_2d': [<y1>, <x1>, <y2>, <x2>], 'reason': '<reason>'}",
+          "box_convention": null,
+          "box_instruction": null,
+          "angle_handling": "ignore",
+          "image_min_pixels": null,
+          "image_max_pixels": null,
+          "dtype": null,
+          "backend": "api",
+          "endpoint": {
+            "url": "http://localhost:8000/v1",
+            "max_concurrency": 64,
+            "timeout": 600,
+            "max_retries": 3,
+            "media": "path",
+            "seed": 0
+          },
+          "server": {
+            "id": "google/gemma-4-12B-it",
+            "root": "google/gemma-4-12B-it",
+            "max_model_len": 16384,
+            "owned_by": "vllm",
+            "version": "0.35.0"
+          },
+          "sampling": {
+            "temperature": 0.0,
+            "seed": 0
+          }
+        },
+        "response_format": "json",
+        "dtype": "bfloat16",
+        "batch_size": 8,
+        "max_new_tokens": null,
+        "max_samples": null,
+        "random_sample": true,
+        "seed": 0
+      }
+    },
+    "MMBench": {
+      "dataset": "MMBench",
+      "benchmark": "MMBench",
+      "source": "MMBench.yaml",
+      "data_files": "dev.parquet",
+      "n": 4329,
+      "tasks": {
+        "multiple-choice": {
+          "n": 4329,
+          "parsers": [
+            "choice"
+          ],
+          "invalid_predictions": 40,
+          "invalid_references": 0,
+          "metrics": {
+            "accuracy": {
+              "score": 88.28828828828829,
+              "raw": 0.8828828828828829,
+              "n": 4329,
+              "details": {
+                "n_scored": 4329,
+                "skipped_references": 0,
+                "invalid_predictions": 40
+              }
+            },
+            "majority-accuracy": {
+              "score": 26.634326634326634,
+              "raw": 0.2663432663432663,
+              "n": 4329,
+              "details": {
+                "answer": "b",
+                "n_scored": 4329,
+                "skipped_references": 0
+              }
+            }
+          }
+        }
+      },
+      "rows": {
+        "multiple-choice": 4329
+      },
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "config": {
+        "benchmark": "MMBench",
+        "source": "MMBench.yaml",
+        "data_files": "dev.parquet",
+        "model": {
+          "label": "gemma-4-12B-it",
+          "name": "gemma",
+          "class": "dvpsbench.models.gemma.GemmaModel",
+          "path": "google/gemma-4-12B-it",
+          "base_model": "google/gemma-4-12B-it",
+          "adapter_path": null,
+          "adapter_submodule": null,
+          "bbox_key": "box_2d",
+          "bbox_order": "yxyx",
+          "coordinate_space": "thousandths",
+          "uses_adapter": false,
+          "system_as_content_list": false,
+          "bbox_format": "{'box_2d': [<y1>, <x1>, <y2>, <x2>], 'reason': '<reason>'}",
+          "box_convention": null,
+          "box_instruction": null,
+          "angle_handling": "ignore",
+          "image_min_pixels": null,
+          "image_max_pixels": null,
+          "dtype": null,
+          "backend": "api",
+          "endpoint": {
+            "url": "http://localhost:8000/v1",
+            "max_concurrency": 64,
+            "timeout": 600,
+            "max_retries": 3,
+            "media": "path",
+            "seed": 0
+          },
+          "server": {
+            "id": "google/gemma-4-12B-it",
+            "root": "google/gemma-4-12B-it",
+            "max_model_len": 16384,
+            "owned_by": "vllm",
+            "version": "0.35.0"
+          },
+          "sampling": {
+            "temperature": 0.0,
+            "seed": 0
+          }
+        },
+        "response_format": "json",
+        "dtype": "bfloat16",
+        "batch_size": 16,
+        "max_new_tokens": null,
+        "max_samples": null,
+        "random_sample": true,
+        "seed": 0
+      }
+    },
+    "LipCrops-audio": {
+      "dataset": "LipCrops-audio",
+      "benchmark": "LipCrops-audio",
+      "source": "LipCrops-audio.yaml",
+      "data_files": "audio_eval.parquet",
+      "n": 2298,
+      "tasks": {
+        "lipreading": {
+          "n": 2298,
+          "parsers": [
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "wer": {
+              "score": 321.6393054147632,
+              "raw": 3.216393054147632,
+              "n": 2298
+            },
+            "cer": {
+              "score": 324.0234638323115,
+              "raw": 3.2402346383231153,
+              "n": 2298
+            },
+            "word-recall": {
+              "score": 53.2313484906331,
+              "raw": 0.532313484906331,
+              "n": 2298,
+              "details": {
+                "shared": 40434,
+                "reference_words": 75959,
+                "prediction_words": 268560,
+                "utterances": 2297,
+                "utterances_half_recalled": 1234,
+                "content_words": false
+              }
+            },
+            "word-precision": {
+              "score": 15.055853440571939,
+              "raw": 0.1505585344057194,
+              "n": 2298,
+              "details": {
+                "shared": 40434,
+                "reference_words": 75959,
+                "prediction_words": 268560,
+                "utterances": 2297,
+                "utterances_half_recalled": 1234,
+                "content_words": false
+              }
+            },
+            "word-f1": {
+              "score": 23.47272574226675,
+              "raw": 0.2347272574226675,
+              "n": 2298,
+              "details": {
+                "shared": 40434,
+                "reference_words": 75959,
+                "prediction_words": 268560,
+                "utterances": 2297,
+                "utterances_half_recalled": 1234,
+                "content_words": false
+              }
+            },
+            "utterance-recall": {
+              "score": 53.7411500520643,
+              "raw": 0.537411500520643,
+              "n": 2298,
+              "details": {
+                "shared": 40434,
+                "reference_words": 75959,
+                "prediction_words": 268560,
+                "utterances": 2297,
+                "utterances_half_recalled": 1234,
+                "content_words": false
+              }
+            },
+            "utterance-recall@0.5": {
+              "score": 53.72224640835873,
+              "raw": 0.5372224640835873,
+              "n": 2298,
+              "details": {
+                "shared": 40434,
+                "reference_words": 75959,
+                "prediction_words": 268560,
+                "utterances": 2297,
+                "utterances_half_recalled": 1234,
+                "content_words": false
+              }
+            },
+            "content-word-recall": {
+              "score": 45.40169014084507,
+              "raw": 0.4540169014084507,
+              "n": 2298,
+              "details": {
+                "shared": 20147,
+                "reference_words": 44375,
+                "prediction_words": 167797,
+                "utterances": 2293,
+                "utterances_half_recalled": 946,
+                "content_words": true
+              }
+            },
+            "content-word-precision": {
+              "score": 12.006770085281621,
+              "raw": 0.1200677008528162,
+              "n": 2298,
+              "details": {
+                "shared": 20147,
+                "reference_words": 44375,
+                "prediction_words": 167797,
+                "utterances": 2293,
+                "utterances_half_recalled": 946,
+                "content_words": true
+              }
+            },
+            "content-word-f1": {
+              "score": 18.991195822257414,
+              "raw": 0.18991195822257415,
+              "n": 2298,
+              "details": {
+                "shared": 20147,
+                "reference_words": 44375,
+                "prediction_words": 167797,
+                "utterances": 2293,
+                "utterances_half_recalled": 946,
+                "content_words": true
+              }
+            }
+          }
+        }
+      },
+      "rows": {
+        "lipreading": 2298
+      },
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "config": {
+        "benchmark": "LipCrops-audio",
+        "source": "LipCrops-audio.yaml",
+        "data_files": "audio_eval.parquet",
+        "model": {
+          "label": "gemma-4-12B-it",
+          "name": "gemma",
+          "class": "dvpsbench.models.gemma.GemmaModel",
+          "path": "google/gemma-4-12B-it",
+          "base_model": "google/gemma-4-12B-it",
+          "adapter_path": null,
+          "adapter_submodule": null,
+          "bbox_key": "box_2d",
+          "bbox_order": "yxyx",
+          "coordinate_space": "thousandths",
+          "uses_adapter": false,
+          "system_as_content_list": false,
+          "bbox_format": "{'box_2d': [<y1>, <x1>, <y2>, <x2>], 'reason': '<reason>'}",
+          "box_convention": null,
+          "box_instruction": null,
+          "angle_handling": "ignore",
+          "image_min_pixels": null,
+          "image_max_pixels": null,
+          "dtype": null,
+          "backend": "api",
+          "endpoint": {
+            "url": "http://localhost:8000/v1",
+            "max_concurrency": 64,
+            "timeout": 600,
+            "max_retries": 3,
+            "media": "path",
+            "seed": 0
+          },
+          "server": {
+            "id": "google/gemma-4-12B-it",
+            "root": "google/gemma-4-12B-it",
+            "max_model_len": 16384,
+            "owned_by": "vllm",
+            "version": "0.35.0"
+          },
+          "sampling": {
+            "temperature": 0.0,
+            "seed": 0
+          }
+        },
+        "response_format": "json",
+        "dtype": "bfloat16",
+        "batch_size": 8,
+        "max_new_tokens": null,
+        "max_samples": null,
+        "random_sample": true,
+        "seed": 0
+      }
+    },
+    "LipCrops": {
+      "dataset": "LipCrops",
+      "benchmark": "LipCrops",
+      "source": "LipCrops.yaml",
+      "data_files": "av_eval.parquet",
+      "n": 2298,
+      "tasks": {
+        "lipreading": {
+          "n": 2298,
+          "parsers": [
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "wer": {
+              "score": 116.85777853842205,
+              "raw": 1.1685777853842205,
+              "n": 2298
+            },
+            "cer": {
+              "score": 102.75525987444448,
+              "raw": 1.0275525987444447,
+              "n": 2298
+            },
+            "word-recall": {
+              "score": 64.42159586092498,
+              "raw": 0.6442159586092497,
+              "n": 2298,
+              "details": {
+                "shared": 48934,
+                "reference_words": 75959,
+                "prediction_words": 127188,
+                "utterances": 2297,
+                "utterances_half_recalled": 1177,
+                "content_words": false
+              }
+            },
+            "word-precision": {
+              "score": 38.47375538572821,
+              "raw": 0.38473755385728214,
+              "n": 2298,
+              "details": {
+                "shared": 48934,
+                "reference_words": 75959,
+                "prediction_words": 127188,
+                "utterances": 2297,
+                "utterances_half_recalled": 1177,
+                "content_words": false
+              }
+            },
+            "word-f1": {
+              "score": 48.17595140464787,
+              "raw": 0.4817595140464787,
+              "n": 2298,
+              "details": {
+                "shared": 48934,
+                "reference_words": 75959,
+                "prediction_words": 127188,
+                "utterances": 2297,
+                "utterances_half_recalled": 1177,
+                "content_words": false
+              }
+            },
+            "utterance-recall": {
+              "score": 53.76966946675894,
+              "raw": 0.5376966946675894,
+              "n": 2298,
+              "details": {
+                "shared": 48934,
+                "reference_words": 75959,
+                "prediction_words": 127188,
+                "utterances": 2297,
+                "utterances_half_recalled": 1177,
+                "content_words": false
+              }
+            },
+            "utterance-recall@0.5": {
+              "score": 51.24074880278624,
+              "raw": 0.5124074880278624,
+              "n": 2298,
+              "details": {
+                "shared": 48934,
+                "reference_words": 75959,
+                "prediction_words": 127188,
+                "utterances": 2297,
+                "utterances_half_recalled": 1177,
+                "content_words": false
+              }
+            },
+            "content-word-recall": {
+              "score": 59.797183098591546,
+              "raw": 0.5979718309859154,
+              "n": 2298,
+              "details": {
+                "shared": 26535,
+                "reference_words": 44375,
+                "prediction_words": 71096,
+                "utterances": 2293,
+                "utterances_half_recalled": 1098,
+                "content_words": true
+              }
+            },
+            "content-word-precision": {
+              "score": 37.32277483965343,
+              "raw": 0.3732277483965343,
+              "n": 2298,
+              "details": {
+                "shared": 26535,
+                "reference_words": 44375,
+                "prediction_words": 71096,
+                "utterances": 2293,
+                "utterances_half_recalled": 1098,
+                "content_words": true
+              }
+            },
+            "content-word-f1": {
+              "score": 45.95959158576613,
+              "raw": 0.45959591585766124,
+              "n": 2298,
+              "details": {
+                "shared": 26535,
+                "reference_words": 44375,
+                "prediction_words": 71096,
+                "utterances": 2293,
+                "utterances_half_recalled": 1098,
+                "content_words": true
+              }
+            }
+          }
+        }
+      },
+      "rows": {
+        "lipreading": 2298
+      },
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "config": {
+        "benchmark": "LipCrops",
+        "source": "LipCrops.yaml",
+        "data_files": "av_eval.parquet",
+        "model": {
+          "label": "gemma-4-12B-it",
+          "name": "gemma",
+          "class": "dvpsbench.models.gemma.GemmaModel",
+          "path": "google/gemma-4-12B-it",
+          "base_model": "google/gemma-4-12B-it",
+          "adapter_path": null,
+          "adapter_submodule": null,
+          "bbox_key": "box_2d",
+          "bbox_order": "yxyx",
+          "coordinate_space": "thousandths",
+          "uses_adapter": false,
+          "system_as_content_list": false,
+          "bbox_format": "{'box_2d': [<y1>, <x1>, <y2>, <x2>], 'reason': '<reason>'}",
+          "box_convention": null,
+          "box_instruction": null,
+          "angle_handling": "ignore",
+          "image_min_pixels": null,
+          "image_max_pixels": null,
+          "dtype": null,
+          "backend": "api",
+          "endpoint": {
+            "url": "http://localhost:8000/v1",
+            "max_concurrency": 64,
+            "timeout": 600,
+            "max_retries": 3,
+            "media": "path",
+            "seed": 0
+          },
+          "server": {
+            "id": "google/gemma-4-12B-it",
+            "root": "google/gemma-4-12B-it",
+            "max_model_len": 16384,
+            "owned_by": "vllm",
+            "version": "0.35.0"
+          },
+          "sampling": {
+            "temperature": 0.0,
+            "seed": 0
+          }
+        },
+        "response_format": "json",
+        "dtype": "bfloat16",
+        "batch_size": 8,
+        "max_new_tokens": null,
+        "max_samples": null,
+        "random_sample": true,
+        "seed": 0
+      }
     }
   }
 }
