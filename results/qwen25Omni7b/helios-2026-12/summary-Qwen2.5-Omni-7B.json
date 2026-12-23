@@ -1,0 +1,38 @@
+{
+  "model": "Qwen2.5-Omni-7B",
+  "datasets": {
+    "LipCrops": {
+      "dataset": "LipCrops",
+      "spec": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/src/eval/configs/LipCrops.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/lipcrops_180hours/video/av_eval.parquet",
+      "n": 2298,
+      "score": 21.35362498189813,
+      "score_micro": 21.35362498189813,
+      "tasks": {
+        "lipreading": {
+          "n": 2298,
+          "parser": "text",
+          "primary_metric": "wer",
+          "score": 21.35362498189813,
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "word-f1": {
+              "score": 87.28911873645959,
+              "raw": 0.8728911873645958,
+              "n": 2298,
+              "details": {
+                "shared": 62451,
+                "reference_words": 75959,
+                "prediction_words": 67131,
+                "utterances": 2297,
+                "utterances_half_recalled": 1945,
+                "content_words": false
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

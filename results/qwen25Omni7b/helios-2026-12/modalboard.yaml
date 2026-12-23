@@ -1,0 +1,11 @@
+model: dvps:qwen25Omni7b
+checkpoint: Qwen/Qwen2.5-Omni-7B
+revision: null
+source: dvpsbench
+reference: https://huggingface.co/Qwen/Qwen2.5-Omni-7B
+evaluated_on: '2026-12-23'
+public: true
+files:
+- path: summary-Qwen2.5-Omni-7B.json
+  harness: dvpsbench
+notes: DVPSBench runs on Helios for cells the model card does not report.

@@ -4,9 +4,16 @@
     "Aya": {
       "dataset": "Aya",
       "benchmark": "Aya",
-      "source": "dvpsbench/benchmarks/Aya.yaml",
-      "data_files": null,
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/Aya.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/Aya/sharegpt/test.parquet",
       "n": 1750,
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
       "tasks": {
         "instruction following": {
           "n": 1750,
@@ -23,24 +30,21 @@
             }
           }
         }
-      },
-      "rows": {
-        "instruction following": 1750
-      },
+      }
+    },
+    "BigEarthNet.txt": {
+      "dataset": "BigEarthNet.txt",
+      "benchmark": "BigEarthNet.txt",
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/BigEarthNet.txt.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/BigEarthNet.txt/sharegpt-rgb/bench.parquet",
+      "n": 12552,
       "response_format": "json",
       "model": {
         "label": "gemma-4-12B-it",
         "name": "gemma",
         "class": "dvpsbench.models.gemma.GemmaModel",
         "uses_adapter": false
-      }
-    },
-    "BigEarthNet.txt": {
-      "dataset": "BigEarthNet.txt",
-      "benchmark": "BigEarthNet.txt",
-      "source": "dvpsbench/benchmarks/BigEarthNet.txt.yaml",
-      "data_files": null,
-      "n": 12552,
+      },
       "tasks": {
         "captioning": {
           "n": 970,
@@ -119,27 +123,21 @@
             }
           }
         }
-      },
-      "rows": {
-        "binary": 5000,
-        "bounding box": 1582,
-        "captioning": 970,
-        "mcq": 5000
-      },
+      }
+    },
+    "ECG-Instruct-PTBXL": {
+      "dataset": "ECG-Instruct-PTBXL",
+      "benchmark": "ECG-Instruct-PTBXL",
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/ECG-Instruct-PTBXL.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/ECG-Instruct/ptbxl_test.parquet",
+      "n": 12997,
       "response_format": "json",
       "model": {
         "label": "gemma-4-12B-it",
         "name": "gemma",
         "class": "dvpsbench.models.gemma.GemmaModel",
         "uses_adapter": false
-      }
-    },
-    "ECG-Instruct-PTBXL": {
-      "dataset": "ECG-Instruct-PTBXL",
-      "benchmark": "ECG-Instruct-PTBXL",
-      "source": "dvpsbench/benchmarks/ECG-Instruct-PTBXL.yaml",
-      "data_files": null,
-      "n": 12997,
+      },
       "tasks": {
         "multiple-choice": {
           "n": 4405,
@@ -247,26 +245,21 @@
             }
           }
         }
-      },
-      "rows": {
-        "diagnosis": 5000,
-        "multiple-choice": 4405,
-        "open": 3189
-      },
+      }
+    },
+    "ECG-QA-PTBXL": {
+      "dataset": "ECG-QA-PTBXL",
+      "benchmark": "ECG-QA-PTBXL",
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/ECG-QA-PTBXL.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/ECG-QA/ptbxl_paraphrased_test.parquet",
+      "n": 30892,
       "response_format": "json",
       "model": {
         "label": "gemma-4-12B-it",
         "name": "gemma",
         "class": "dvpsbench.models.gemma.GemmaModel",
         "uses_adapter": false
-      }
-    },
-    "ECG-QA-PTBXL": {
-      "dataset": "ECG-QA-PTBXL",
-      "benchmark": "ECG-QA-PTBXL",
-      "source": "dvpsbench/benchmarks/ECG-QA-PTBXL.yaml",
-      "data_files": null,
-      "n": 30892,
+      },
       "tasks": {
         "single-verify": {
           "n": 5000,
@@ -343,28 +336,21 @@
             }
           }
         }
-      },
-      "rows": {
-        "single-verify": 5000,
-        "single-choose": 5000,
-        "single-query": 5000,
-        "comparison-consecutive-verify": 4230,
-        "comparison-irrelevant-verify": 5000
-      },
+      }
+    },
+    "LNQA": {
+      "dataset": "LNQA",
+      "benchmark": "LNQA",
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/LNQA.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/LNQA/sharegpt/test.parquet",
+      "n": 5000,
       "response_format": "json",
       "model": {
         "label": "gemma-4-12B-it",
         "name": "gemma",
         "class": "dvpsbench.models.gemma.GemmaModel",
         "uses_adapter": false
-      }
-    },
-    "LNQA": {
-      "dataset": "LNQA",
-      "benchmark": "LNQA",
-      "source": "dvpsbench/benchmarks/LNQA.yaml",
-      "data_files": null,
-      "n": 5000,
+      },
       "tasks": {
         "vqa": {
           "n": 5000,
@@ -390,24 +376,273 @@
             }
           }
         }
-      },
-      "rows": {
-        "vqa": 5000
-      },
+      }
+    },
+    "LibriSpeech": {
+      "dataset": "LibriSpeech",
+      "benchmark": "LibriSpeech",
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/LibriSpeech.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/LibriSpeech/sharegpt/test.parquet",
+      "n": 2000,
       "response_format": "json",
       "model": {
         "label": "gemma-4-12B-it",
         "name": "gemma",
         "class": "dvpsbench.models.gemma.GemmaModel",
         "uses_adapter": false
+      },
+      "tasks": {
+        "test-clean": {
+          "n": 1000,
+          "parsers": [
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "wer": {
+              "score": 18.73524783634933,
+              "raw": 0.1873524783634933,
+              "n": 1000
+            }
+          }
+        },
+        "test-other": {
+          "n": 1000,
+          "parsers": [
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "wer": {
+              "score": 22.503328894806923,
+              "raw": 0.22503328894806923,
+              "n": 1000
+            }
+          }
+        }
+      }
+    },
+    "LipCrops": {
+      "dataset": "LipCrops",
+      "benchmark": "LipCrops",
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/LipCrops.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/lipcrops_180hours/video/av_eval.parquet",
+      "n": 2298,
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "tasks": {
+        "lipreading": {
+          "n": 2298,
+          "parsers": [
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "wer": {
+              "score": 116.85777853842205,
+              "raw": 1.1685777853842205,
+              "n": 2298
+            },
+            "cer": {
+              "score": 102.75525987444448,
+              "raw": 1.0275525987444447,
+              "n": 2298
+            },
+            "word-f1": {
+              "score": 48.17595140464787,
+              "raw": 0.4817595140464787,
+              "n": 2298,
+              "details": {
+                "shared": 48934,
+                "reference_words": 75959,
+                "prediction_words": 127188,
+                "utterances": 2297,
+                "utterances_half_recalled": 1177,
+                "content_words": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "LipCrops-audio": {
+      "dataset": "LipCrops-audio",
+      "benchmark": "LipCrops-audio",
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/LipCrops-audio.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/lipcrops_180hours/video/audio_eval.parquet",
+      "n": 2298,
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "tasks": {
+        "lipreading": {
+          "n": 2298,
+          "parsers": [
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "wer": {
+              "score": 321.6393054147632,
+              "raw": 3.216393054147632,
+              "n": 2298
+            },
+            "cer": {
+              "score": 324.0234638323115,
+              "raw": 3.2402346383231153,
+              "n": 2298
+            },
+            "word-f1": {
+              "score": 23.47272574226675,
+              "raw": 0.2347272574226675,
+              "n": 2298,
+              "details": {
+                "shared": 40434,
+                "reference_words": 75959,
+                "prediction_words": 268560,
+                "utterances": 2297,
+                "utterances_half_recalled": 1234,
+                "content_words": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "MMAU": {
+      "dataset": "MMAU",
+      "benchmark": "MMAU",
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/MMAU.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/MMAU/sharegpt/test_mini.parquet",
+      "n": 1000,
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "tasks": {
+        "multiple-choice": {
+          "n": 1000,
+          "parsers": [
+            "choice"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "accuracy": {
+              "score": 66.60000000000001,
+              "raw": 0.666,
+              "n": 1000,
+              "details": {
+                "n_scored": 1000,
+                "skipped_references": 0,
+                "invalid_predictions": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "MMBench": {
+      "dataset": "MMBench",
+      "benchmark": "MMBench",
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/MMBench.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/MMBench/sharegpt/dev.parquet",
+      "n": 4329,
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "tasks": {
+        "multiple-choice": {
+          "n": 4329,
+          "parsers": [
+            "choice"
+          ],
+          "invalid_predictions": 40,
+          "invalid_references": 0,
+          "metrics": {
+            "accuracy": {
+              "score": 88.28828828828829,
+              "raw": 0.8828828828828829,
+              "n": 4329,
+              "details": {
+                "n_scored": 4329,
+                "skipped_references": 0,
+                "invalid_predictions": 40
+              }
+            }
+          }
+        }
+      }
+    },
+    "MMMU": {
+      "dataset": "MMMU",
+      "benchmark": "MMMU",
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/MMMU.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/MMMU/sharegpt/validation.parquet",
+      "n": 900,
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "tasks": {
+        "multiple-choice": {
+          "n": 847,
+          "parsers": [
+            "choice"
+          ],
+          "invalid_predictions": 331,
+          "invalid_references": 0,
+          "metrics": {
+            "accuracy": {
+              "score": 40.85005903187721,
+              "raw": 0.4085005903187721,
+              "n": 847,
+              "details": {
+                "n_scored": 847,
+                "skipped_references": 0,
+                "invalid_predictions": 331
+              }
+            }
+          }
+        }
       }
     },
     "MnM2": {
       "dataset": "MnM2",
       "benchmark": "MnM2",
-      "source": "dvpsbench/benchmarks/MnM2.yaml",
-      "data_files": null,
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/MnM2.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/MnM2/sharegpt/test.parquet",
       "n": 9280,
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
       "tasks": {
         "view": {
           "n": 1920,
@@ -503,28 +738,57 @@
             }
           }
         }
-      },
-      "rows": {
-        "view": 1920,
-        "presence-lv-cavity": 1905,
-        "presence-rv-cavity": 1615,
-        "structures": 1920,
-        "caption": 1920
-      },
+      }
+    },
+    "OmniBench": {
+      "dataset": "OmniBench",
+      "benchmark": "OmniBench",
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/OmniBench.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/OmniBench/sharegpt/test.parquet",
+      "n": 1142,
       "response_format": "json",
       "model": {
         "label": "gemma-4-12B-it",
         "name": "gemma",
         "class": "dvpsbench.models.gemma.GemmaModel",
         "uses_adapter": false
+      },
+      "tasks": {
+        "multiple-choice": {
+          "n": 1142,
+          "parsers": [
+            "choice"
+          ],
+          "invalid_predictions": 14,
+          "invalid_references": 0,
+          "metrics": {
+            "accuracy": {
+              "score": 43.52014010507881,
+              "raw": 0.4352014010507881,
+              "n": 1142,
+              "details": {
+                "n_scored": 1142,
+                "skipped_references": 0,
+                "invalid_predictions": 14
+              }
+            }
+          }
+        }
       }
     },
     "RSVQA-HR": {
       "dataset": "RSVQA-HR",
       "benchmark": "RSVQA-HR",
-      "source": "dvpsbench/benchmarks/RSVQA-HR.yaml",
-      "data_files": null,
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/RSVQA-HR.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/RSVQA-HR/rsvqa-hr_sharegpt/test.parquet",
       "n": 20000,
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
       "tasks": {
         "presence": {
           "n": 5000,
@@ -600,27 +864,114 @@
             }
           }
         }
-      },
-      "rows": {
-        "comparison": 5000,
-        "presence": 5000,
-        "count": 5000,
-        "area": 5000
-      },
+      }
+    },
+    "RefCOCO": {
+      "dataset": "RefCOCO",
+      "benchmark": "RefCOCO",
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/RefCOCO.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/RefCOCO/sharegpt/refcoco_val.parquet",
+      "n": 2000,
       "response_format": "json",
       "model": {
         "label": "gemma-4-12B-it",
         "name": "gemma",
         "class": "dvpsbench.models.gemma.GemmaModel",
         "uses_adapter": false
+      },
+      "tasks": {
+        "grounding": {
+          "n": 2000,
+          "parsers": [
+            "bbox"
+          ],
+          "invalid_predictions": 11,
+          "invalid_references": 0,
+          "metrics": {
+            "grounding-accuracy@0.5": {
+              "score": 82.15,
+              "raw": 0.8215,
+              "n": 2000
+            }
+          }
+        }
+      }
+    },
+    "RefCOCOg": {
+      "dataset": "RefCOCOg",
+      "benchmark": "RefCOCOg",
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/RefCOCOg.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/RefCOCO/sharegpt/refcocog_val.parquet",
+      "n": 2000,
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "tasks": {
+        "grounding": {
+          "n": 2000,
+          "parsers": [
+            "bbox"
+          ],
+          "invalid_predictions": 11,
+          "invalid_references": 0,
+          "metrics": {
+            "grounding-accuracy@0.5": {
+              "score": 86.0,
+              "raw": 0.86,
+              "n": 2000
+            }
+          }
+        }
+      }
+    },
+    "RefCOCOplus": {
+      "dataset": "RefCOCOplus",
+      "benchmark": "RefCOCOplus",
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/RefCOCOplus.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/RefCOCO/sharegpt/refcoco_plus_val.parquet",
+      "n": 2000,
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "tasks": {
+        "grounding": {
+          "n": 2000,
+          "parsers": [
+            "bbox"
+          ],
+          "invalid_predictions": 13,
+          "invalid_references": 0,
+          "metrics": {
+            "grounding-accuracy@0.5": {
+              "score": 69.6,
+              "raw": 0.696,
+              "n": 2000
+            }
+          }
+        }
       }
     },
     "VRSBench-Caption": {
       "dataset": "VRSBench-Caption",
       "benchmark": "VRSBench-Caption",
-      "source": "dvpsbench/benchmarks/VRSBench-Caption.yaml",
-      "data_files": null,
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/VRSBench-Caption.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/VRSBench/sharegpt/bench/caption",
       "n": 5000,
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
       "tasks": {
         "captioning": {
           "n": 5000,
@@ -647,24 +998,21 @@
             }
           }
         }
-      },
-      "rows": {
-        "captioning": 5000
-      },
+      }
+    },
+    "VRSBench-Grounding": {
+      "dataset": "VRSBench-Grounding",
+      "benchmark": "VRSBench-Grounding",
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/VRSBench-Grounding.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/VRSBench/sharegpt/bench/referring",
+      "n": 5000,
       "response_format": "json",
       "model": {
         "label": "gemma-4-12B-it",
         "name": "gemma",
         "class": "dvpsbench.models.gemma.GemmaModel",
         "uses_adapter": false
-      }
-    },
-    "VRSBench-Grounding": {
-      "dataset": "VRSBench-Grounding",
-      "benchmark": "VRSBench-Grounding",
-      "source": "dvpsbench/benchmarks/VRSBench-Grounding.yaml",
-      "data_files": null,
-      "n": 5000,
+      },
       "tasks": {
         "grounding": {
           "n": 5000,
@@ -686,24 +1034,21 @@
             }
           }
         }
-      },
-      "rows": {
-        "grounding": 5000
-      },
+      }
+    },
+    "VRSBench-VQA": {
+      "dataset": "VRSBench-VQA",
+      "benchmark": "VRSBench-VQA",
+      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/VRSBench-VQA.yaml",
+      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/VRSBench/sharegpt/bench/vqa",
+      "n": 5000,
       "response_format": "json",
       "model": {
         "label": "gemma-4-12B-it",
         "name": "gemma",
         "class": "dvpsbench.models.gemma.GemmaModel",
         "uses_adapter": false
-      }
-    },
-    "VRSBench-VQA": {
-      "dataset": "VRSBench-VQA",
-      "benchmark": "VRSBench-VQA",
-      "source": "dvpsbench/benchmarks/VRSBench-VQA.yaml",
-      "data_files": null,
-      "n": 5000,
+      },
       "tasks": {
         "vqa": {
           "n": 5000,
@@ -721,16 +1066,6 @@
             }
           }
         }
-      },
-      "rows": {
-        "vqa": 5000
-      },
-      "response_format": "json",
-      "model": {
-        "label": "gemma-4-12B-it",
-        "name": "gemma",
-        "class": "dvpsbench.models.gemma.GemmaModel",
-        "uses_adapter": false
       }
     },
     "RefCOCOplus": {
