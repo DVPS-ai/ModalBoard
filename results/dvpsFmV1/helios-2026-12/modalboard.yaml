@@ -1,0 +1,11 @@
+model: dvps:dvpsFmV1
+checkpoint: dvps/dvps-fm-v1
+revision: null
+source: dvpsbench
+reference: https://huggingface.co/dvps/dvps-fm-v1
+evaluated_on: '2026-12-28'
+public: true
+files:
+- path: summary-DVPS-FM-v1.json
+  harness: dvpsbench
+notes: Full-split general benchmarks (RefCOCO, LibriSpeech, MMBench, etc.) from DVPSBench runs on Helios, merged with model-card scores.

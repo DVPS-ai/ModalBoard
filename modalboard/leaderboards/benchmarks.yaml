@@ -187,6 +187,23 @@ benchmarks:
       - {row: "LipCrops, audio"}
       - {row: "LipCrops, Auto-AVSR audio only", dataset: LipCrops-autoavsr-audio}
 
+  - id: lipcrops-video
+    name: LipCrops, video only
+    domain: language-communication
+    description: Lip-reading from silent lip-region video only, without any audio.
+    modalities: [dvps:Video]
+    datasets:
+      - {name: LipCrops-video, input: Lip-region video}
+      - {name: LipCrops-autoavsr-video, input: Lip-region video}
+    task_types: {lipreading: speech-recognition}
+    metrics:
+      - {task: lipreading, metric: wer, label: WER}
+      - {task: lipreading, metric: cer, label: CER}
+      - {task: lipreading, metric: word-f1, label: Word F1}
+    card:
+      - {row: "LipCrops, video only", dataset: LipCrops-video}
+      - {row: "LipCrops, Auto-AVSR video only", dataset: LipCrops-autoavsr-video}
+
   - id: lipcrops-av
     name: LipCrops, audio + video
     domain: language-communication
