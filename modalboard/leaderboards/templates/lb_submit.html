@@ -1,0 +1,76 @@
+{% extends "lb_base.html" %}
+{% block title %}Submit scores{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ site_root }}index.html">Leaderboards</a> /</p>
+<h1>Submit scores</h1>
+<p class="lead">Add your model's scores to the leaderboard by running <a href="https://github.com/DVPS-ai/DVPSBench">DVPSBench</a> and opening a pull request.</p>
+
+<h2>1. Run DVPSBench</h2>
+<p>Install DVPSBench and run your model on the benchmarks you want to submit scores for. Each run produces a summary JSON file per benchmark.</p>
+<pre><code>pip install dvpsbench
+dvpsbench run --model &lt;your-model&gt; --benchmark &lt;benchmark&gt;
+dvpsbench score &lt;results-dir&gt;</code></pre>
+<p>See the <a href="https://github.com/DVPS-ai/DVPSBench">DVPSBench documentation</a> for the full list of benchmarks, model configuration, and scoring options.</p>
+
+<h2>2. Add your model to ModalAtlas</h2>
+<p>If your model is not already listed in <a href="{{ site_root }}modalatlas/models.html">ModalAtlas</a>, add an entry to <code>modalatlas/models.yaml</code> with its id, name, checkpoint, input and output modalities. For example:</p>
+<pre><code>  - id: dvps:myModel
+    name: My Model
+    description: A short description of the model.
+    modelType: MultimodalModel
+    checkpoint: my-org/my-model
+    precision: BF16
+    licence: Apache-2.0
+    parameterCount: 7.0
+    inputModalities:
+      - type: dvps:Text
+      - type: dvps:RgbImage
+    outputModalities:
+      - type: dvps:Text</code></pre>
+
+<h2>3. Create a submission folder</h2>
+<p>Place your results under <code>results/&lt;model&gt;/&lt;submission&gt;/</code>, where <code>&lt;model&gt;</code> matches the model folder name (lowerCamelCase of the ModalAtlas id) and <code>&lt;submission&gt;</code> is a short identifier such as <code>helios-2026-12</code>.</p>
+<p>The folder contains:</p>
+<ul>
+  <li>The DVPSBench summary JSON file(s).</li>
+  <li>A <code>modalboard.yaml</code> manifest describing the submission.</li>
+</ul>
+
+<h3>Manifest format</h3>
+<p>The manifest lists the model, the source harness, and the summary files:</p>
+<pre><code>model: dvps:myModel
+checkpoint: my-org/my-model
+source: dvpsbench
+reference: https://huggingface.co/my-org/my-model
+files:
+  - path: summary-my-model.json
+    harness: dvpsbench</code></pre>
+
+<dl class="props">
+  <dt><code>model</code></dt><dd>The ModalAtlas id of the model (must already be in <code>modalatlas/models.yaml</code>).</dd>
+  <dt><code>source</code></dt><dd><code>dvpsbench</code> or <code>lm-eval-harness</code>.</dd>
+  <dt><code>reference</code></dt><dd>A URL to the model checkpoint or paper.</dd>
+  <dt><code>files</code></dt><dd>One entry per summary file, with <code>path</code> (relative to the submission folder) and <code>harness</code>.</dd>
+</dl>
+
+<h2>4. Open a pull request</h2>
+<p>Fork the <a href="https://github.com/DVPS-ai/ModalBoard">ModalBoard repository</a>, commit your submission folder and any ModalAtlas changes, and open a pull request to the <code>dev</code> branch. The CI pipeline validates the atlas and builds the site, so you can verify that the scores appear correctly before merging.</p>
+
+<h2>Summary file format</h2>
+<p>DVPSBench writes one JSON file per benchmark run. The leaderboard reads the top-level <code>model</code> and <code>datasets</code> keys:</p>
+<pre><code>{
+  "model": "My Model",
+  "datasets": {
+    "RSVQA-HR": {
+      "tasks": {
+        "presence": {
+          "metrics": {
+            "accuracy": { "score": 91.88 }
+          }
+        }
+      }
+    }
+  }
+}</code></pre>
+<p>Task and metric keys must match the ones in <a href="https://github.com/DVPS-ai/ModalBoard/blob/dev/modalboard/leaderboards/benchmarks.yaml"><code>benchmarks.yaml</code></a>.</p>
+{% endblock %}

@@ -308,6 +308,8 @@ def build_leaderboard_pages(
         section="overview",
         modality_options=modality_options(atlas, index),
     )
+    render("lb_submit.html", "leaderboards/submit.html", section="submit")
+
     for entry in domains:
         domain = entry["domain"]
         render("lb_domain.html", entry["url"], section=domain.id, entry=entry)

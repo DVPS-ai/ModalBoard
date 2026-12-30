@@ -16,6 +16,7 @@
       </div>
       {% endif %}
       {% endfor %}
+      <a href="{{ site_root }}leaderboards/submit.html"{% if section == "submit" %} class="active"{% endif %}>Submit scores</a>
     </nav>
     <a class="button" href="{{ site_root }}leaderboards/results.csv" download>Download</a>
     <a class="download-help" href="{{ site_root }}leaderboards/results.json">All results · CSV / JSON</a>
