@@ -5,15 +5,13 @@
 <p class="crumbs"><a href="{{ site_root }}index.html">Leaderboards</a> / <a href="{{ site_root }}leaderboards/{{ domain.id }}.html">{{ domain.name }}</a> /</p>
 <h1>{{ bench.name }}</h1>
 <p class="lead">{{ bench.description }}</p>
-{% if not bench.held_out %}
-<p class="warning">Not fully held out: the test split was used to monitor loss during training.</p>
-{% endif %}
 
 <dl class="props">
   {% if bench.links %}
   <dt>Introduced in</dt>
   <dd class="links">{% for link in bench.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</dd>
   {% endif %}
+  <dt>Split</dt><dd><span class="badge muted">{{ bench.split }}</span></dd>
   <dt>Input modalities</dt><dd>{{ lb.modality_chips(bench.modalities) }}</dd>
   <dt>Tasks</dt>
   <dd>
@@ -34,8 +32,8 @@
 {% if not models %}
 <p class="empty">No results yet.</p>
 {% else %}
-{% if table.has_best or reference %}
-<p class="hint">{% if table.has_best %}The best score in each column is in bold.{% endif %}{% if reference %} Small numbers give the difference from {{ atlas.models[reference].name }}.{% endif %}</p>
+{% if table.has_best %}
+<p class="hint">The best score in each column is in bold.</p>
 {% endif %}
 <div class="table-scroll">
 <table class="scores">
@@ -65,7 +63,6 @@
         {%- if cell.score is none -%}<span class="muted">–</span>
         {%- else -%}
           {% if cell.best %}<strong>{{ "%.2f" | format(cell.score) }}</strong>{% else %}{{ "%.2f" | format(cell.score) }}{% endif %}
-          {%- if cell.delta is not none %}<span class="delta {{ 'up' if cell.delta_better else ('down' if cell.delta != 0 else '') }}">{{ "%+.2f" | format(cell.delta) }}</span>{% endif %}
         {%- endif -%}
       </td>
       {% endfor %}

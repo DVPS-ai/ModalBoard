@@ -147,7 +147,7 @@ def modality_options(atlas: Atlas, index: list[dict]) -> list[tuple[str, int]]:
 
 
 def benchmark_table(
-    bench: Benchmark, rows: list[dict], models: list[str], reference: str | None
+    bench: Benchmark, rows: list[dict], models: list[str]
 ) -> dict[str, Any]:
     """One row per model and dataset, one column per listed task and metric.
 
@@ -200,20 +200,13 @@ def benchmark_table(
     table_rows = []
     for model, d in entries:
         own = results[(model, d["name"])]
-        ref = results.get((reference, d["name"]), {}) if model != reference else {}
         cells = []
         for key, column in zip(keys, columns):
             score = own.get(key, {}).get("score")
-            ref_score = ref.get(key, {}).get("score")
-            delta = None
-            if score is not None and ref_score is not None:
-                delta = round(score - ref_score, 2)
             cells.append(
                 {
                     "score": score,
                     "best": score is not None and score == best.get(key),
-                    "delta": delta,
-                    "delta_better": bool(delta) and (delta > 0) == column["higher_is_better"],
                 }
             )
         table_rows.append(
@@ -328,10 +321,7 @@ def build_leaderboard_pages(
                 domain=domain,
                 bench=bench,
                 models=summary["models"],
-                reference=domain.reference_model,
-                table=benchmark_table(
-                    bench, brows, summary["models"], domain.reference_model
-                ),
+                table=benchmark_table(bench, brows, summary["models"]),
                 submissions=[
                     submissions_by_id[s]
                     for s in dict.fromkeys(r["submission"] for r in brows)

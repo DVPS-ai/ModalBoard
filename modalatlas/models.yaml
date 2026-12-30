@@ -60,6 +60,8 @@ models:
       - type: dvps:Video
       - type: dvps:Sentinel1GrdImage
       - type: dvps:Sentinel2L2aImage
+      - type: dvps:Ecg
+      - type: dvps:CardiacMriImage
     outputModalities:
       - type: dvps:Text
   - id: dvps:qwen3Vl8bInstruct

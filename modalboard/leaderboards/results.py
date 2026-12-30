@@ -67,7 +67,6 @@ class Domain:
     id: str
     name: str
     description: str = ""
-    reference_model: str | None = None
     benchmarks: list[Benchmark] = field(default_factory=list)
 
 
@@ -78,7 +77,7 @@ class Benchmark:
     domain: str
     description: str
     harness: str
-    held_out: bool
+    split: str
     datasets: list[dict]
     metrics: list[dict]
     baselines: list[dict]
@@ -135,18 +134,15 @@ def load_config(atlas: Atlas, path: Path = CONFIG_FILE) -> Config:
         _require(entry, ("id", "name"), f"{path.name}: domain")
         if entry["id"] in domains:
             raise ResultsError(f"{path.name}: duplicate domain '{entry['id']}'")
-        ref = entry.get("reference_model")
-        if ref and ref not in atlas.models:
-            raise ResultsError(f"{path.name}: domain '{entry['id']}': unknown model '{ref}'")
         domains[entry["id"]] = Domain(
-            entry["id"], entry["name"], entry.get("description", ""), ref
+            entry["id"], entry["name"], entry.get("description", "")
         )
 
     benchmarks: dict[str, Benchmark] = {}
     by_dataset: dict[tuple[str, str], Benchmark] = {}
     for entry in data.get("benchmarks") or []:
         where = f"{path.name}: benchmark '{entry.get('id')}'"
-        _require(entry, ("id", "name", "domain", "datasets", "metrics", "modalities"), where)
+        _require(entry, ("id", "name", "domain", "split", "datasets", "metrics", "modalities"), where)
         if entry["id"] in benchmarks:
             raise ResultsError(f"{where}: duplicate id")
         if entry["domain"] not in domains:
@@ -190,7 +186,7 @@ def load_config(atlas: Atlas, path: Path = CONFIG_FILE) -> Config:
             domain=entry["domain"],
             description=entry.get("description", ""),
             harness=harness,
-            held_out=entry.get("held_out", True),
+            split=entry["split"],
             datasets=entry["datasets"],
             metrics=entry["metrics"],
             baselines=entry.get("baselines") or [],

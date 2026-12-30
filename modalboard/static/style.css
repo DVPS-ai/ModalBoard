@@ -275,10 +275,6 @@ td p.small { margin: 0.15rem 0 0; }
 a.chip:hover { text-decoration: none; border-color: var(--accent); }
 .note { margin-left: 0.1rem; color: var(--accent); cursor: help; }
 .notes { list-style: none; padding: 0; margin: 0.5rem 0; color: var(--muted); font-size: 0.9rem; }
-.delta { display: block; font-size: 0.75rem; color: var(--muted); }
-.delta.up { color: #2b8a3e; }
-.delta.down { color: #c92a2a; }
-
 .results { list-style: none; padding: 0; }
 .results li { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
 .results .type { margin-right: 0.4rem; }

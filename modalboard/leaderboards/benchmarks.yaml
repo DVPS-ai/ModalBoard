@@ -8,9 +8,10 @@
 # reads it. A result on a dataset with a `note` shows that note.
 #
 # `modalities` are the ModalAtlas modalities of the input data; the text prompt
-# every benchmark has is not listed. `task_types` gives each listed task one of
-# the types below, whose keywords the benchmark search also matches. `links`
-# point to the paper and pages that introduce the benchmark.
+# every benchmark has is not listed. `split` is the data split the scores were
+# computed on (`bench`, `test`, `train`, `val`, ...). `task_types` gives each
+# listed task one of the types below, whose keywords the benchmark search also
+# matches. `links` point to the paper and pages that introduce the benchmark.
 #
 # `card` lists the rows of the DVPS-FM-v1 model card tables that report this
 # benchmark, for `modalboard.leaderboards.card`. A row was run on `dataset`
@@ -69,13 +70,13 @@ domains:
   - id: general
     name: General capabilities
     description: How much of the base model's general text, vision and audio ability survives domain training (forgetting).
-    reference_model: dvps:qwen25Omni7b
 
 benchmarks:
   # ================================ Geo-intelligence ================================ #
   - id: rsvqa-hr
     name: RSVQA-HR
     domain: geo-intelligence
+    split: test
     description: Visual question answering on high-resolution aerial RGB images, by question type.
     modalities: [dvps:RemoteSensingRgbImage]
     links:
@@ -98,6 +99,7 @@ benchmarks:
   - id: vrsbench-vqa
     name: VRSBench-VQA
     domain: geo-intelligence
+    split: bench
     description: Open visual question answering on remote-sensing RGB images.
     modalities: [dvps:RemoteSensingRgbImage]
     links: &vrsbench-links
@@ -114,6 +116,7 @@ benchmarks:
   - id: vrsbench-caption
     name: VRSBench-Caption
     domain: geo-intelligence
+    split: bench
     description: Captioning of remote-sensing RGB images.
     modalities: [dvps:RemoteSensingRgbImage]
     links: *vrsbench-links
@@ -129,6 +132,7 @@ benchmarks:
   - id: vrsbench-grounding
     name: VRSBench-Grounding
     domain: geo-intelligence
+    split: bench
     description: Referring-expression grounding on remote-sensing RGB images, with boxes in percent coordinates.
     modalities: [dvps:RemoteSensingRgbImage]
     links: *vrsbench-links
@@ -143,6 +147,7 @@ benchmarks:
   - id: bigearthnet-txt
     name: BigEarthNet.txt
     domain: geo-intelligence
+    split: bench
     description: Binary and multiple-choice questions, captions and boxes on BigEarthNet Sentinel-1 and Sentinel-2 patches.
     modalities: [dvps:Sentinel1GrdImage, dvps:Sentinel2L2aImage, dvps:RemoteSensingRgbImage]
     links:
@@ -173,6 +178,7 @@ benchmarks:
   - id: lipcrops-audio
     name: LipCrops, audio
     domain: language-communication
+    split: eval
     description: Speech recognition on LipCrops clips, from the audio track alone.
     modalities: [dvps:SpeechAudio]
     datasets:
@@ -190,6 +196,7 @@ benchmarks:
   - id: lipcrops-video
     name: LipCrops, video only
     domain: language-communication
+    split: eval
     description: Lip-reading from silent lip-region video only, without any audio.
     modalities: [dvps:Video]
     datasets:
@@ -207,6 +214,7 @@ benchmarks:
   - id: lipcrops-av
     name: LipCrops, audio + video
     domain: language-communication
+    split: eval
     description: Audio-visual speech recognition on LipCrops clips, from the audio track and the lip-region video.
     modalities: [dvps:SpeechAudio, dvps:Video]
     datasets:
@@ -224,8 +232,8 @@ benchmarks:
   - id: speech2latex-sentences
     name: Speech2LaTeX, sentences
     domain: language-communication
+    split: train
     description: Transcription of spoken sentences containing math into LaTeX.
-    held_out: false
     modalities: [dvps:SpeechAudio]
     links: &speech2latex-links
       - {label: Paper, url: "https://arxiv.org/abs/2508.03542"}
@@ -241,8 +249,8 @@ benchmarks:
   - id: speech2latex-equations
     name: Speech2LaTeX, equations
     domain: language-communication
+    split: train
     description: Transcription of spoken equations into LaTeX.
-    held_out: false
     modalities: [dvps:SpeechAudio]
     links: *speech2latex-links
     datasets:
@@ -256,6 +264,7 @@ benchmarks:
   - id: lnqa
     name: LNQA
     domain: language-communication
+    split: test
     description: Free-form questions about RGB images, answered in natural language.
     modalities: [dvps:RgbImage]
     links:
@@ -272,6 +281,7 @@ benchmarks:
   - id: aya
     name: Aya
     domain: language-communication
+    split: test
     description: Multilingual instruction following.
     modalities: [dvps:Text]
     links:
@@ -289,6 +299,7 @@ benchmarks:
   - id: ecg-instruct-ptbxl
     name: ECG-Instruct PTB-XL
     domain: cardiology
+    split: test
     description: Multiple-choice, diagnosis, open and explained questions on PTB-XL ECG plots.
     modalities: [dvps:Ecg]
     links: &ecg-instruct-links
@@ -320,6 +331,7 @@ benchmarks:
   - id: ecg-instruct-mimic
     name: ECG-Instruct MIMIC
     domain: cardiology
+    split: test
     description: Multiple-choice, diagnosis, open and explained questions on MIMIC-IV-ECG plots.
     modalities: [dvps:Ecg]
     links: *ecg-instruct-links
@@ -344,6 +356,7 @@ benchmarks:
   - id: ecg-qa-ptbxl
     name: ECG-QA PTB-XL
     domain: cardiology
+    split: test
     description: Verify, choose and query questions on single and paired PTB-XL ECG plots.
     modalities: [dvps:Ecg]
     links: &ecg-qa-links
@@ -371,6 +384,7 @@ benchmarks:
   - id: ecg-qa-mimic-iv
     name: ECG-QA MIMIC-IV
     domain: cardiology
+    split: test
     description: Verify, choose and query questions on MIMIC-IV-ECG plots.
     modalities: [dvps:Ecg]
     links: *ecg-qa-links
@@ -392,6 +406,7 @@ benchmarks:
   - id: mnm2
     name: M&Ms-2
     domain: cardiology
+    split: test
     description: View, structure presence, structure listing and captioning on cardiac MRI slices.
     modalities: [dvps:CardiacMriImage]
     links:
@@ -426,6 +441,7 @@ benchmarks:
     name: MMLU-redux
     domain: general
     harness: lm-eval-harness
+    split: test
     description: Re-annotated subset of MMLU, multiple-choice knowledge questions.
     modalities: [dvps:Text]
     links:
@@ -442,6 +458,7 @@ benchmarks:
     name: MMLU-Pro
     domain: general
     harness: lm-eval-harness
+    split: test
     description: Harder ten-choice knowledge and reasoning questions.
     modalities: [dvps:Text]
     links:
@@ -458,6 +475,7 @@ benchmarks:
     name: GPQA Diamond
     domain: general
     harness: lm-eval-harness
+    split: diamond
     description: Graduate-level science questions, chain of thought, zero-shot.
     modalities: [dvps:Text]
     links:
@@ -474,6 +492,7 @@ benchmarks:
     name: GSM8K
     domain: general
     harness: lm-eval-harness
+    split: test
     description: Grade-school math word problems, chain of thought.
     modalities: [dvps:Text]
     links:
@@ -490,6 +509,7 @@ benchmarks:
     name: MATH
     domain: general
     harness: lm-eval-harness
+    split: test
     description: Competition mathematics, checked with math-verify.
     modalities: [dvps:Text]
     links:
@@ -506,6 +526,7 @@ benchmarks:
     name: HumanEval
     domain: general
     harness: lm-eval-harness
+    split: test
     description: Python function synthesis, instruct variant.
     modalities: [dvps:Text]
     links:
@@ -522,6 +543,7 @@ benchmarks:
     name: MBPP
     domain: general
     harness: lm-eval-harness
+    split: test
     description: Basic Python programming problems, instruct variant.
     modalities: [dvps:Text]
     links:
@@ -536,6 +558,7 @@ benchmarks:
   - id: mmbench
     name: MMBench
     domain: general
+    split: dev
     description: Multiple-choice perception and reasoning questions on images.
     modalities: [dvps:RgbImage]
     links:
@@ -551,6 +574,7 @@ benchmarks:
   - id: mmmu
     name: MMMU
     domain: general
+    split: validation
     description: College-level multi-discipline questions on images.
     modalities: [dvps:RgbImage]
     links:
@@ -566,6 +590,7 @@ benchmarks:
   - id: omnibench
     name: OmniBench
     domain: general
+    split: test
     description: Multiple-choice questions that need both an image and an audio clip.
     modalities: [dvps:RgbImage, dvps:Audio]
     links:
@@ -583,6 +608,7 @@ benchmarks:
   - id: mmau
     name: MMAU
     domain: general
+    split: test-mini
     description: Multiple-choice questions on speech, sound and music clips.
     modalities: [dvps:Audio]
     links:
@@ -598,6 +624,7 @@ benchmarks:
   - id: librispeech
     name: LibriSpeech
     domain: general
+    split: test
     description: Read English speech recognition, clean and other test sets.
     modalities: [dvps:SpeechAudio]
     links:
@@ -614,6 +641,7 @@ benchmarks:
   - id: refcoco
     name: RefCOCO
     domain: general
+    split: val
     description: Referring-expression grounding on COCO images.
     modalities: [dvps:RgbImage]
     links: &refcoco-links
@@ -629,6 +657,7 @@ benchmarks:
   - id: refcoco-plus
     name: RefCOCO+
     domain: general
+    split: val
     description: Referring-expression grounding on COCO images, without location words.
     modalities: [dvps:RgbImage]
     links: *refcoco-links
@@ -642,6 +671,7 @@ benchmarks:
   - id: refcocog
     name: RefCOCOg
     domain: general
+    split: val
     description: Referring-expression grounding on COCO images, with longer expressions.
     modalities: [dvps:RgbImage]
     links:
