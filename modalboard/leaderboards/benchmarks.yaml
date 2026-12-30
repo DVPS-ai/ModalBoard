@@ -232,7 +232,7 @@ benchmarks:
   - id: speech2latex-sentences
     name: Speech2LaTeX, sentences
     domain: language-communication
-    split: train
+    split: val
     description: Transcription of spoken sentences containing math into LaTeX.
     modalities: [dvps:SpeechAudio]
     links: &speech2latex-links
@@ -249,7 +249,7 @@ benchmarks:
   - id: speech2latex-equations
     name: Speech2LaTeX, equations
     domain: language-communication
-    split: train
+    split: val
     description: Transcription of spoken equations into LaTeX.
     modalities: [dvps:SpeechAudio]
     links: *speech2latex-links
