@@ -6,14 +6,21 @@
 <p class="lead">Add your model's scores to the leaderboard by running <a href="https://github.com/DVPS-ai/DVPSBench">DVPSBench</a> and opening a pull request.</p>
 
 <h2>1. Run DVPSBench</h2>
-<p>Install DVPSBench from its repository. The repository is not public: ask a member of the DVPS-ai organization for access.</p>
-<pre><code>git clone https://github.com/DVPS-ai/DVPS-BENCH.git
-pip install ./DVPS-BENCH</code></pre>
+<p>DVPSBench is not published on PyPI. Install it from the private <a href="https://github.com/DVPS-ai/DVPSBench">DVPS-ai/DVPSBench</a> repository: ask a member of the DVPS-ai organization for access, then authenticate with <code>gh auth login</code> or an SSH key. The package requires Python 3.12 or newer.</p>
+<pre><code>git clone https://github.com/DVPS-ai/DVPSBench.git
+cd DVPSBench
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -U pip wheel setuptools
+pip install -e ".[qwen]"
+dvpsbench ls</code></pre>
+<p>The <code>qwen</code> extra is needed for Qwen2.5-Omni and Qwen3-VL models. Point <code>DVPSBENCH_DATASETS</code> at the benchmark data; the default is <code>./datasets</code>.</p>
+<pre><code>export DVPSBENCH_DATASETS=/path/to/datasets</code></pre>
 <p>Run your model on the benchmarks you want to submit scores for. <code>run</code> stores the answers, scores them, and writes <code>summary-&lt;your-model&gt;.json</code> to the results folder:</p>
 <pre><code>dvpsbench run &lt;your-model&gt; &lt;benchmark&gt; -o results</code></pre>
 <p>To score saved answers again without running the model, use <code>score</code>:</p>
 <pre><code>dvpsbench score results/predictions/&lt;benchmark&gt;-&lt;your-model&gt;.json &lt;benchmark&gt; -o results</code></pre>
-<p>See the <a href="https://github.com/DVPS-ai/DVPSBench">DVPSBench documentation</a> for the full list of benchmarks, model configuration, and scoring options.</p>
+<p>See the <a href="https://github.com/DVPS-ai/DVPSBench">DVPSBench documentation</a> for the full install, including PyTorch wheels and pinned package versions, plus the list of benchmarks, model configuration, and scoring options.</p>
 
 <h2>2. Add your model to ModalAtlas</h2>
 <p>If your model is not already listed in <a href="{{ site_root }}modalatlas/models.html">ModalAtlas</a>, add an entry to <code>modalatlas/models.yaml</code> with its id, name, checkpoint, input and output modalities. For example:</p>
