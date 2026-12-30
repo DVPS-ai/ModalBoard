@@ -4,6 +4,9 @@
 <h1>{{ schema.title }}</h1>
 <p class="lead">{{ schema.description }}</p>
 
+<p>Model hubs such as Hugging Face and current leaderboards do not systematically distinguish domain-specific modalities: a Sentinel-1 radar scene, a cardiac MRI and a holiday photo can all be labelled simply as “image”. This makes it hard to find models for a particular domain or modality.</p>
+<p>ModalAtlas is an ontology of modalities and of the models that consume or produce them, to help researchers and practitioners find pretrained models that fit their own data and purposes. It is maintained by the community through pull requests on <a href="https://github.com/DVPS-ai/ModalBoard/tree/dev/modalatlas">GitHub</a>: see <a href="https://github.com/DVPS-ai/ModalBoard/blob/dev/modalatlas/README.md#adding-entries">how to add a modality or a model</a>.</p>
+
 <div class="cards">
   <a class="card" href="descriptors.html"><strong>{{ atlas.descriptors | length }}</strong> Descriptors</a>
   <a class="card" href="modalities.html"><strong>{{ atlas.modalities | length }}</strong> Modalities</a>
