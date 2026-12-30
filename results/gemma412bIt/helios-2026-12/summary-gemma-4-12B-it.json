@@ -32,6 +32,16 @@
               "score": 0.9014086797833443,
               "raw": 0.009014086797833443,
               "n": 1750
+            },
+            "judge-accuracy": {
+              "score": 71.00059916117436,
+              "raw": 0.7100059916117436,
+              "n": 1750,
+              "details": {
+                "judged": 1669,
+                "skipped": 81,
+                "with_question": 1750
+              }
             }
           }
         }
@@ -1007,6 +1017,16 @@
               "score": 3.0873958411402955,
               "raw": 0.030873958411402953,
               "n": 3189
+            },
+            "judge-accuracy": {
+              "score": 25.72145545796738,
+              "raw": 0.2572145545796738,
+              "n": 3189,
+              "details": {
+                "judged": 3188,
+                "skipped": 1,
+                "with_question": 3189
+              }
             }
           }
         },
@@ -1085,6 +1105,16 @@
               "score": 25.057977592939256,
               "raw": 0.25057977592939257,
               "n": 271
+            },
+            "judge-accuracy": {
+              "score": 41.32841328413284,
+              "raw": 0.4132841328413284,
+              "n": 271,
+              "details": {
+                "judged": 271,
+                "skipped": 0,
+                "with_question": 271
+              }
             }
           }
         }
@@ -3465,6 +3495,16 @@
                 "utterances": 5000,
                 "utterances_half_recalled": 2269,
                 "content_words": true
+              }
+            },
+            "judge-accuracy": {
+              "score": 76.036866359447,
+              "raw": 0.7603686635944701,
+              "n": 5000,
+              "details": {
+                "judged": 4991,
+                "skipped": 9,
+                "with_question": 5000
               }
             }
           }
