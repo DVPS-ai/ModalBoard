@@ -379,6 +379,45 @@
         }
       }
     },
+    "LipCrops-video": {
+      "dataset": "LipCrops-video",
+      "benchmark": "LipCrops-video",
+      "n": 2298,
+      "response_format": null,
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "Qwen/Qwen2.5-Omni-7B",
+        "class": null,
+        "uses_adapter": false
+      },
+      "tasks": {
+        "lipreading": {
+          "n": 2298,
+          "parsers": [
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "wer": {
+              "score": 104.76967837912558,
+              "raw": 1.0476967837912559,
+              "n": 2298
+            },
+            "cer": {
+              "score": 93.06355972712142,
+              "raw": 0.9306355972712141,
+              "n": 2298
+            },
+            "word-f1": {
+              "score": 6.4595774577206795,
+              "raw": 0.06459577457720679,
+              "n": 2298
+            }
+          }
+        }
+      }
+    },
     "Speech2Latex-Sentences": {
       "dataset": "Speech2Latex-Sentences",
       "benchmark": "Speech2Latex-Sentences",

@@ -399,6 +399,45 @@
         "uses_adapter": false
       }
     },
+    "LipCrops-autoavsr-video": {
+      "dataset": "LipCrops-autoavsr-video",
+      "benchmark": "LipCrops-autoavsr-video",
+      "n": 2298,
+      "response_format": "plain",
+      "model": {
+        "label": "DVPS-FM-v1",
+        "name": "dvps/dvps-fm-v1",
+        "class": null,
+        "uses_adapter": false
+      },
+      "tasks": {
+        "lipreading": {
+          "n": 2298,
+          "parsers": [
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "wer": {
+              "score": 126.57881225397911,
+              "raw": 1.2657881225397911,
+              "n": 2298
+            },
+            "cer": {
+              "score": 93.90190392379402,
+              "raw": 0.9390190392379402,
+              "n": 2298
+            },
+            "word-f1": {
+              "score": 34.59302024274712,
+              "raw": 0.34593020242747125,
+              "n": 2298
+            }
+          }
+        }
+      }
+    },
     "Speech2Latex-Sentences": {
       "dataset": "Speech2Latex-Sentences",
       "benchmark": "Speech2Latex-Sentences",
