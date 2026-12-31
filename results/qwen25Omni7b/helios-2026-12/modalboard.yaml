@@ -3,9 +3,12 @@ checkpoint: Qwen/Qwen2.5-Omni-7B
 revision: null
 source: dvpsbench
 reference: https://huggingface.co/Qwen/Qwen2.5-Omni-7B
-evaluated_on: '2026-12-23'
+evaluated_on: '2026-12-31'
 public: true
 files:
 - path: summary-Qwen2.5-Omni-7B.json
   harness: dvpsbench
-notes: DVPSBench runs on Helios for cells the model card does not report.
+notes: >-
+  DVPSBench runs on Helios, merged with model-card scores. RSVQA-HR, LNQA, VRSBench-Caption,
+  VRSBench-Grounding, BigEarthNet.txt and RefCOCO were rerun on 30 December 2026 on the same
+  rows as the other models.

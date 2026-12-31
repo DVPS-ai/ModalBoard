@@ -3,10 +3,10 @@ checkpoint: google/gemma-4-12B-it
 revision: null
 source: dvpsbench
 reference: https://huggingface.co/google/gemma-4-12B-it
-evaluated_on: '2026-12-30'
+evaluated_on: '2026-12-31'
 public: true
 notes: >-
-  ECG-Instruct MIMIC scores pending. On LipCrops, Gemma often
+  VRSBench-VQA uses 5,000 of 37,409 rows. On LipCrops, Gemma often
   replies to the speech instead of transcribing it, which raises WER above 100.
 files:
 - path: summary-gemma-4-12B-it.json

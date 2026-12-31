@@ -4,70 +4,89 @@
     "RSVQA-HR": {
       "dataset": "RSVQA-HR",
       "benchmark": "RSVQA-HR",
-      "source": null,
-      "data_files": null,
-      "n": null,
+      "n": 20000,
+      "response_format": "json",
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "qwen2_5_omni",
+        "class": "dvpsbench.models.qwen_omni.Qwen25OmniModel",
+        "uses_adapter": false
+      },
       "tasks": {
         "presence": {
-          "n": null,
-          "parsers": null,
-          "invalid_predictions": null,
-          "invalid_references": null,
+          "n": 5000,
+          "parsers": [
+            "json",
+            "label"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
           "metrics": {
             "accuracy": {
-              "score": 63.84,
-              "raw": null,
-              "n": null
+              "score": 63.019999999999996,
+              "raw": 0.6302,
+              "n": 5000,
+              "details": {
+                "n_scored": 5000,
+                "skipped_references": 0,
+                "invalid_predictions": 0
+              }
             }
           }
         },
         "comparison": {
-          "n": null,
-          "parsers": null,
-          "invalid_predictions": null,
-          "invalid_references": null,
+          "n": 5000,
+          "parsers": [
+            "json",
+            "label"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
           "metrics": {
             "accuracy": {
-              "score": 72.4,
-              "raw": null,
-              "n": null
+              "score": 72.28,
+              "raw": 0.7228,
+              "n": 5000,
+              "details": {
+                "n_scored": 5000,
+                "skipped_references": 0,
+                "invalid_predictions": 0
+              }
             }
           }
         },
         "count": {
-          "n": null,
-          "parsers": null,
-          "invalid_predictions": null,
-          "invalid_references": null,
+          "n": 5000,
+          "parsers": [
+            "json",
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
           "metrics": {
             "vqa-accuracy": {
-              "score": 33.26,
-              "raw": null,
-              "n": null
+              "score": 34.699999999999996,
+              "raw": 0.347,
+              "n": 5000
             }
           }
         },
         "area": {
-          "n": null,
-          "parsers": null,
-          "invalid_predictions": null,
-          "invalid_references": null,
+          "n": 5000,
+          "parsers": [
+            "json",
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
           "metrics": {
             "vqa-accuracy": {
-              "score": 4.74,
-              "raw": null,
-              "n": null
+              "score": 4.26,
+              "raw": 0.0426,
+              "n": 5000
             }
           }
         }
-      },
-      "rows": null,
-      "response_format": null,
-      "model": {
-        "label": "Qwen2.5-Omni-7B",
-        "name": "Qwen/Qwen2.5-Omni-7B",
-        "class": null,
-        "uses_adapter": false
       }
     },
     "VRSBench-VQA": {
@@ -116,150 +135,165 @@
     "VRSBench-Caption": {
       "dataset": "VRSBench-Caption",
       "benchmark": "VRSBench-Caption",
-      "source": null,
-      "data_files": null,
-      "n": null,
+      "n": 9350,
+      "response_format": "json",
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "qwen2_5_omni",
+        "class": "dvpsbench.models.qwen_omni.Qwen25OmniModel",
+        "uses_adapter": false
+      },
       "tasks": {
         "captioning": {
-          "n": null,
-          "parsers": null,
-          "invalid_predictions": null,
-          "invalid_references": null,
+          "n": 9350,
+          "parsers": [
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
           "metrics": {
             "bleu-1": {
-              "score": 13.59,
-              "raw": null,
-              "n": null
+              "score": 14.084754884243011,
+              "raw": 0.14084754884243011,
+              "n": 9350
             },
             "meteor": {
-              "score": 23.94,
-              "raw": null,
-              "n": null
+              "score": 24.67015214708057,
+              "raw": 0.2467015214708057,
+              "n": 9350
             },
             "cider": {
-              "score": 0.02,
-              "raw": null,
-              "n": null
+              "score": 0.036443254552646645,
+              "raw": 0.00036443254552646643,
+              "n": 9350
             }
           }
         }
-      },
-      "rows": null,
-      "response_format": null,
-      "model": {
-        "label": "Qwen2.5-Omni-7B",
-        "name": "Qwen/Qwen2.5-Omni-7B",
-        "class": null,
-        "uses_adapter": false
       }
     },
     "VRSBench-Grounding": {
       "dataset": "VRSBench-Grounding",
       "benchmark": "VRSBench-Grounding",
-      "source": null,
-      "data_files": null,
-      "n": null,
+      "n": 16159,
+      "response_format": "json",
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "qwen2_5_omni",
+        "class": "dvpsbench.models.qwen_omni.Qwen25OmniModel",
+        "uses_adapter": false
+      },
       "tasks": {
         "grounding": {
-          "n": null,
-          "parsers": null,
-          "invalid_predictions": null,
-          "invalid_references": null,
+          "n": 16159,
+          "parsers": [
+            "bbox"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
           "metrics": {
             "grounding-accuracy@0.5": {
-              "score": 39.1,
-              "raw": null,
-              "n": null
+              "score": 47.527693545392665,
+              "raw": 0.47527693545392663,
+              "n": 16159
             },
             "miou": {
-              "score": 37.09,
-              "raw": null,
-              "n": null
+              "score": 43.655482616362406,
+              "raw": 0.43655482616362407,
+              "n": 16159
             }
           }
         }
-      },
-      "rows": null,
-      "response_format": null,
-      "model": {
-        "label": "Qwen2.5-Omni-7B",
-        "name": "Qwen/Qwen2.5-Omni-7B",
-        "class": null,
-        "uses_adapter": false
       }
     },
     "BigEarthNet.txt": {
       "dataset": "BigEarthNet.txt",
       "benchmark": "BigEarthNet.txt",
-      "source": null,
-      "data_files": null,
-      "n": null,
+      "n": 15029,
+      "response_format": "json",
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "qwen2_5_omni",
+        "class": "dvpsbench.models.qwen_omni.Qwen25OmniModel",
+        "uses_adapter": false
+      },
       "tasks": {
+        "captioning": {
+          "n": 970,
+          "parsers": [
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "bleu-4": {
+              "score": 0.8939261548221111,
+              "raw": 0.008939261548221111,
+              "n": 970
+            },
+            "bleu-2": {
+              "score": 5.3498826920986176,
+              "raw": 0.053498826920986176,
+              "n": 970
+            }
+          }
+        },
         "binary": {
-          "n": null,
-          "parsers": null,
-          "invalid_predictions": null,
-          "invalid_references": null,
+          "n": 6927,
+          "parsers": [
+            "json",
+            "label"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
           "metrics": {
             "accuracy": {
-              "score": 58.36,
-              "raw": null,
-              "n": null
+              "score": 58.07708964919879,
+              "raw": 0.5807708964919879,
+              "n": 6927,
+              "details": {
+                "n_scored": 6927,
+                "skipped_references": 0,
+                "invalid_predictions": 0
+              }
             }
           }
         },
         "mcq": {
-          "n": null,
-          "parsers": null,
-          "invalid_predictions": null,
-          "invalid_references": null,
+          "n": 5550,
+          "parsers": [
+            "json",
+            "label"
+          ],
+          "invalid_predictions": 325,
+          "invalid_references": 0,
           "metrics": {
             "accuracy": {
-              "score": 30.66,
-              "raw": null,
-              "n": null
-            }
-          }
-        },
-        "captioning": {
-          "n": null,
-          "parsers": null,
-          "invalid_predictions": null,
-          "invalid_references": null,
-          "metrics": {
-            "bleu-2": {
-              "score": 5.4,
-              "raw": null,
-              "n": null
-            },
-            "bleu-4": {
-              "score": 0.9,
-              "raw": null,
-              "n": null
+              "score": 31.153153153153152,
+              "raw": 0.3115315315315315,
+              "n": 5550,
+              "details": {
+                "n_scored": 5550,
+                "skipped_references": 0,
+                "invalid_predictions": 325
+              }
             }
           }
         },
         "bounding box": {
-          "n": null,
-          "parsers": null,
-          "invalid_predictions": null,
-          "invalid_references": null,
+          "n": 1582,
+          "parsers": [
+            "bbox"
+          ],
+          "invalid_predictions": 93,
+          "invalid_references": 0,
           "metrics": {
             "miou": {
-              "score": 9.17,
-              "raw": null,
-              "n": null
+              "score": 15.342462640555176,
+              "raw": 0.15342462640555177,
+              "n": 1582
             }
           }
         }
-      },
-      "rows": null,
-      "response_format": null,
-      "model": {
-        "label": "Qwen2.5-Omni-7B",
-        "name": "Qwen/Qwen2.5-Omni-7B",
-        "class": null,
-        "uses_adapter": false
       }
     },
     "LipCrops-audio": {
@@ -418,36 +452,49 @@
     "LNQA": {
       "dataset": "LNQA",
       "benchmark": "LNQA",
-      "source": null,
-      "data_files": null,
-      "n": null,
+      "n": 5000,
+      "response_format": "json",
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "qwen2_5_omni",
+        "class": "dvpsbench.models.qwen_omni.Qwen25OmniModel",
+        "uses_adapter": false
+      },
       "tasks": {
         "vqa": {
-          "n": null,
-          "parsers": null,
-          "invalid_predictions": null,
-          "invalid_references": null,
+          "n": 5000,
+          "parsers": [
+            "json",
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
           "metrics": {
-            "judge-accuracy": {
-              "score": 69.54,
-              "raw": null,
-              "n": null
-            },
             "content-word-f1": {
-              "score": 37.81,
-              "raw": null,
-              "n": null
+              "score": 40.2933230412968,
+              "raw": 0.402933230412968,
+              "n": 5000,
+              "details": {
+                "shared": 10440,
+                "reference_words": 23683,
+                "prediction_words": 28137,
+                "utterances": 5000,
+                "utterances_half_recalled": 2821,
+                "content_words": true
+              }
+            },
+            "judge-accuracy": {
+              "score": 70.52927024859663,
+              "raw": 0.7052927024859663,
+              "n": 5000,
+              "details": {
+                "judged": 4988,
+                "skipped": 12,
+                "with_question": 5000
+              }
             }
           }
         }
-      },
-      "rows": null,
-      "response_format": null,
-      "model": {
-        "label": "Qwen2.5-Omni-7B",
-        "name": "Qwen/Qwen2.5-Omni-7B",
-        "class": null,
-        "uses_adapter": false
       }
     },
     "Aya": {
@@ -3330,91 +3377,88 @@
     "RefCOCO": {
       "dataset": "RefCOCO",
       "benchmark": "RefCOCO",
-      "source": null,
-      "data_files": null,
-      "n": null,
+      "n": 25080,
+      "response_format": "json",
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "qwen2_5_omni",
+        "class": "dvpsbench.models.qwen_omni.Qwen25OmniModel",
+        "uses_adapter": false
+      },
       "tasks": {
         "grounding": {
-          "n": null,
-          "parsers": null,
-          "invalid_predictions": null,
-          "invalid_references": null,
+          "n": 25080,
+          "parsers": [
+            "bbox"
+          ],
+          "invalid_predictions": 42,
+          "invalid_references": 0,
           "metrics": {
             "grounding-accuracy@0.5": {
-              "score": 92.35,
-              "raw": null,
-              "n": null
+              "score": 91.27591706539076,
+              "raw": 0.9127591706539075,
+              "n": 25080
             }
           }
         }
-      },
-      "rows": null,
-      "response_format": null,
-      "model": {
-        "label": "Qwen2.5-Omni-7B",
-        "name": "Qwen/Qwen2.5-Omni-7B",
-        "class": null,
-        "uses_adapter": false
       }
     },
     "RefCOCOplus": {
       "dataset": "RefCOCOplus",
       "benchmark": "RefCOCOplus",
-      "source": null,
-      "data_files": null,
-      "n": null,
+      "n": 10758,
+      "response_format": "json",
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "qwen2_5_omni",
+        "class": "dvpsbench.models.qwen_omni.Qwen25OmniModel",
+        "uses_adapter": false
+      },
       "tasks": {
         "grounding": {
-          "n": null,
-          "parsers": null,
-          "invalid_predictions": null,
-          "invalid_references": null,
+          "n": 10758,
+          "parsers": [
+            "bbox"
+          ],
+          "invalid_predictions": 48,
+          "invalid_references": 0,
           "metrics": {
             "grounding-accuracy@0.5": {
-              "score": 84.35,
-              "raw": null,
-              "n": null
+              "score": 85.10875627440045,
+              "raw": 0.8510875627440044,
+              "n": 10758
             }
           }
         }
-      },
-      "rows": null,
-      "response_format": null,
-      "model": {
-        "label": "Qwen2.5-Omni-7B",
-        "name": "Qwen/Qwen2.5-Omni-7B",
-        "class": null,
-        "uses_adapter": false
       }
     },
     "RefCOCOg": {
       "dataset": "RefCOCOg",
       "benchmark": "RefCOCOg",
-      "source": null,
-      "data_files": null,
-      "n": null,
+      "n": 14432,
+      "response_format": "json",
+      "model": {
+        "label": "Qwen2.5-Omni-7B",
+        "name": "qwen2_5_omni",
+        "class": "dvpsbench.models.qwen_omni.Qwen25OmniModel",
+        "uses_adapter": false
+      },
       "tasks": {
         "grounding": {
-          "n": null,
-          "parsers": null,
-          "invalid_predictions": null,
-          "invalid_references": null,
+          "n": 14432,
+          "parsers": [
+            "bbox"
+          ],
+          "invalid_predictions": 49,
+          "invalid_references": 0,
           "metrics": {
             "grounding-accuracy@0.5": {
-              "score": 88.8,
-              "raw": null,
-              "n": null
+              "score": 88.04046563192904,
+              "raw": 0.8804046563192904,
+              "n": 14432
             }
           }
         }
-      },
-      "rows": null,
-      "response_format": null,
-      "model": {
-        "label": "Qwen2.5-Omni-7B",
-        "name": "Qwen/Qwen2.5-Omni-7B",
-        "class": null,
-        "uses_adapter": false
       }
     },
     "MMAU": {

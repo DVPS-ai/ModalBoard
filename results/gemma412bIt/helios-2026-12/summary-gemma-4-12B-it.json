@@ -50,9 +50,7 @@
     "BigEarthNet.txt": {
       "dataset": "BigEarthNet.txt",
       "benchmark": "BigEarthNet.txt",
-      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/BigEarthNet.txt.yaml",
-      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/BigEarthNet.txt/sharegpt-rgb/bench.parquet",
-      "n": 12552,
+      "n": 15029,
       "response_format": "json",
       "model": {
         "label": "gemma-4-12B-it",
@@ -70,45 +68,24 @@
           "invalid_references": 0,
           "metrics": {
             "bleu-4": {
-              "score": 0.6927840877324343,
-              "raw": 0.006927840877324343,
-              "n": 970
-            },
-            "bleu-2": {
-              "score": 4.045043885707855,
-              "raw": 0.04045043885707855,
+              "score": 0.681688729673624,
+              "raw": 0.00681688729673624,
               "n": 970
             },
             "bleu-3": {
-              "score": 1.5320491045713425,
-              "raw": 0.015320491045713425,
+              "score": 1.5153761021792889,
+              "raw": 0.015153761021792889,
+              "n": 970
+            },
+            "bleu-2": {
+              "score": 4.0053993463516235,
+              "raw": 0.040053993463516235,
               "n": 970
             }
           }
         },
         "binary": {
-          "n": 5000,
-          "parsers": [
-            "json",
-            "label"
-          ],
-          "invalid_predictions": 1,
-          "invalid_references": 0,
-          "metrics": {
-            "accuracy": {
-              "score": 61.72,
-              "raw": 0.6172,
-              "n": 5000,
-              "details": {
-                "n_scored": 5000,
-                "skipped_references": 0,
-                "invalid_predictions": 1
-              }
-            }
-          }
-        },
-        "mcq": {
-          "n": 5000,
+          "n": 6927,
           "parsers": [
             "json",
             "label"
@@ -117,13 +94,34 @@
           "invalid_references": 0,
           "metrics": {
             "accuracy": {
-              "score": 39.019999999999996,
-              "raw": 0.3902,
-              "n": 5000,
+              "score": 61.7439006785044,
+              "raw": 0.617439006785044,
+              "n": 6927,
               "details": {
-                "n_scored": 5000,
+                "n_scored": 6927,
                 "skipped_references": 0,
                 "invalid_predictions": 3
+              }
+            }
+          }
+        },
+        "mcq": {
+          "n": 5550,
+          "parsers": [
+            "json",
+            "label"
+          ],
+          "invalid_predictions": 5,
+          "invalid_references": 0,
+          "metrics": {
+            "accuracy": {
+              "score": 39.11711711711712,
+              "raw": 0.3911711711711712,
+              "n": 5550,
+              "details": {
+                "n_scored": 5550,
+                "skipped_references": 0,
+                "invalid_predictions": 5
               }
             }
           }
@@ -137,8 +135,8 @@
           "invalid_references": 0,
           "metrics": {
             "miou": {
-              "score": 22.115009109218825,
-              "raw": 0.22115009109218825,
+              "score": 22.04626289901039,
+              "raw": 0.2204626289901039,
               "n": 1582
             }
           }
@@ -3514,9 +3512,7 @@
     "LibriSpeech": {
       "dataset": "LibriSpeech",
       "benchmark": "LibriSpeech",
-      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/LibriSpeech.yaml",
-      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/LibriSpeech/sharegpt/test.parquet",
-      "n": 2000,
+      "n": 5559,
       "response_format": "json",
       "model": {
         "label": "gemma-4-12B-it",
@@ -3526,7 +3522,7 @@
       },
       "tasks": {
         "test-clean": {
-          "n": 1000,
+          "n": 2620,
           "parsers": [
             "text"
           ],
@@ -3534,19 +3530,19 @@
           "invalid_references": 0,
           "metrics": {
             "wer": {
-              "score": 18.73524783634933,
-              "raw": 0.1873524783634933,
-              "n": 1000
+              "score": 17.857958003651856,
+              "raw": 0.17857958003651855,
+              "n": 2620
             },
             "cer": {
-              "score": 16.893622882328636,
-              "raw": 0.16893622882328635,
-              "n": 1000
+              "score": 15.496039498454872,
+              "raw": 0.15496039498454872,
+              "n": 2620
             }
           }
         },
         "test-other": {
-          "n": 1000,
+          "n": 2939,
           "parsers": [
             "text"
           ],
@@ -3554,14 +3550,14 @@
           "invalid_references": 0,
           "metrics": {
             "wer": {
-              "score": 22.503328894806923,
-              "raw": 0.22503328894806923,
-              "n": 1000
+              "score": 24.635576867967064,
+              "raw": 0.24635576867967063,
+              "n": 2939
             },
             "cer": {
-              "score": 19.10334297825089,
-              "raw": 0.1910334297825089,
-              "n": 1000
+              "score": 20.739996627046686,
+              "raw": 0.20739996627046686,
+              "n": 2939
             }
           }
         }
@@ -4393,9 +4389,7 @@
     "RefCOCO": {
       "dataset": "RefCOCO",
       "benchmark": "RefCOCO",
-      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/RefCOCO.yaml",
-      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/RefCOCO/sharegpt/refcoco_val.parquet",
-      "n": 2000,
+      "n": 25080,
       "response_format": "json",
       "model": {
         "label": "gemma-4-12B-it",
@@ -4405,22 +4399,22 @@
       },
       "tasks": {
         "grounding": {
-          "n": 2000,
+          "n": 25080,
           "parsers": [
             "bbox"
           ],
-          "invalid_predictions": 11,
+          "invalid_predictions": 142,
           "invalid_references": 0,
           "metrics": {
             "grounding-accuracy@0.5": {
-              "score": 82.15,
-              "raw": 0.8215,
-              "n": 2000
+              "score": 82.58771929824562,
+              "raw": 0.8258771929824561,
+              "n": 25080
             },
             "miou": {
-              "score": 75.65935759930471,
-              "raw": 0.7565935759930471,
-              "n": 2000
+              "score": 76.01259458285807,
+              "raw": 0.7601259458285807,
+              "n": 25080
             }
           }
         }
@@ -4429,9 +4423,7 @@
     "RefCOCOg": {
       "dataset": "RefCOCOg",
       "benchmark": "RefCOCOg",
-      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/RefCOCOg.yaml",
-      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/RefCOCO/sharegpt/refcocog_val.parquet",
-      "n": 2000,
+      "n": 14432,
       "response_format": "json",
       "model": {
         "label": "gemma-4-12B-it",
@@ -4441,22 +4433,22 @@
       },
       "tasks": {
         "grounding": {
-          "n": 2000,
+          "n": 14432,
           "parsers": [
             "bbox"
           ],
-          "invalid_predictions": 11,
+          "invalid_predictions": 69,
           "invalid_references": 0,
           "metrics": {
             "grounding-accuracy@0.5": {
-              "score": 86.0,
-              "raw": 0.86,
-              "n": 2000
+              "score": 85.57372505543238,
+              "raw": 0.8557372505543237,
+              "n": 14432
             },
             "miou": {
-              "score": 78.71330287431566,
-              "raw": 0.7871330287431566,
-              "n": 2000
+              "score": 78.15540129608624,
+              "raw": 0.7815540129608624,
+              "n": 14432
             }
           }
         }
@@ -4465,9 +4457,7 @@
     "RefCOCOplus": {
       "dataset": "RefCOCOplus",
       "benchmark": "RefCOCOplus",
-      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/RefCOCOplus.yaml",
-      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/RefCOCO/sharegpt/refcoco_plus_val.parquet",
-      "n": 2000,
+      "n": 10758,
       "response_format": "json",
       "model": {
         "label": "gemma-4-12B-it",
@@ -4477,22 +4467,22 @@
       },
       "tasks": {
         "grounding": {
-          "n": 2000,
+          "n": 10758,
           "parsers": [
             "bbox"
           ],
-          "invalid_predictions": 13,
+          "invalid_predictions": 121,
           "invalid_references": 0,
           "metrics": {
             "grounding-accuracy@0.5": {
-              "score": 69.6,
-              "raw": 0.696,
-              "n": 2000
+              "score": 70.4870793827849,
+              "raw": 0.704870793827849,
+              "n": 10758
             },
             "miou": {
-              "score": 65.58662512396357,
-              "raw": 0.6558662512396357,
-              "n": 2000
+              "score": 66.06879971924573,
+              "raw": 0.6606879971924573,
+              "n": 10758
             }
           }
         }
@@ -4501,9 +4491,7 @@
     "VRSBench-Caption": {
       "dataset": "VRSBench-Caption",
       "benchmark": "VRSBench-Caption",
-      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/VRSBench-Caption.yaml",
-      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/VRSBench/sharegpt/bench/caption",
-      "n": 5000,
+      "n": 9350,
       "response_format": "json",
       "model": {
         "label": "gemma-4-12B-it",
@@ -4513,7 +4501,7 @@
       },
       "tasks": {
         "captioning": {
-          "n": 5000,
+          "n": 9350,
           "parsers": [
             "text"
           ],
@@ -4521,34 +4509,34 @@
           "invalid_references": 0,
           "metrics": {
             "bleu-1": {
-              "score": 15.501433610916138,
-              "raw": 0.15501433610916138,
-              "n": 5000
-            },
-            "meteor": {
-              "score": 22.360808861686053,
-              "raw": 0.22360808861686055,
-              "n": 5000
-            },
-            "cider": {
-              "score": 0.09543470439625139,
-              "raw": 0.0009543470439625139,
-              "n": 5000
+              "score": 15.584127604961395,
+              "raw": 0.15584127604961395,
+              "n": 9350
             },
             "bleu-2": {
-              "score": 7.730938494205475,
-              "raw": 0.07730938494205475,
-              "n": 5000
+              "score": 7.768624275922775,
+              "raw": 0.07768624275922775,
+              "n": 9350
             },
             "bleu-4": {
-              "score": 1.9291069358587265,
-              "raw": 0.019291069358587265,
-              "n": 5000
+              "score": 1.944146305322647,
+              "raw": 0.01944146305322647,
+              "n": 9350
+            },
+            "meteor": {
+              "score": 22.36528731142262,
+              "raw": 0.22365287311422619,
+              "n": 9350
             },
             "rouge-l": {
-              "score": 18.0362269282341,
-              "raw": 0.180362269282341,
-              "n": 5000
+              "score": 18.091759085655212,
+              "raw": 0.18091759085655212,
+              "n": 9350
+            },
+            "cider": {
+              "score": 0.10075353067228354,
+              "raw": 0.0010075353067228354,
+              "n": 9350
             }
           }
         }
@@ -4557,9 +4545,7 @@
     "VRSBench-Grounding": {
       "dataset": "VRSBench-Grounding",
       "benchmark": "VRSBench-Grounding",
-      "source": "/net/storage/pr3/plgrid/plggdvps/rcorrente/dvps-fm/evals/DVPS-BENCH/dvpsbench/benchmarks/VRSBench-Grounding.yaml",
-      "data_files": "/net/storage/pr3/plgrid/plggdvps/datasets/VRSBench/sharegpt/bench/referring",
-      "n": 5000,
+      "n": 16159,
       "response_format": "json",
       "model": {
         "label": "gemma-4-12B-it",
@@ -4569,27 +4555,27 @@
       },
       "tasks": {
         "grounding": {
-          "n": 5000,
+          "n": 16159,
           "parsers": [
             "bbox"
           ],
-          "invalid_predictions": 51,
+          "invalid_predictions": 163,
           "invalid_references": 0,
           "metrics": {
             "grounding-accuracy@0.5": {
-              "score": 54.92,
-              "raw": 0.5492,
-              "n": 5000
-            },
-            "miou": {
-              "score": 48.91969519246512,
-              "raw": 0.48919695192465124,
-              "n": 5000
+              "score": 55.65319636116096,
+              "raw": 0.5565319636116096,
+              "n": 16159
             },
             "grounding-accuracy@0.7": {
-              "score": 35.0,
-              "raw": 0.35,
-              "n": 5000
+              "score": 35.59626214493471,
+              "raw": 0.3559626214493471,
+              "n": 16159
+            },
+            "miou": {
+              "score": 49.48500770378386,
+              "raw": 0.49485007703783856,
+              "n": 16159
             }
           }
         }
@@ -8542,6 +8528,3589 @@
         "max_samples": 5000,
         "random_sample": true,
         "seed": 0
+      }
+    },
+    "ECG-Instruct-MIMIC": {
+      "dataset": "ECG-Instruct-MIMIC",
+      "benchmark": "ECG-Instruct-MIMIC",
+      "n": 23637,
+      "response_format": "json",
+      "model": {
+        "label": "gemma-4-12B-it",
+        "name": "gemma",
+        "class": "dvpsbench.models.gemma.GemmaModel",
+        "uses_adapter": false
+      },
+      "tasks": {
+        "multiple-choice": {
+          "n": 5000,
+          "parsers": [
+            "json",
+            "choice"
+          ],
+          "invalid_predictions": 568,
+          "invalid_references": 663,
+          "metrics": {
+            "accuracy": {
+              "score": 48.65114134194143,
+              "raw": 0.48651141341941434,
+              "n": 5000,
+              "details": {
+                "n_scored": 4337,
+                "skipped_references": 663,
+                "invalid_predictions": 37
+              }
+            }
+          }
+        },
+        "diagnosis": {
+          "n": 5000,
+          "parsers": [
+            "json",
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "set-accuracy": {
+              "score": 19.919999999999998,
+              "raw": 0.1992,
+              "n": 5000
+            },
+            "set-macro-f1": {
+              "score": 17.259402454692385,
+              "raw": 0.17259402454692385,
+              "n": 5000,
+              "details": {
+                "classes": 578,
+                "per_class": {
+                  "sinus rhythm": {
+                    "f1": 0.3133159268929504,
+                    "precision": 0.861244019138756,
+                    "recall": 0.19148936170212766,
+                    "support": 940
+                  },
+                  "normal sinus rhythm": {
+                    "f1": 0.18144329896907216,
+                    "precision": 0.24087591240875914,
+                    "recall": 0.14553472987872107,
+                    "support": 907
+                  },
+                  "sinus bradycardia": {
+                    "f1": 0.08928571428571429,
+                    "precision": 0.6976744186046512,
+                    "recall": 0.04769475357710652,
+                    "support": 629
+                  },
+                  "atrial fibrillation": {
+                    "f1": 0.3092406221408966,
+                    "precision": 0.2708333333333333,
+                    "recall": 0.3603411513859275,
+                    "support": 469
+                  },
+                  "sinus tachycardia": {
+                    "f1": 0.23302938196555217,
+                    "precision": 0.1467772814294831,
+                    "recall": 0.5651105651105651,
+                    "support": 407
+                  },
+                  "sinus arrhythmia": {
+                    "f1": 0.0380952380952381,
+                    "precision": 0.6666666666666666,
+                    "recall": 0.0196078431372549,
+                    "support": 102
+                  },
+                  "atrial flutter": {
+                    "f1": 0.16,
+                    "precision": 0.5,
+                    "recall": 0.09523809523809523,
+                    "support": 84
+                  },
+                  "pacemaker rhythm": {
+                    "f1": 0.23809523809523808,
+                    "precision": 1.0,
+                    "recall": 0.13513513513513514,
+                    "support": 74
+                  },
+                  "ectopic atrial rhythm": {
+                    "f1": 0.031746031746031744,
+                    "precision": 1.0,
+                    "recall": 0.016129032258064516,
+                    "support": 62
+                  },
+                  "sinus rhythm with pvcs": {
+                    "f1": 0.8055555555555556,
+                    "precision": 0.8787878787878788,
+                    "recall": 0.7435897435897436,
+                    "support": 39
+                  },
+                  "inferior": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 37
+                  },
+                  "left bundle branch block": {
+                    "f1": 0.24444444444444444,
+                    "precision": 0.2,
+                    "recall": 0.3142857142857143,
+                    "support": 35
+                  },
+                  "right bundle branch block": {
+                    "f1": 0.14035087719298245,
+                    "precision": 0.18181818181818182,
+                    "recall": 0.11428571428571428,
+                    "support": 35
+                  },
+                  "sinus rhythm with 1st degree a-v block": {
+                    "f1": 0.05555555555555555,
+                    "precision": 1.0,
+                    "recall": 0.02857142857142857,
+                    "support": 35
+                  },
+                  "left ventricular hypertrophy": {
+                    "f1": 0.3582089552238806,
+                    "precision": 0.35294117647058826,
+                    "recall": 0.36363636363636365,
+                    "support": 33
+                  },
+                  "left anterior fascicular block": {
+                    "f1": 0.0625,
+                    "precision": 0.5,
+                    "recall": 0.03333333333333333,
+                    "support": 30
+                  },
+                  "paced rhythm": {
+                    "f1": 0.06451612903225806,
+                    "precision": 1.0,
+                    "recall": 0.03333333333333333,
+                    "support": 30
+                  },
+                  "s": {
+                    "f1": 0.07216494845360824,
+                    "precision": 0.041916167664670656,
+                    "recall": 0.25925925925925924,
+                    "support": 27
+                  },
+                  "sinus rhythm with pacs": {
+                    "f1": 0.2222222222222222,
+                    "precision": 1.0,
+                    "recall": 0.125,
+                    "support": 24
+                  },
+                  "left axis deviation": {
+                    "f1": 0.4117647058823529,
+                    "precision": 0.4666666666666667,
+                    "recall": 0.3684210526315789,
+                    "support": 19
+                  },
+                  "1st degree a-v block": {
+                    "f1": 0.10526315789473684,
+                    "precision": 1.0,
+                    "recall": 0.05555555555555555,
+                    "support": 18
+                  },
+                  "1": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 17
+                  },
+                  "accelerated junctional rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 17
+                  },
+                  "normal": {
+                    "f1": 0.05263157894736842,
+                    "precision": 0.047619047619047616,
+                    "recall": 0.058823529411764705,
+                    "support": 17
+                  },
+                  "inferior myocardial infarction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 16
+                  },
+                  "borderline": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 15
+                  },
+                  "borderline ecg": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 14
+                  },
+                  "sinus": {
+                    "f1": 0.6,
+                    "precision": 1.0,
+                    "recall": 0.42857142857142855,
+                    "support": 14
+                  },
+                  "3": {
+                    "f1": 0.3157894736842105,
+                    "precision": 0.5,
+                    "recall": 0.23076923076923078,
+                    "support": 13
+                  },
+                  "anterior": {
+                    "f1": 0.13793103448275862,
+                    "precision": 0.125,
+                    "recall": 0.15384615384615385,
+                    "support": 13
+                  },
+                  "accelerated idioventricular rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 12
+                  },
+                  "junctional rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 12
+                  },
+                  "pacs": {
+                    "f1": 0.25,
+                    "precision": 0.5,
+                    "recall": 0.16666666666666666,
+                    "support": 12
+                  },
+                  "2": {
+                    "f1": 0.25,
+                    "precision": 0.4,
+                    "recall": 0.18181818181818182,
+                    "support": 11
+                  },
+                  "anteroseptal": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 10
+                  },
+                  "inferior infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 10
+                  },
+                  "left atrial enlargement": {
+                    "f1": 0.2857142857142857,
+                    "precision": 0.5,
+                    "recall": 0.2,
+                    "support": 10
+                  },
+                  "first-degree atrioventricular block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 9
+                  },
+                  "lafb": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 9
+                  },
+                  "myocardial ischemia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 9
+                  },
+                  "old myocardial infarction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 9
+                  },
+                  "rbbb": {
+                    "f1": 0.14285714285714285,
+                    "precision": 0.16666666666666666,
+                    "recall": 0.125,
+                    "support": 8
+                  },
+                  "ectopic atrial tachycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 7
+                  },
+                  "lvh": {
+                    "f1": 0.2,
+                    "precision": 0.3333333333333333,
+                    "recall": 0.14285714285714285,
+                    "support": 7
+                  },
+                  "pvcs": {
+                    "f1": 0.5882352941176471,
+                    "precision": 0.5,
+                    "recall": 0.7142857142857143,
+                    "support": 7
+                  },
+                  "supraventricular rhythm": {
+                    "f1": 0.25,
+                    "precision": 1.0,
+                    "recall": 0.14285714285714285,
+                    "support": 7
+                  },
+                  "supraventricular tachycardia": {
+                    "f1": 0.0449438202247191,
+                    "precision": 0.023076923076923078,
+                    "recall": 0.8571428571428571,
+                    "support": 7
+                  },
+                  "6": {
+                    "f1": 0.5,
+                    "precision": 1.0,
+                    "recall": 0.3333333333333333,
+                    "support": 6
+                  },
+                  "acute st elevation mi": {
+                    "f1": 0.2857142857142857,
+                    "precision": 1.0,
+                    "recall": 0.16666666666666666,
+                    "support": 6
+                  },
+                  "anterior infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 6
+                  },
+                  "anteroseptal myocardial infarction": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 6
+                  },
+                  "ischemia": {
+                    "f1": 0.2857142857142857,
+                    "precision": 1.0,
+                    "recall": 0.16666666666666666,
+                    "support": 6
+                  },
+                  "left atrial": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 6
+                  },
+                  "left atrial abnormality": {
+                    "f1": 0.5,
+                    "precision": 1.0,
+                    "recall": 0.3333333333333333,
+                    "support": 6
+                  },
+                  "myocardial infarction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 6
+                  },
+                  "possible septal infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 6
+                  },
+                  "rbbb with left anterior fascicular block": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 6
+                  },
+                  "sinus rhythm with premature ventricular contractions": {
+                    "f1": 0.9090909090909091,
+                    "precision": 1.0,
+                    "recall": 0.8333333333333334,
+                    "support": 6
+                  },
+                  "anterolateral": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 5
+                  },
+                  "anteroseptal mi": {
+                    "f1": 0.75,
+                    "precision": 1.0,
+                    "recall": 0.6,
+                    "support": 5
+                  },
+                  "ectopic atrial bradycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 5
+                  },
+                  "first-degree av block": {
+                    "f1": 0.3333333333333333,
+                    "precision": 1.0,
+                    "recall": 0.2,
+                    "support": 5
+                  },
+                  "iv conduction defect": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 5
+                  },
+                  "non-specific abnormality": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 5
+                  },
+                  "possible anterior infarct": {
+                    "f1": 0.25,
+                    "precision": 0.3333333333333333,
+                    "recall": 0.2,
+                    "support": 5
+                  },
+                  "qs": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 5
+                  },
+                  "sinus bradycardia with 1st degree a-v block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 5
+                  },
+                  "sinus rhythm with left bundle branch block": {
+                    "f1": 0.36363636363636365,
+                    "precision": 0.3333333333333333,
+                    "recall": 0.4,
+                    "support": 5
+                  },
+                  "sinus rhythm with right bundle branch block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 5
+                  },
+                  "sinus tachyarrhythmia": {
+                    "f1": 0.3076923076923077,
+                    "precision": 0.25,
+                    "recall": 0.4,
+                    "support": 5
+                  },
+                  "stemi": {
+                    "f1": 0.5454545454545454,
+                    "precision": 0.5,
+                    "recall": 0.6,
+                    "support": 5
+                  },
+                  "4": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 4
+                  },
+                  "anterior myocardial infarction": {
+                    "f1": 0.16666666666666666,
+                    "precision": 0.125,
+                    "recall": 0.25,
+                    "support": 4
+                  },
+                  "anteroseptal infarct": {
+                    "f1": 0.3333333333333333,
+                    "precision": 0.5,
+                    "recall": 0.25,
+                    "support": 4
+                  },
+                  "atrial fibrillation with rapid ventricular response": {
+                    "f1": 0.4,
+                    "precision": 1.0,
+                    "recall": 0.25,
+                    "support": 4
+                  },
+                  "demand pacing": {
+                    "f1": 0.4,
+                    "precision": 1.0,
+                    "recall": 0.25,
+                    "support": 4
+                  },
+                  "idioventricular rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 4
+                  },
+                  "inferior mi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 4
+                  },
+                  "irregular ectopic atrial rhythm": {
+                    "f1": 0.4,
+                    "precision": 1.0,
+                    "recall": 0.25,
+                    "support": 4
+                  },
+                  "lateral infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 4
+                  },
+                  "myocardial injury": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 4
+                  },
+                  "nonspecific changes": {
+                    "f1": 0.5714285714285714,
+                    "precision": 0.6666666666666666,
+                    "recall": 0.5,
+                    "support": 4
+                  },
+                  "sinus rhythm with abnormalities": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 4
+                  },
+                  "sinus rhythm with atrial premature complexes": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 4
+                  },
+                  "sinus rhythm with inferior infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 4
+                  },
+                  "sinus rhythm with premature atrial contractions": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 4
+                  },
+                  "ventricular paced rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 4
+                  },
+                  "11": {
+                    "f1": 0.4,
+                    "precision": 0.5,
+                    "recall": 0.3333333333333333,
+                    "support": 3
+                  },
+                  "7": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 3
+                  },
+                  "abnormal ecg": {
+                    "f1": 0.25,
+                    "precision": 0.2,
+                    "recall": 0.3333333333333333,
+                    "support": 3
+                  },
+                  "anteroseptal infarcts": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 3
+                  },
+                  "atrial flutter with rapid ventricular response": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 3
+                  },
+                  "atrial premature complex": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 3
+                  },
+                  "atrial tachycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 3
+                  },
+                  "combination of abnormalities": {
+                    "f1": 0.5,
+                    "precision": 1.0,
+                    "recall": 0.3333333333333333,
+                    "support": 3
+                  },
+                  "demand atrial pacing": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 3
+                  },
+                  "infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 3
+                  },
+                  "intraventricular conduction defect": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 3
+                  },
+                  "lateral": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 3
+                  },
+                  "left atrium": {
+                    "f1": 0.5,
+                    "precision": 1.0,
+                    "recall": 0.3333333333333333,
+                    "support": 3
+                  },
+                  "nonspecific intraventricular conduction delay": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 3
+                  },
+                  "normal ecg": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 3
+                  },
+                  "old": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 3
+                  },
+                  "old inferior infarct": {
+                    "f1": 0.5,
+                    "precision": 1.0,
+                    "recall": 0.3333333333333333,
+                    "support": 3
+                  },
+                  "probable normal variant": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 3
+                  },
+                  "qs complex": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 3
+                  },
+                  "right axis deviation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 3
+                  },
+                  "right bundle branch block with left anterior fascicular block": {
+                    "f1": 0.5,
+                    "precision": 1.0,
+                    "recall": 0.3333333333333333,
+                    "support": 3
+                  },
+                  "sinus rhythm with possible left anterior fascicular block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 3
+                  },
+                  "sinus tachycardia with pvcs": {
+                    "f1": 0.8,
+                    "precision": 1.0,
+                    "recall": 0.6666666666666666,
+                    "support": 3
+                  },
+                  "ventricular premature complex": {
+                    "f1": 0.4,
+                    "precision": 0.5,
+                    "recall": 0.3333333333333333,
+                    "support": 3
+                  },
+                  "1) acute myocardial infarction": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "1. normal sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "3. atrial fibrillation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "3. sinus bradycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "4. atrial fibrillation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "5": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "abnormal but unclassifiable": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "abnormal early transition": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "abnormal r-wave progression": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "abnormal rhythm with conduction defect": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "acute myocardial infarction": {
+                    "f1": 0.2857142857142857,
+                    "precision": 0.2,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "age undetermined": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "atrial fibrillation with lvh": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "atrioventricular block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "atypical rbbb": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "bigeminal pvcs": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "bundle branch block": {
+                    "f1": 0.4,
+                    "precision": 0.3333333333333333,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "c": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "c) sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "classification: normal sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "classification: sinus tachycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "combination of inferior": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "combination of left ventricular hypertrophy": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "condition: left ventricular hypertrophy": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "coronary artery disease": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "ddd": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "early repolarization": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "extensive infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "first-degree a-v block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "incomplete left bundle branch block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "incomplete rbbb": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "incomplete right bundle branch block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "inferior infarct - age undetermined": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "ischemic heart disease": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "lae": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "lateral ischemia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "long qt syndrome": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "low voltage ecg": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "lvh with ivcd": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "normal sinus": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "nsr": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "nstemi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "old anterior infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "pacemaker-mediated rhythm": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "pericarditis": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "possible anterior infarct - age undetermined": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "possible anteroseptal infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "possible infarct": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "possible left anterior fascicular block": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "posterior": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "prolonged qt interval": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "qs pattern": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "rbbb with lafb": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "rhythm classification: atrial fibrillation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "rhythm classification: normal sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "rhythm classification: sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "right bundle branch block with inferior infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "right ventricular hypertrophy": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "septal": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "septal infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "sinus arrhythmia with pvcs": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "sinus bradyarrhythmia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "sinus bradycardia with a-v block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "sinus bradycardia with left ventricular hypertrophy": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "sinus bradycardia with sinus arrhythmia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "sinus rhythm with 1st degree av block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "sinus rhythm with abnormal ecg": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "sinus rhythm with abnormality": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "sinus rhythm with atrial abnormality": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 2
+                  },
+                  "sinus rhythm with extrasystoles": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "sinus rhythm with first-degree atrioventricular block": {
+                    "f1": 0.5,
+                    "precision": 0.5,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "sinus rhythm with frequent multifocal pvcs": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 2
+                  },
+                  "sinus rhythm with left atrial abnormality": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "sinus rhythm with left axis": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "sinus rhythm with left axis deviation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "sinus rhythm with left ventricular hypertrophy": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "sinus rhythm with lvh": {
+                    "f1": 0.3333333333333333,
+                    "precision": 0.25,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "sinus rhythm with nonspecific changes": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "sinus rhythm with premature contractions": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 2
+                  },
+                  "sinus rhythm with ventricular premature complex": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "sinus tachy": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "sinus tachycardia with both inferior": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "third-degree av block": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "unclassifiable": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 2
+                  },
+                  "ventricular bigeminy": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 2
+                  },
+                  "ventricular pacing": {
+                    "f1": 0.6666666666666666,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "support": 2
+                  },
+                  "11) multifactorial abnormal ecg": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "11. extensive infarct of undetermined age": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "12": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "1st degree atrioventricular block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "1st degree av block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "2) pericarditis": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "2. sinus bradycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "3) atrial fibrillation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "3) sinus bradycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "3. sinus tachycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "3. st elevation myocardial infarction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "4) inferior myocardial injury": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "4. accelerated junctional rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "5) atrial fibrillation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "5. atrial flutter": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "5. sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "6. sinus arrhythmia with premature ventricular contractions": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "6. sinus rhythm with pvcs": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "6. sinus tachycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "7-2-2": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "7. sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "8": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "9": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "9. sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "a-v dissociation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "a-v dissociation corresponds to 3rd-degree av block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "a-v sequential pacemaker rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "aberrantly conducted supraventricular rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "abnormal": {
+                    "f1": 0.25,
+                    "precision": 0.14285714285714285,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "abnormal but non-specific": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "abnormal ecg with 1st degree a-v block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "abnormal ecg with indeterminate rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "abnormal ecg with no specific diagnosis": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "abnormal ecg with nonspecific st-t changes": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "abnormal ecg with possible left atrial abnormality": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "abnormal ecg with sinus tachycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "abnormal rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "abnormal rhythm with infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "abnormal with multiple contributing factors": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "abnormal with non-ischemic changes": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "abnormal with nonspecific changes": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "abnormal with st-t changes": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "abnormal with unknown etiology": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "acute anterior infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "acute anterolateral infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "acute anteroseptal myocardial infarction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "acute coronary syndrome": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "acute inferior mi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "acute inferior stemi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "acute lateral stemi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "acute lateral wall mi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "acute pericarditis": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "acute st elevation myocardial infarction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "acute stemi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "af": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "afib": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "age-indeterminate": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "age-undetermined": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "ami": {
+                    "f1": 0.6666666666666666,
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "anterior age undetermined": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "anterior infarcts": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "anterior non-stemi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "anterior wall mi": {
+                    "f1": 0.6666666666666666,
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "anterior-non-st-elevation-mi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "anterolateral infarct - possibly acute": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "anterolateral mi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "anteroseptal infarction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "anteroseptal wall": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "artificial pacemaker rhythm": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "atrial fibrillation with aberrant ventricular conduction": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "atrial fibrillation with possible acute st elevation mi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "atrial fibrillation with possible myocardial infarction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "atrial fibrillation with rbbb": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "atrial fibrillation with st elevation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "atrial fibrillation with underlying cardiac disease": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "atrial fibrillation with ventricular response": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "atrial flutter with slow ventricular response": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "atrial premature complexes": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "atrioventricular dissociation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "av block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "axis: 1": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "axis: left": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "axis: left axis deviation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "b) atrial fibrillation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "b) sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "b. leftward axis deviation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "bae": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "benign early repolarization": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "bi-ventricular hypertrophy": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "bifascicular block": {
+                    "f1": 0.3333333333333333,
+                    "precision": 0.2,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "blood work": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "borderline 1st degree a-v block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "borderline abnormal": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "borderline abnormality": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "borderline changes": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "borderline first-degree a-v block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "borderline first-degree av block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "both inferior": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "bundle branch block: left bundle branch block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "c) acute lateral wall myocardial infarction with possible left atrial abnormality": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "c) atrial fibrillation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "c) myocardial ischemia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "c) sinus arrhythmia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "c) sinus bradycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "c) sinus rhythm with 1st degree a-v block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "c) sinus tachycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "c) sinus tachycardia with rightward axis": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "cardiac injury": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "cardiac ischemia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "cardiac rhythm: atrial fibrillation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "cardiomyopathy": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "category: ectopic atrial rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "category: normal sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "chamber enlargement": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "chronic anterior myocardial infarction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "chronic lateral infarction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "class: 3": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "class: normal sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "classification 2": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "classification: 7": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "classification: left ventricular hypertrophy": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "classification: sinus bradycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "combination of hypertrophy": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "combination of infarcts": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "combination of lvh": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "combined abnormality": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "complete lbbb": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "conduction disorder": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "d) atrial fibrillation with rapid ventricular response": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "d) first-degree av block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "d) sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "d) supraventricular tachycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "dddr": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "diagnosis: right ventricular hypertrophy": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "dual-chamber paced rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "dual-chamber pacemaker": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "e) atrial fibrillation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "early": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "early transition": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "ecg rhythm classification: sinus rhythm with 1st degree a-v block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "ecg rhythm classification: sinus rhythm with premature atrial contractions": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "ecg rhythm: normal sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "ecg rhythm: sinus arrhythmia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "ecg rhythm: sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "ecg stress test": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "echocardiogram": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "f. sinus rhythm with anterior st elevation due to lvh": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "fascicular block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "fast sinus arrhythmia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "first degree a-v block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "g) atrial fibrillation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "h) sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "heart rate": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "hypertrophic cardiomyopathy": {
+                    "f1": 0.5,
+                    "precision": 0.3333333333333333,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "hypertrophy": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "hypertrophy: 3": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "i": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "imi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "incomplete lbbb": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "incomplete lbbb with repolarization abnormality": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "indeterminate axis": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "infarct type: inferior": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "infarct: inferior": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "inferior nstemi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "inferior old myocardial infarction": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "inferior st-elevation myocardial infarction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "infero-lateral": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "inferolateral": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "inverted": {
+                    "f1": 0.6666666666666666,
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "irregular sinus bradycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "irregular sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "irregular sinus tachycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "ischemic": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "ischemic ecg changes": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "iv conduction defect with inferior infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "iv conduction defect with possible anterior infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "j": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "la": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "lad": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "lateral t wave changes": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "lateral wall mi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "lbbb": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "lbbbi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "lead group: 5": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "left": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "left ventricle": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "left ventricular": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "left ventricular hypertrophy with intraventricular conduction delay": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "leftward": {
+                    "f1": 0.6666666666666666,
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "leftward axis": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "low voltage": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "lvh with repolarization abnormality": {
+                    "f1": 0.5,
+                    "precision": 0.3333333333333333,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "mi": {
+                    "f1": 0.3333333333333333,
+                    "precision": 0.2,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "mixed conduction defect": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "mobitz i": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "multiform ventricular premature complexes": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "multiple": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "multiple infarctions": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "myocardial infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "nicd": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "non-specific ecg changes": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "non-specific intraventricular conduction delay": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "nonspecific abnormality": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "nonspecific ivcd with lad": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "nonspecific repolarization abnormality": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "normal axis": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "normal early repolarization": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "normal early repolarization pattern": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "normal sinus p wave": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "normal sinus rhythm with leftward axis": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "normal sinus rhythm with pacs": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "normal sinus rhythm with pvcs": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "normal variant": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "nsivcd": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "old anteroseptal infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "old septal infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "option 3": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "option c": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "other": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "pac": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "pacemaker": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "pacemaker malfunction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "pacemaker spike": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "possible": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "possible anterior": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "possible anterior myocardial infarction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "possible atrial flutter with rapid ventricular response": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "possible ectopic atrial bradycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "possible inferior infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "possible inferior infarct - age undetermined": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "possible inferior infarct with lateral ischemia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "possible ischemic event": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "possible left atrial enlargement": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "possible myocardial infarction": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "possible myocardial infarction - age undetermined": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "potentially serious": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "pr interval": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "pre-excitation syndrome": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "premature atrial contractions": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "premature contractions with underlying sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "premature ventricular contractions": {
+                    "f1": 0.25,
+                    "precision": 0.14285714285714285,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "probable anteroseptal infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "probable atrial fibrillation": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "probable atrial tachycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "probable cardiac ischemia": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "probable lateral infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "probable left atrial enlargement": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "probable normal early repolarization pattern": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "probable old inferior infarct": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "probable sinus rhythm with anterolateral st elevation": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "prolonged qt": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "pvcs with underlying sinus rhythm": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "qrs complex voltage": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "rbbb + lafb": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "rbbb with lpfb": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "rhythm category: normal sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "rhythm classification: 5. sinus bradycardia with bigeminy": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "rhythm classification: left anterior fascicular block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "rhythm classification: sinus bradycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "rhythm classification: sinus bradycardia with 1st degree a-v block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "rhythm classification: sinus rhythm with left bundle branch block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "rhythm: 1": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "rhythm: 3": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "rhythm: atrial fibrillation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "rhythm: atrial fibrillation with rapid ventricular response": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "rhythm: sinus": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "rhythm: sinus bradycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "rhythm: sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "rhythm: sinus rhythm with pvcs": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "right atrial abnormality": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "right bundle branch block with pvcs": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "rightward": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "rsr": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "rvh": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "second degree - mobitz ii": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "secondary repolarization abnormality": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "septal myocardial infarction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus arrhythmia with left anterior fascicular block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus arrhythmia with left axis deviation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus arrhythmia with ventricular premature complex": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus bradycardia with aberrancy": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus bradycardia with arrhythmia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus bradycardia with atrial ectopy": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus bradycardia with conduction abnormality": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus bradycardia with first degree a-v block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus bradycardia with lbbb": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus bradycardia with left axis deviation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus bradycardia with normal axis": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus bradycardia with pacs": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus bradycardia with premature atrial contractions": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus bradycardia with premature ventricular contractions": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus bradycardia with pvcs": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus normal": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with a bundle branch block": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with a conduction defect": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with a-v block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with abnormal atrial activity": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with abnormal conduction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with abnormal t": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with abnormal t waves": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with anterolateral st-t changes": {
+                    "f1": 0.6666666666666666,
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with axis deviation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with borderline 1st degree a-v block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with both 1st degree a-v block": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with both inferior": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with both left atrial enlargement": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with bundle branch block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with combined findings": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with conduction abnormality": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with conduction defect": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with first degree av block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with first-degree a-v block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with first-degree av block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with frequent ectopy": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with frequent pvcs": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with incomplete lbbb": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with inferior": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with inferior myocardial infarction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with ischemia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with iv conduction defect": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with left anterior fascicular block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with leftward axis": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with marked left axis deviation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with multifocal pvcs": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with paroxysmal idioventricular rhythm": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with possible inferior myocardial infarction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with premature complexes": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with probable left atrial enlargement": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with prolonged qt interval": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with right atrial enlargement": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with st segment abnormality": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with supraventricular extrasystoles": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with ventricular ectopy": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with ventricular premature complexes": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus rhythm with vpc": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus tachycardia with borderline 1st degree av block": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus tachycardia with possible left atrial abnormality": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus tachycardia with pre-excitation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "sinus tachycardia with premature atrial contractions": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus tachycardia with probable normal variant": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "sinus_tachycardia": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "slow heart rate": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "so the answer is 4": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "st elevation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "st elevation myocardial infarction": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "ste mi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "subacute": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "supraventricular bigeminy": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "the ecg exhibits a regular": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "the ecg rhythm can be classified as sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "the ecg waveform should be classified as myocardial ischemia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "the heart rhythm depicted in this ecg is sinus bradycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "the patient's heart rate is classified as normal sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "the rhythm classification of the ecg image is sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "the rhythm is atrial fibrillation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "the rhythm is classified as left bundle branch block": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "the rhythm is normal sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "the rhythm of the given ecg image is normal sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "the rhythm shown in the ecg is normal sinus rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "the type of heart rhythm exhibited in this ecg image is sinus tachycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "this ecg is consistent with atrial fibrillation": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "triphasic": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "type i": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "uncertain": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "uncontrolled": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "undetermined age": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "unknown": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "unknown rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "unspecific changes": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "ventricular": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "ventricular ectopy": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "ventricular hypertrophy": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "ventricular pacemaker rhythm": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "ventricular tachycardia": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "voo": {
+                    "f1": 1.0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "support": 1
+                  },
+                  "vvi": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "wandering atrial pacemaker": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "wenckebach": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "with a normal p-wave morphology": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  },
+                  "wolf-parkinson-white syndrome": {
+                    "f1": 0.0,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "support": 1
+                  }
+                },
+                "n_scored": 5000,
+                "skipped_references": 0
+              }
+            }
+          }
+        },
+        "explained": {
+          "n": 5000,
+          "parsers": [
+            "json",
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "judge-accuracy": {
+              "score": 36.95478191276511,
+              "raw": 0.36954781912765106,
+              "n": 5000,
+              "details": {
+                "judged": 4998,
+                "skipped": 2,
+                "with_question": 5000
+              }
+            }
+          }
+        },
+        "open": {
+          "n": 5000,
+          "parsers": [
+            "json",
+            "text"
+          ],
+          "invalid_predictions": 0,
+          "invalid_references": 0,
+          "metrics": {
+            "meteor": {
+              "score": 22.829020716006376,
+              "raw": 0.22829020716006376,
+              "n": 5000
+            },
+            "cider": {
+              "score": 2.749853772714568,
+              "raw": 0.027498537727145684,
+              "n": 5000
+            },
+            "judge-accuracy": {
+              "score": 19.919999999999998,
+              "raw": 0.1992,
+              "n": 5000,
+              "details": {
+                "judged": 5000,
+                "skipped": 0,
+                "with_question": 5000
+              }
+            }
+          }
+        }
       }
     }
   }
